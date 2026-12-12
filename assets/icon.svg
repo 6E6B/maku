@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
   <title>Maku — Cue</title>
-  <rect width="128" height="128" rx="29" fill="#F17B58"/>
+  <defs>
+    <!-- A restrained tonal shift around the brand coral: a touch lighter at the top, a touch deeper at the bottom. -->
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F68D6B"/>
+      <stop offset="1" stop-color="#EA6B48"/>
+    </linearGradient>
+    <!-- Barely-there sheen across the upper half. -->
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#base)"/>
+  <rect width="128" height="128" rx="29" fill="url(#sheen)"/>
   <path fill="#161618" d="
     M18 92V60
     A24 24 0 0 1 57.5 41.68
