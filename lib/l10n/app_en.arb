@@ -1,0 +1,2727 @@
+{
+  "@@locale": "en",
+  "appTitle": "Maku",
+  "tabHome": "Home",
+  "tabDiscover": "Discover",
+  "tabLibrary": "Library",
+  "tabDownloads": "Downloads",
+  "tabCalendar": "Calendar",
+  "tabAddons": "Add-ons",
+  "back": "Back",
+  "settings": "Settings",
+  "search": "Search",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "daysAgoShort": "{days}d",
+  "@daysAgoShort": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifications": "Notifications",
+  "notificationsUnread": "Notifications (unread)",
+  "downloadFailed": "Download failed",
+  "downloadPaused": "Download paused",
+  "downloadWaiting": "Download waiting",
+  "downloading": "Downloading",
+  "moreDownloading": "{count} more downloading",
+  "@moreDownloading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openDownloads": "Open Downloads",
+  "downloaded": "Downloaded",
+  "couldntCheckNewEpisodes": "Couldn't check for new episodes",
+  "notificationsEmptyNoSeries": "Add series to your watchlist to hear about new episodes here.",
+  "notificationsEmptyCaughtUp": "You're all caught up. New episodes from your library show up here.",
+  "nowAvailable": "Now available",
+  "newEpisode": "New episode",
+  "quoted": "“{text}”",
+  "@quoted": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "playEpisode": "Play {episode}",
+  "@playEpisode": {
+    "placeholders": {
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "goToTitle": "Go to {title}",
+  "@goToTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "markAsUnread": "Mark as Unread",
+  "markAsRead": "Mark as Read",
+  "markEpisodeAsWatched": "Mark Episode as Watched",
+  "markAllAsRead": "Mark all as read",
+  "unreadNote": "Unread: {title}. {body}",
+  "@unreadNote": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "browse": "Browse",
+  "continueWatching": "Continue watching",
+  "anime": "Anime",
+  "movies": "Movies",
+  "series": "Series",
+  "open": "Open",
+  "openId": "Open {id}",
+  "@openId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "couldntOpenId": "Couldn't open {id}",
+  "@couldntOpenId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "builtIntoMaku": "{name} is built into Maku",
+  "@builtIntoMaku": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addonProvides": "Provides {resources}.",
+  "@addonProvides": {
+    "placeholders": {
+      "resources": {
+        "type": "String"
+      }
+    }
+  },
+  "addonInstalled": "{name} installed",
+  "@addonInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldntInstallAddon": "Couldn't install that add-on",
+  "goTo": "Go to",
+  "recent": "Recent",
+  "resume": "Resume",
+  "link": "Link",
+  "installAddon": "Install add-on",
+  "install": "Install",
+  "openMagnetElsewhere": "Open magnet link in another app",
+  "openLinkElsewhere": "Open link in another app",
+  "exportLibrary": "Export library",
+  "importLibrary": "Import library",
+  "cast": "Cast",
+  "castToTv": "Cast to a TV",
+  "disconnectFrom": "Disconnect from {device}",
+  "@disconnectFrom": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "genreMovies": "{genre} movies",
+  "@genreMovies": {
+    "placeholders": {
+      "genre": {
+        "type": "String"
+      }
+    }
+  },
+  "paletteHintCompact": "Search titles or paste a link",
+  "paletteHint": "Search movies and series, or paste a link or IMDb id",
+  "clearSearch": "Clear search",
+  "closeSearch": "Close search",
+  "searching": "Searching",
+  "noTitlesMatch": "No titles match “{query}”.",
+  "@noTitlesMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "keepTypingToSearch": "Keep typing to search titles.",
+  "navigate": "Navigate",
+  "seasonN": "Season {season}",
+  "@seasonN": {
+    "placeholders": {
+      "season": {
+        "type": "int"
+      }
+    }
+  },
+  "statusEnded": "Ended",
+  "statusContinuing": "Continuing",
+  "statusUpcoming": "Upcoming",
+  "durationHoursMinutes": "{hours}h {minutes}m",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes}m",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesOne": "Series",
+  "movie": "Movie",
+  "animeMovie": "Anime movie",
+  "animeSpecial": "Anime special",
+  "episodeCountTitle": "{count, plural, =1{1 Episode} other{{count} Episodes}}",
+  "@episodeCountTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonCountTitle": "{count, plural, =1{1 Season} other{{count} Seasons}}",
+  "@seasonCountTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "episodeCount": "{count, plural, =1{1 episode} other{{count} episodes}}",
+  "@episodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "specialN": "Special {number}",
+  "@specialN": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "episodeN": "Episode {number}",
+  "@episodeN": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonEpisodeCode": "S{season} · E{episode}",
+  "@seasonEpisodeCode": {
+    "placeholders": {
+      "season": {
+        "type": "int"
+      },
+      "episode": {
+        "type": "int"
+      }
+    }
+  },
+  "specials": "Specials",
+  "upNext": "Up next",
+  "almostDone": "Almost done",
+  "timeLeft": "{time} left",
+  "@timeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resourceCatalogs": "Catalogs",
+  "resourceMetadata": "Metadata",
+  "resourceStreams": "Streams",
+  "resourceSubtitles": "Subtitles",
+  "catalogPopular": "Popular",
+  "catalogFeatured": "Featured",
+  "catalogNewReleases": "New releases",
+  "episodesLeft": "{count, plural, =1{1 episode left} other{{count} episodes left}}",
+  "@episodesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caughtUp": "Caught up",
+  "ended": "Ended",
+  "scheduleUnavailable": "Schedule unavailable",
+  "allSeries": "All series",
+  "episodesLeftFilter": "Episodes left",
+  "sortRecentlyAdded": "Recently added",
+  "sortTitle": "Title",
+  "sortRating": "Rating",
+  "sortReleaseYear": "Release year",
+  "watchlistEmptyTitle": "Your watchlist is empty",
+  "watchlistEmptyBody": "Save movies and series from anywhere with the bookmark button and they’ll wait for you here.",
+  "inProgressEmptyTitle": "Nothing in progress",
+  "inProgressEmptyBody": "Anything you start watching shows up here so you can pick up where you left off.",
+  "historyEmptyTitle": "No dated watches yet",
+  "historyEmptyBody": "Finish a movie or episode to start your timeline.",
+  "seriesEmptyTitle": "No series yet",
+  "seriesEmptyBody": "Save or watch a series to see its progress.",
+  "watchedEmptyTitle": "No watch history yet",
+  "watchedEmptyBody": "Titles you finish, or mark as watched, are listed here.",
+  "watchlist": "Watchlist",
+  "inProgress": "In progress",
+  "watched": "Watched",
+  "seriesProgress": "Series progress",
+  "history": "History",
+  "searchLibrary": "Search library",
+  "progress": "Progress",
+  "all": "All",
+  "sort": "Sort",
+  "noMatchingTitles": "No matching titles",
+  "noMatchingTitlesBody": "Nothing here matches your search and filters.",
+  "clearFilters": "Clear filters",
+  "browseDiscover": "Browse Discover",
+  "removeFromWatchlist": "Remove {title} from watchlist",
+  "@removeFromWatchlist": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "addToWatchlist": "Add {title} to watchlist",
+  "@addToWatchlist": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "newEpisodes": "New episodes",
+  "top10Movies": "Top 10 movies",
+  "top10Series": "Top 10 series",
+  "newMovies": "New movies",
+  "newSeries": "New series",
+  "topGenreSeries": "Top {genre} series",
+  "@topGenreSeries": {
+    "placeholders": {
+      "genre": {
+        "type": "String"
+      }
+    }
+  },
+  "topGenreMovies": "Top {genre} movies",
+  "@topGenreMovies": {
+    "placeholders": {
+      "genre": {
+        "type": "String"
+      }
+    }
+  },
+  "topRatedMovies": "Top rated movies",
+  "topRatedSeries": "Top rated series",
+  "trendingAnime": "Trending anime",
+  "airingAnime": "Airing anime",
+  "browseMoviesByGenre": "Browse movies by genre",
+  "browseGenreSeries": "Browse {genre} Series",
+  "@browseGenreSeries": {
+    "placeholders": {
+      "genre": {
+        "type": "String"
+      }
+    }
+  },
+  "browseGenreMovies": "Browse {genre} Movies",
+  "@browseGenreMovies": {
+    "placeholders": {
+      "genre": {
+        "type": "String"
+      }
+    }
+  },
+  "browseGenre": "Browse {genre}",
+  "@browseGenre": {
+    "placeholders": {
+      "genre": {
+        "type": "String"
+      }
+    }
+  },
+  "resumeEpisode": "Resume {episode}",
+  "@resumeEpisode": {
+    "placeholders": {
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "play": "Play",
+  "inWatchlist": "In watchlist",
+  "details": "Details",
+  "featureTitle": "Feature {title}",
+  "@featureTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "latest": "Latest",
+  "loadMoreTitles": "Load more titles",
+  "tryAgain": "Try again",
+  "noSubjectFound": "{subject, select, anime{No anime found} movies{No movies found} other{No series found}}",
+  "@noSubjectFound": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogEmpty": "This catalog is empty. Choose another catalog to keep browsing.",
+  "noSubjectMatching": "{subject, select, anime{There are no anime matching {genre} in this catalog.} movies{There are no movies matching {genre} in this catalog.} other{There are no series matching {genre} in this catalog.}}",
+  "@noSubjectMatching": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "genre": {
+        "type": "String"
+      }
+    }
+  },
+  "clearFilter": "Clear filter",
+  "catalogTopRated": "Top rated",
+  "catalogAiring": "Airing",
+  "catalogNew": "New",
+  "catalog": "Catalog",
+  "type": "Type",
+  "scrollBack": "Scroll back",
+  "more": "More",
+  "rankedTitle": "Number {rank}, {title}",
+  "@rankedTitle": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "numberAbbrev": "No.",
+  "tomorrow": "Tomorrow",
+  "checkingAirDates": "Checking air dates",
+  "dateRange": "{start} – {end}",
+  "@dateRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPopularNoLibrary": "Popular series. Add series to your library to see their episodes here.",
+  "calendarPopularQuiet": "Popular series. None in your library air in the next three weeks.",
+  "showingDay": "Showing {day}",
+  "@showingDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "showAllDays": "Show all days",
+  "nothingAiringSoon": "Nothing airing soon",
+  "nothingAiringThisDay": "Nothing airing this day",
+  "calendarEmptyLibrary": "None of your series have episodes in the next three weeks.",
+  "calendarEmptyPopular": "Neither your series nor popular ones have episodes in the next three weeks.",
+  "calendarEmptyDay": "Pick another day, or follow more series to fill up your calendar.",
+  "inDays": "{days, plural, =1{in 1 day} other{in {days} days}}",
+  "@inDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dayEpisodes": "{count, plural, =0{{day}, no episodes} =1{{day}, 1 episode} other{{day}, {count} episodes}}",
+  "@dayEpisodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderCancelled": "Reminder cancelled",
+  "reminderSet": "Reminder set",
+  "reminderSetBody": "{title} · {episode} shows in Notifications on {date}.",
+  "@reminderSetBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "episode": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "removeShowFromWatchlist": "Remove Show from Watchlist",
+  "addShowToWatchlist": "Add Show to Watchlist",
+  "openOnKitsu": "Open on Kitsu",
+  "openOnImdb": "Open on IMDb",
+  "premiere": "Premiere",
+  "cancelReminder": "Cancel reminder",
+  "remindMe": "Remind me",
+  "roleCast": "Cast",
+  "roleDirector": "Director",
+  "roleCreator": "Creator",
+  "roleWriter": "Writer",
+  "viewPerson": "View {name}",
+  "@viewPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchInMaku": "Search in Maku",
+  "searchOnImdb": "Search on IMDb",
+  "copyName": "Copy Name",
+  "nameCopied": "Name copied",
+  "nothingFound": "Nothing found",
+  "noTitlesForPerson": "No titles listed under this name.",
+  "less": "Less",
+  "fromWikipedia": "From Wikipedia",
+  "installed": "Installed",
+  "official": "Official",
+  "community": "Community",
+  "installFromUrl": "Install from URL",
+  "noAddonsInstalled": "No add-ons installed",
+  "noAddonsInstalledBody": "Add-ons bring streams and subtitles from more sources. Cinemeta, Torrentio and OpenSubtitles are built in.",
+  "browseOfficialAddons": "Browse official add-ons",
+  "loadingAddonCatalog": "Loading add-on catalog",
+  "addonCatalogEmpty": "This catalog is empty",
+  "communityCatalogEmptyBody": "Stremio's community catalog lists no add-ons right now.",
+  "officialCatalogEmptyBody": "Stremio's official catalog lists no add-ons right now.",
+  "manifestUrlHint": "https://…/manifest.json or stremio://…",
+  "manifestUrl": "Add-on manifest URL",
+  "addonStreamsNote": "Its streams now show up on titles.",
+  "addonSubtitlesNote": "Its subtitles now show up in the player.",
+  "configureInBrowser": "Configure in browser",
+  "configureInBrowserMenu": "Configure in Browser",
+  "copyManifestUrl": "Copy manifest URL",
+  "copyManifestUrlMenu": "Copy Manifest URL",
+  "manifestUrlCopied": "Manifest URL copied",
+  "uninstall": "Uninstall",
+  "addonUninstalled": "{name} uninstalled",
+  "@addonUninstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "enableAddon": "Enable {name}",
+  "@enableAddon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addonEnabled": "{name} enabled",
+  "@addonEnabled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addonDisabled": "{name} disabled",
+  "@addonDisabled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "configure": "Configure",
+  "disable": "Disable",
+  "enable": "Enable",
+  "notUsedByMaku": "Not used by Maku",
+  "couldntOpenLink": "Couldn't open the link",
+  "addedToWatchlist": "Added to watchlist",
+  "removedFromWatchlist": "Removed from watchlist",
+  "markedAsWatched": "Marked as watched",
+  "markedAsUnwatched": "Marked as unwatched",
+  "rankedListTitle": "{rank}. {title}",
+  "@rankedListTitle": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "watchedState": "watched",
+  "inWatchlistState": "in watchlist",
+  "resumeEntry": "Resume {title}, {episode}, {remaining}",
+  "@resumeEntry": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "episode": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "scrollForward": "Scroll forward",
+  "percentWatched": "{label}, {percent}% watched",
+  "@percentWatched": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonRange": "Seasons {first}–{last}",
+  "@seasonRange": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonList": "Seasons {seasons}",
+  "@seasonList": {
+    "placeholders": {
+      "seasons": {
+        "type": "String"
+      }
+    }
+  },
+  "noMatchingWatches": "No matching watches",
+  "noWatchesYet": "No watches yet",
+  "noMatchingWatchesBody": "Try another title or episode.",
+  "noWatchesYetBody": "Movies and episodes you finish show up here, by day.",
+  "removeFromHistory": "{count, plural, =1{Remove from History} other{Remove {count} from History}}",
+  "@removeFromHistory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "removedFromHistory": "Removed from history",
+  "seasonEpisodeRange": "S{season} · E{first}–E{last}",
+  "@seasonEpisodeRange": {
+    "placeholders": {
+      "season": {
+        "type": "int"
+      },
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "watchedTimes": "{count, plural, =2{Watched twice} other{Watched {count} times}}",
+  "@watchedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "specialShort": "SP{number}",
+  "@specialShort": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "episodeShort": "E{number}",
+  "@episodeShort": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sortRecommended": "Recommended",
+  "sortLargest": "Largest first",
+  "sortSmallest": "Smallest first",
+  "sortMostSeeders": "Most seeders",
+  "episodes": "Episodes",
+  "about": "About",
+  "moreLikeThis": "More like this",
+  "loadingEpisodes": "Loading episodes",
+  "noEpisodesListed": "No episodes listed",
+  "noEpisodesListedBody": "No episodes listed for this series yet.",
+  "episodeRange": "Episodes {first}–{last}",
+  "@episodeRange": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "resultCount": "{count, plural, =1{1 result} other{{count} results}}",
+  "@resultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchEpisodes": "Search episodes",
+  "season": "Season",
+  "noMatchingEpisodes": "No matching episodes",
+  "noMatchingEpisodesBody": "Nothing in any season matches “{query}”.",
+  "@noMatchingEpisodesBody": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "tierOther": "Other",
+  "lowerQuality": "Lower quality",
+  "tierLinks": "Links",
+  "qualityNotListed": "Quality not listed",
+  "opensInAnotherApp": "Opens in another app",
+  "noEpisodesYet": "No episodes yet",
+  "noEpisodesYetStreamsBody": "Streams are listed per episode, and none are listed for this series yet.",
+  "askingAddons": "Asking {addons}…",
+  "@askingAddons": {
+    "placeholders": {
+      "addons": {
+        "type": "String"
+      }
+    }
+  },
+  "searchStreamsHint": "Search releases, codecs, groups",
+  "searchStreams": "Search streams",
+  "quality": "Quality",
+  "didntAnswer": "{names} didn't answer",
+  "@didntAnswer": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "lowerQualityHidden": "{count, plural, =1{1 lower-quality source hidden} other{{count} lower-quality sources hidden}}",
+  "@lowerQualityHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noMatchingStreams": "No matching streams",
+  "nothingInTierMatches": "Nothing in {tier} matches “{query}”.",
+  "@nothingInTierMatches": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingMatches": "Nothing matches “{query}”.",
+  "@nothingMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noTierSourcesEpisode": "No {tier} sources for this episode.",
+  "@noTierSourcesEpisode": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "noTierSourcesTitle": "No {tier} sources for this title.",
+  "@noTierSourcesTitle": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "showAll": "Show all",
+  "noStreamsFound": "No streams found",
+  "lowerQualitySourcesHidden": "Lower-quality sources hidden",
+  "noSourceForEpisode": "No source was found for this episode. Try again later.",
+  "noSourceForTitle": "No source was found for this title. Try again later.",
+  "didntAnswerTryAgain": "{names} didn't answer. Try again.",
+  "@didntAnswerTryAgain": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "allSourcesLowerQuality": "Every source found is a camera recording or below HD.",
+  "showThem": "Show them",
+  "refresh": "Refresh",
+  "show": "Show",
+  "hideLowerQuality": "Hide lower quality",
+  "castAndCrew": "Cast & Crew",
+  "noCreditsListed": "No credits listed",
+  "noCreditsListedBody": "No cast or crew listed for this title.",
+  "information": "Information",
+  "castFromTmdb": "Cast photos and characters from TMDB.",
+  "factFirstAired": "First aired",
+  "factReleased": "Released",
+  "factLastAired": "Last aired",
+  "factSeasons": "Seasons",
+  "factFormat": "Format",
+  "factEpisodeLength": "Episode length",
+  "factRuntime": "Runtime",
+  "factStatus": "Status",
+  "factContentRatingRegion": "Content rating ({region})",
+  "@factContentRatingRegion": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "factContentRating": "Content rating",
+  "factNetworks": "Networks",
+  "factStudios": "Studios",
+  "factProductionCompanies": "Production companies",
+  "factCountry": "Country",
+  "factSpokenLanguages": "Spoken languages",
+  "factOriginalTitle": "Original title",
+  "factAlsoKnownAs": "Also known as",
+  "factTagline": "Tagline",
+  "factCollection": "Collection",
+  "factBudget": "Budget",
+  "factBoxOffice": "Box office",
+  "factGenres": "Genres",
+  "factAwards": "Awards",
+  "ratingOnImdb": "{rating} on IMDb",
+  "@ratingOnImdb": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "metascore": "Metascore",
+  "openOnSite": "Open on {site}",
+  "@openOnSite": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "dollarsBillion": "${amount} billion",
+  "@dollarsBillion": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dollarsMillion": "${amount} million",
+  "@dollarsMillion": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dollars": "${amount}",
+  "@dollars": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "related": "Related",
+  "noSimilarTitles": "No similar titles found",
+  "showStreams": "Show streams",
+  "copyImdbLink": "Copy IMDb link",
+  "linkCopied": "Link copied",
+  "readMore": "Read more",
+  "removeFromWatchlistAction": "Remove from watchlist",
+  "addToWatchlistAction": "Add to watchlist",
+  "markAsUnwatched": "Mark as unwatched",
+  "markAiredAsWatched": "Mark aired episodes as watched",
+  "markAsWatched": "Mark as watched",
+  "watchTrailer": "Watch trailer",
+  "seasonEpisodeShort": "S{season}, E{episode}",
+  "@seasonEpisodeShort": {
+    "placeholders": {
+      "season": {
+        "type": "int"
+      },
+      "episode": {
+        "type": "int"
+      }
+    }
+  },
+  "imdbRatingSpoken": "IMDb rating {rating} out of 10",
+  "@imdbRatingSpoken": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "metascoreSpoken": "Metascore {score} out of 100",
+  "@metascoreSpoken": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "tomatometerSpoken": "Rotten Tomatoes {score} percent",
+  "@tomatometerSpoken": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "starring": "Starring",
+  "createdBy": "Created by",
+  "directors": "{count, plural, =1{Director} other{Directors}}",
+  "@directors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratings": "Ratings",
+  "whereToWatch": "Where to watch",
+  "justWatchCredit": "Availability in {region} from JustWatch.",
+  "@justWatchCredit": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "noSynopsis": "No synopsis available.",
+  "directedBy": "Directed by",
+  "writtenBy": "Written by",
+  "guestStarring": "Guest starring",
+  "playEpisodeTitled": "Play {code} {title}",
+  "@playEpisodeTitled": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notAiredYet": "not aired yet",
+  "airsOn": "Airs {date}",
+  "@airsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "percentWatchedShort": "{percent}% watched",
+  "@percentWatchedShort": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "markEpisodeUnwatched": "Mark {code} unwatched",
+  "@markEpisodeUnwatched": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "markEpisodeWatched": "Mark {code} watched",
+  "@markEpisodeWatched": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeDetails": "Episode details",
+  "showEpisodeSynopsis": "Show episode synopsis",
+  "hideEpisodeSynopsis": "Hide episode synopsis",
+  "changeEpisode": "Change episode",
+  "sourceNotListed": "Source not listed",
+  "bestMatch": "Best match",
+  "sourceCount": "{count, plural, =1{1 source} other{{count} sources}}",
+  "@sourceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cameraRecordings": "{count, plural, =1{1 camera recording} other{{count} camera recordings}}",
+  "@cameraRecordings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sdSources": "{count, plural, =1{1 SD source} other{{count} SD sources}}",
+  "@sdSources": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lowerQualityBoth": "{first} and {second}",
+  "@lowerQualityBoth": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "hideLowerQualitySources": "Hide lower quality sources",
+  "showLowerQualitySources": "Show lower quality sources, {what}",
+  "@showLowerQualitySources": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "featuredStream": "{action} best match, {title}",
+  "@featuredStream": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "openNamed": "Open {name}",
+  "@openNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playNamed": "Play {name}",
+  "@playNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraRecording": "Camera recording",
+  "qualityUnknown": "Quality unknown",
+  "instant": "Instant",
+  "seeders": "{count, plural, =1{1 seeder} other{{count} seeders}}",
+  "@seeders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seeds": "{count, plural, =1{1 seed} other{{count} seeds}}",
+  "@seeds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notCached": "Not cached",
+  "direct": "Direct",
+  "factVideo": "Video",
+  "factAudio": "Audio",
+  "factSize": "Size",
+  "factSource": "Source",
+  "factFrom": "From",
+  "aboutMbps": "about {rate} Mbps",
+  "@aboutMbps": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "viaAddon": "via {addon}",
+  "@viaAddon": {
+    "placeholders": {
+      "addon": {
+        "type": "String"
+      }
+    }
+  },
+  "providerViaAddon": "{provider} via {addon}",
+  "@providerViaAddon": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "addon": {
+        "type": "String"
+      }
+    }
+  },
+  "cachedOn": "Cached on {service}, starts right away",
+  "@cachedOn": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "notCachedOn": "Not cached on {service}",
+  "@notCachedOn": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "directLink": "Direct link",
+  "copiedThing": "{what} copied",
+  "@copiedThing": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "dvWarning": "Dolby Vision with no HDR fallback. Colours can look green or purple on this display.",
+  "releaseName": "Release name",
+  "openLink": "Open Link",
+  "download": "Download",
+  "copyMagnetLink": "Copy magnet link",
+  "magnetLink": "Magnet link",
+  "copyStreamUrl": "Copy stream URL",
+  "streamUrl": "Stream URL",
+  "copyReleaseName": "Copy release name",
+  "hideDetails": "Hide details",
+  "hideDetailsMenu": "Hide Details",
+  "showDetailsMenu": "Show Details",
+  "copyLinkMenu": "Copy Link",
+  "copyReleaseNameMenu": "Copy Release Name",
+  "openInAnotherApp": "Open in Another App",
+  "openInPlayer": "Open in {player}",
+  "@openInPlayer": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "couldntGetStream": "Couldn’t get the stream",
+  "playingIn": "Playing in {player}",
+  "@playingIn": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "progressNotVisible": "{title}. Maku can’t see your progress in this player.",
+  "@progressNotVisible": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "openIn": "Open In",
+  "otherApp": "Other App…",
+  "settingAccount": "Debrid service",
+  "settingShowRatings": "Show ratings",
+  "settingSpoilerFree": "Spoiler-free mode",
+  "settingReduceMotion": "Reduce motion",
+  "settingQuality": "Preferred quality",
+  "settingVideoProfile": "Video rendering",
+  "settingMatchFrameRate": "Match display frame rate",
+  "settingExternalPlayer": "Play with",
+  "settingCastDevice": "Cast to a TV",
+  "settingCastRelay": "Relay secure links for DLNA TVs",
+  "settingAutoplayNext": "Autoplay next episode",
+  "settingAutoSkip": "Skip intros and recaps automatically",
+  "settingOnlineSkipTimes": "Find intros and credits online",
+  "settingAudioLanguage": "Audio language",
+  "settingBoostDialogue": "Reduce loud sounds",
+  "settingAudioDelay": "Audio delay",
+  "settingPassthrough": "AV receiver passthrough",
+  "settingSubtitleLanguage": "Subtitle language",
+  "settingSubtitleSize": "Size",
+  "settingSubtitlePosition": "Position",
+  "settingSubtitleBox": "Background",
+  "settingOverrideAss": "Override styled subtitles",
+  "settingShowUncached": "Show uncached sources",
+  "settingHideLowQuality": "Hide low-quality sources",
+  "settingCinemeta": "Cinemeta",
+  "settingTorrentio": "Torrentio",
+  "settingOpenSubtitles": "OpenSubtitles",
+  "settingIntroDb": "IntroDB",
+  "settingAddons": "Add-ons",
+  "settingClearCache": "Clear cache",
+  "settingLibraryFile": "Library file",
+  "settingOfflineWifi": "Download on Wi-Fi only",
+  "settingOfflineStorage": "Downloaded files",
+  "settingExport": "Export library…",
+  "settingImport": "Import library…",
+  "settingRecentSearches": "Recent searches",
+  "settingHiddenTitles": "Hidden titles",
+  "settingShortcuts": "Keyboard shortcuts",
+  "settingAcknowledgements": "Acknowledgements",
+  "settingVersion": "Version",
+  "settingShowFps": "Show frame rate",
+  "settingCastRelayName": "Relay secure links for DLNA",
+  "settingSubtitleSizeName": "Subtitle size",
+  "settingSubtitlePositionName": "Subtitle position",
+  "settingSubtitleBoxName": "Subtitle background",
+  "settingExportName": "Export library",
+  "settingImportName": "Import library",
+  "settingsGroupAccount": "Account",
+  "settingsGroupInterface": "Interface",
+  "settingsGroupVideo": "Video",
+  "settingsGroupCasting": "Casting",
+  "settingsGroupEpisodes": "Episodes",
+  "settingsGroupAudio": "Audio",
+  "settingsGroupLanguage": "Language",
+  "settingsGroupStyle": "Style",
+  "settingsGroupStreams": "Streams",
+  "settingsGroupServices": "Services",
+  "settingsGroupCache": "Cache",
+  "settingsGroupStorage": "Storage",
+  "settingsGroupTransfer": "Transfer",
+  "settingsGroupHistory": "History",
+  "settingsGroupAbout": "About",
+  "settingsGroupDeveloper": "Developer",
+  "settingsTabGeneral": "General",
+  "settingsTabPlayback": "Playback",
+  "settingsTabSubtitles": "Subtitles",
+  "settingsTabSources": "Sources",
+  "settingsTabLibrary": "Library",
+  "settingsTabAbout": "About",
+  "closeSettings": "Close Settings",
+  "inProgressStat": "In Progress",
+  "notSavedOnDevice": "Not saved on this device",
+  "showInFolder": "Show in Folder",
+  "none": "None",
+  "titleCount": "{count, plural, =1{1 title} other{{count} titles}}",
+  "@titleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAll": "Delete All",
+  "deleteDownloadsTitle": "{count, plural, =1{Delete 1 download?} other{Delete {count} downloads?}}",
+  "@deleteDownloadsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteDownloadsDescription": "Downloaded files are removed from this device. You can download them again later.",
+  "delete": "Delete",
+  "clear": "Clear",
+  "showHiddenTitles": "{count, plural, =1{Show 1 hidden title?} other{Show {count} hidden titles?}}",
+  "@showHiddenTitles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "versionNumber": "Version {version}",
+  "@versionNumber": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "languageAutomatic": "Automatic",
+  "languageEnglish": "English",
+  "languageSpanish": "Spanish",
+  "languageFrench": "French",
+  "languageGerman": "German",
+  "languageItalian": "Italian",
+  "languagePortuguese": "Portuguese",
+  "languageJapanese": "Japanese",
+  "languageKorean": "Korean",
+  "languageChinese": "Chinese",
+  "languageHindi": "Hindi",
+  "languageArabic": "Arabic",
+  "languageRussian": "Russian",
+  "languagePolish": "Polish",
+  "languageUkrainian": "Ukrainian",
+  "languageTurkish": "Turkish",
+  "languageDutch": "Dutch",
+  "searchingEllipsis": "Searching…",
+  "notConnected": "Not connected",
+  "noTvsFound": "No TVs found",
+  "devicesFound": "{count} found",
+  "@devicesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milliseconds": "{value} ms",
+  "@milliseconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "qualityBestAvailable": "Best Available",
+  "qualityDataSaver": "Data Saver",
+  "videoProfileAuto": "Auto",
+  "videoProfileHigh": "High Quality",
+  "videoProfileBatterySaver": "Battery Saver",
+  "subtitleBottom": "Bottom",
+  "subtitleRaised": "Raised",
+  "subtitleMiddle": "Middle",
+  "serviceCatalogs": "Catalogs",
+  "serviceStreams": "Streams",
+  "streamsVia": "Streams via {service}",
+  "@streamsVia": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "skipTimes": "Skip times",
+  "off": "Off",
+  "cacheCleared": "Cache cleared",
+  "responsesForgotten": "{count, plural, =1{1 response forgotten.} other{{count} responses forgotten.}}",
+  "@responsesForgotten": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noResultsFor": "No Results for “{query}”",
+  "@noResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "playerNotFound": "{player} (not found)",
+  "@playerNotFound": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "askEveryTime": "Ask Every Time",
+  "connectingTo": "Connecting to {device}…",
+  "@connectingTo": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutSearch": "Search and commands",
+  "shortcutPages": "Home, Discover, Library, Calendar",
+  "shortcutFrameRate": "Frame rate",
+  "shortcutPlayPause": "Play or pause",
+  "shortcutSeek": "Seek 10 seconds",
+  "shortcutVolume": "Volume",
+  "shortcutMute": "Mute",
+  "shortcutFullScreen": "Full screen",
+  "shortcutNextEpisode": "Next episode",
+  "shortcutSkip": "Skip intro, recap or credits",
+  "shortcutPip": "Picture in picture",
+  "shortcutFrameStep": "Step a frame while paused",
+  "shortcutSubtitleSync": "Subtitle sync",
+  "shortcutScreenshot": "Screenshot",
+  "shortcutStats": "Playback stats",
+  "shortcutAll": "All shortcuts",
+  "player": "Player",
+  "creditCinemeta": "Catalogs and metadata, from Stremio",
+  "creditTorrentio": "Stream discovery",
+  "creditDebridNames": "Real-Debrid, AllDebrid, Premiumize, TorBox and Debrid-Link",
+  "creditDebrid": "Cached streaming",
+  "creditIntroDb": "Intro, recap and credits times, from introdb.app, under the Open Database License",
+  "creditTmdb": "Title details and credits. This product uses the TMDB API but is not endorsed or certified by TMDB.",
+  "creditMpvNames": "mpv and media_kit",
+  "creditMpv": "Video playback",
+  "creditFlutter": "Interface framework",
+  "creditInter": "Typeface, SIL Open Font License",
+  "creditPhosphor": "Icons, MIT License",
+  "waitingFor": "Waiting for {service}",
+  "@waitingFor": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadMissingFrom": "Download missing from {service}",
+  "@downloadMissingFrom": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "readyToPlay": "Ready to play",
+  "downloadingTo": "Downloading to {service} · {percent}%",
+  "@downloadingTo": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "readyToPlayOn": "Ready to play on {service}",
+  "@readyToPlayOn": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceUnavailableRetrying": "{service} unavailable · retrying",
+  "@serviceUnavailableRetrying": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "episodeAvailable": "{code} · {title} is available",
+  "@episodeAvailable": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNetworkMessage": "The connection to {service} dropped. Try again or choose another source.",
+  "@errorNetworkMessage": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "errorLinkExpiredMessage": "The download link expired. Try again for a fresh link.",
+  "errorNotReadyMessage": "{service} is preparing this file. Check back later or choose a cached source.",
+  "@errorNotReadyMessage": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "errorAuthMessage": "{service} rejected the credentials. Check your key in Settings.",
+  "@errorAuthMessage": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNoPremiumMessage": "{service} account needs an active premium subscription.",
+  "@errorNoPremiumMessage": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "errorBlockedMessage": "{service} blocked this connection. Check your network or VPN.",
+  "@errorBlockedMessage": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "errorUnsupportedMessage": "This source could not be played. Choose another source or open it externally.",
+  "errorUnknownMessage": "Playback stopped. Try again or choose another source.",
+  "findingStreams": "Finding streams",
+  "openingDownload": "Opening download",
+  "contacting": "Contacting {service}",
+  "@contacting": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "tryingAnotherSource": "Trying another source ({attempt} of {total})",
+  "@tryingAnotherSource": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "startingOn": "Starting on {device}",
+  "@startingOn": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "buffering": "Buffering",
+  "recapSkipped": "Recap skipped",
+  "introSkipped": "Intro skipped",
+  "tvVolume": "TV volume",
+  "castStarting": "Starting…",
+  "castBuffering": "Buffering…",
+  "castPlaying": "Playing",
+  "castPaused": "Paused",
+  "castFinished": "Finished",
+  "castStopped": "Stopped on the TV",
+  "castFailed": "The TV stopped playing",
+  "playingOn": "Playing on {device}",
+  "@playingOn": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "stopCasting": "Stop casting",
+  "subtitlesOffset": "Subtitles {offset}",
+  "@subtitlesOffset": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "screenshotSaved": "Screenshot saved to Pictures",
+  "screenshotFailed": "Could not save the screenshot",
+  "shortcutMiniplayer": "Miniplayer",
+  "sourceIsSlow": "This source is slow",
+  "bufferingPercent": "Buffering {percent}%",
+  "@bufferingPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "tryAnotherSource": "Try another source",
+  "anotherApp": "another app",
+  "progressHiddenIn": "Maku can’t see your progress in {player}.",
+  "@progressHiddenIn": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "progressSavedOnClose": "When you close {player}, Maku saves where you stopped.",
+  "@progressSavedOnClose": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "playInApp": "Play in Maku",
+  "openAgain": "Open Again",
+  "sources": "Sources",
+  "sourceReady": "Your source is ready.",
+  "retryOrChooseAnother": "Retry this source or choose another.",
+  "downloadLeavePlayer": "You can leave the player. Check the notification bell for updates.",
+  "tvCantPlay": "The TV can’t play this file",
+  "tvCantPlayMessage": "{device} couldn’t open this source. Try another source, or play it here.",
+  "@tvCantPlayMessage": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "tvLostStream": "The TV lost the stream",
+  "tvLostStreamMessage": "{device} stopped answering or couldn’t reach the stream. Try again, or play it here.",
+  "@tvLostStreamMessage": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "somethingWentWrong": "Something went wrong",
+  "connectService": "Connect {service}",
+  "@connectService": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "connectServiceMessage": "Maku plays cached sources through your {service} account.",
+  "@connectServiceMessage": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingCachedYet": "Nothing cached yet",
+  "nothingCachedYetMessage": "Turn on Show uncached sources in Settings → Sources to see download options.",
+  "playsOutsideApp": "Plays outside Maku",
+  "playsOutsideAppMessage": "Open this source in your preferred player.",
+  "linksOnly": "Links only",
+  "linksOnlyMessage": "Open one from Sources.",
+  "addonsDidntAnswer": "Add-ons didn’t answer",
+  "addonsDidntAnswerMessage": "{addons} didn’t answer. Try again.",
+  "@addonsDidntAnswerMessage": {
+    "placeholders": {
+      "addons": {
+        "type": "String"
+      }
+    }
+  },
+  "noSourcesFound": "No sources found",
+  "noSourcesFoundMessage": "No playable streams for this title yet.",
+  "serviceAccount": "{service} account",
+  "@serviceAccount": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "playNow": "Play now",
+  "playHere": "Play here",
+  "openMagnetLink": "Open magnet link",
+  "openExternally": "Open externally",
+  "copyLink": "Copy link",
+  "streamLinkCopied": "Stream link copied",
+  "seconds": "{value} s",
+  "@seconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "auto": "Auto",
+  "trackN": "Track {id}",
+  "@trackN": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "forced": "Forced",
+  "errorNetwork": "Connection lost",
+  "errorLinkExpired": "Link expired",
+  "errorNotReady": "Not cached yet",
+  "errorAuth": "{service} sign-in failed",
+  "@errorAuth": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "errorNoPremium": "Premium required",
+  "errorBlocked": "Connection blocked",
+  "errorUnsupported": "Can’t play this file",
+  "errorUnknown": "Playback stopped",
+  "failureNetwork": "Connection dropped",
+  "failureNotReady": "Not cached",
+  "failureAuth": "Rejected",
+  "failureNoPremium": "No premium",
+  "failureBlocked": "Blocked",
+  "failureUnsupported": "Can’t play",
+  "failureUnknown": "Failed",
+  "statResolution": "Resolution",
+  "statDecoder": "Decoder",
+  "statSoftware": "Software",
+  "statDropped": "Dropped",
+  "framesCount": "{count, plural, =1{1 frame} other{{count} frames}}",
+  "@framesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statCache": "Cache",
+  "statInput": "Input",
+  "statFirstFrame": "First frame",
+  "playback": "Playback",
+  "audioAndSubtitles": "Audio and subtitles",
+  "sleepTimer": "Sleep timer",
+  "minutesCount": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@minutesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelTimer": "Cancel timer",
+  "stopAfterThisEpisode": "Stop after this episode",
+  "pause": "Pause",
+  "nextEpisodeMenu": "Next Episode",
+  "startOverMenu": "Start Over",
+  "subtitles": "Subtitles",
+  "speed": "Speed",
+  "normalSpeed": "Normal",
+  "exitFullScreenMenu": "Exit Full Screen",
+  "fullScreenMenu": "Full Screen",
+  "stopCastingMenu": "Stop Casting",
+  "castToTvMenu": "Cast to TV…",
+  "hideStatsMenu": "Hide Stats",
+  "showStatsMenu": "Show Stats",
+  "takeScreenshotMenu": "Take Screenshot",
+  "copyStreamLinkMenu": "Copy Stream Link",
+  "streamLink": "Stream link",
+  "keyboardShortcutsMenu": "Keyboard Shortcuts",
+  "playbackSettings": "Playback settings",
+  "sourcesPlaying": "Sources, playing {quality}",
+  "@sourcesPlaying": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "unmute": "Unmute",
+  "back10Seconds": "Back 10 seconds",
+  "forward10Seconds": "Forward 10 seconds",
+  "exitFullScreen": "Exit full screen",
+  "startOver": "Start over",
+  "seek": "Seek",
+  "timeOf": "{position} of {length}",
+  "@timeOf": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "online": "Online",
+  "sync": "Sync",
+  "earlier": "Earlier",
+  "later": "Later",
+  "cachedState": "cached",
+  "cachedOnShort": "Cached on {service}",
+  "@cachedOnShort": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "playNextEpisode": "Play next episode, {title}",
+  "@playNextEpisode": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextIn": "Up next in {seconds}s",
+  "@upNextIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "chapters": "Chapters",
+  "chaptersAndIntroDb": "Chapters and IntroDB",
+  "noDownloadsYet": "No downloads yet",
+  "noDownloadsYetBody": "Choose Download on a movie, an episode’s menu or a stream to watch it later without a connection.",
+  "connectToDownload": "Connect {service} in Settings to save movies and episodes on this device.",
+  "@connectToDownload": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "openSettings": "Open Settings",
+  "onThisDevice": "On this device",
+  "pausedCount": "{count} paused",
+  "@pausedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingDownloading": "Nothing downloading",
+  "downloadingCount": "{count} downloading",
+  "@downloadingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadingOf": "{count} of {total} downloading",
+  "@downloadingOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "peakSpeed": "Peak {speed}/s",
+  "@peakSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "amountLeft": "{amount} left",
+  "@amountLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutToGo": "about {duration} to go",
+  "@aboutToGo": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadSpeed": "Download speed",
+  "waitingForWifi": "Waiting for Wi-Fi",
+  "idle": "Idle",
+  "storage": "Storage",
+  "movieCount": "{count, plural, =1{1 movie} other{{count} movies}}",
+  "@movieCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "used": "used",
+  "usedAndFree": "used · {free} free",
+  "@usedAndFree": {
+    "placeholders": {
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "downloads": "Downloads",
+  "other": "Other",
+  "free": "Free",
+  "notEnoughSpace": "Not enough free space to finish",
+  "largest": "Largest",
+  "diskUsage": "Downloads {downloads}, other {other}, free {free}",
+  "@diskUsage": {
+    "placeholders": {
+      "downloads": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadRemoved": "Download removed",
+  "downloadCancelled": "Download cancelled",
+  "goToSeries": "Go to Series",
+  "goToMovie": "Go to Movie",
+  "tryAgainMenu": "Try Again",
+  "removeDownload": "Remove Download",
+  "cancelDownload": "Cancel download",
+  "sizeOf": "{done} of {total}",
+  "@sizeOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "paused": "Paused",
+  "waitingForConnection": "Waiting for a connection",
+  "durationSeconds": "{seconds} s",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "durationLeft": "{duration} left",
+  "@durationLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursMinutesShort": "{hours} h {minutes} min",
+  "@hoursMinutesShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "restartEpisode": "Restart Episode",
+  "playFromBeginning": "Play from Beginning",
+  "removeFromWatchlistMenu": "Remove from Watchlist",
+  "addToWatchlistMenu": "Add to Watchlist",
+  "markAsUnwatchedMenu": "Mark as Unwatched",
+  "markAsWatchedMenu": "Mark as Watched",
+  "showInRecommendations": "Show in recommendations",
+  "notInterested": "Not interested",
+  "removeFromContinueWatchingMenu": "Remove from Continue Watching",
+  "removedFromContinueWatching": "Removed from Continue watching",
+  "moreLike": "{kind, select, anime{More {genre} Anime} series{More {genre} Series} other{More {genre} Movies}}",
+  "@moreLike": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "genre": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseStreamMenu": "Choose Stream…",
+  "markWatchedUpToHere": "Mark Watched Up to Here",
+  "markedUpTo": "Marked {code} and earlier as watched",
+  "@markedUpTo": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "watchTrailerMenu": "Watch Trailer",
+  "keepItOnTop": "Keep it on top",
+  "keepItOnTopBody": "This desktop doesn’t let apps float above other windows. Right-click the video and choose Always on Top.",
+  "expand": "Expand",
+  "pictureInPictureMenu": "Picture in Picture",
+  "stop": "Stop",
+  "miniplayerTitled": "Miniplayer, {title}",
+  "@miniplayerTitled": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "backToApp": "Back to App",
+  "summaryToWatchlist": "{count} to watchlist",
+  "@summaryToWatchlist": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryInWatchlist": "{count} in watchlist",
+  "@summaryInWatchlist": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryWatched": "{count} watched",
+  "@summaryWatched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryEpisodes": "{count, plural, =1{1 watched episode} other{{count} watched episodes}}",
+  "@summaryEpisodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryInProgress": "{count} in progress",
+  "@summaryInProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryAddons": "{count, plural, =1{1 add-on} other{{count} add-ons}}",
+  "@summaryAddons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryReminders": "{count, plural, =1{1 reminder} other{{count} reminders}}",
+  "@summaryReminders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryPreferences": "a few saved preferences",
+  "summaryNothing": "nothing",
+  "libraryExported": "Library exported",
+  "couldntExportLibrary": "Couldn’t export the library",
+  "couldntImportFile": "Couldn’t import that file",
+  "couldntOpenFile": "Couldn’t open that file",
+  "libraryReplaced": "Library replaced",
+  "backupSavedAs": "Backup saved as {file}",
+  "@backupSavedAs": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryImported": "Library imported",
+  "addedSummary": "Added {summary}",
+  "@addedSummary": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "couldntReplaceLibrary": "Couldn’t replace the library",
+  "backupFailedNothingChanged": "The backup couldn’t be saved, so nothing changed.",
+  "fileHas": "This file has {summary}.",
+  "@fileHas": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyInLibrary": "Everything in this file is already in your library.",
+  "addsSummary": "Adds {summary}.",
+  "@addsSummary": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "merge": "Merge",
+  "replace": "Replace",
+  "importMode": "Import mode",
+  "replaceWarning": "Your library and settings on this device are replaced. A backup is saved first.",
+  "cancel": "Cancel",
+  "lookingForTvs": "Looking for TVs…",
+  "searchAgain": "Search again",
+  "disconnect": "Disconnect",
+  "castFirewallLinux": "A firewall such as ufw can hide them: allow UDP 5353 (mDNS) and 1900 (SSDP) from your network.",
+  "castFirewallDesktop": "A firewall can hide them: let Maku accept incoming connections.",
+  "castHelp": "Maku looks for Chromecasts, AirPlay receivers and DLNA TVs on this network. Check the TV is on and on the same Wi-Fi.",
+  "castingTo": "Casting to {device}",
+  "@castingTo": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "couldntLoadThis": "Couldn’t load this",
+  "catalogNoTitles": "No titles in this catalog yet.",
+  "speedChartEmpty": "Download speed: no data yet",
+  "speedChartLabel": "Download speed over the last few minutes, peak {peak} a second",
+  "@speedChartLabel": {
+    "placeholders": {
+      "peak": {
+        "type": "String"
+      }
+    }
+  },
+  "agoTime": "{time} ago",
+  "@agoTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "now": "Now",
+  "lastDownload": "Last download",
+  "speedChartHint": "The speed shows here while something downloads",
+  "nowLower": "now",
+  "atTheEnd": "at the end",
+  "minutesSecondsShort": "{minutes} min {seconds} s",
+  "@minutesSecondsShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "reset": "Reset",
+  "subtitlePreviewText": "You said this would only take a minute.\nIt never takes a minute.",
+  "@subtitlePreviewText": {
+    "description": "Two lines of sample subtitle text, separated by a line break."
+  },
+  "apiToken": "API token",
+  "apiKey": "API key",
+  "debridService": "Debrid service",
+  "debridRejectedToken": "{service} didn’t accept that {token}",
+  "@debridRejectedToken": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "debridBlocked": "{service} blocked this connection",
+  "@debridBlocked": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "debridNeedsPremium": "{service} needs a premium account for this",
+  "@debridNeedsPremium": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "couldntReach": "Couldn’t reach {service}",
+  "@couldntReach": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "debridServiceNamed": "Debrid service: {service}",
+  "@debridServiceNamed": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "keyRejected": "Key rejected",
+  "premiumRequired": "Premium required",
+  "connectionBlocked": "Connection blocked",
+  "cantReach": "Can’t reach {service}",
+  "@cantReach": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "accountProblem": "Account problem",
+  "connected": "Connected",
+  "premium": "Premium",
+  "endsToday": "ends today",
+  "daysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteTokenFirst": "Paste your {token} first",
+  "@pasteTokenFirst": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "keyringSaveFailed": "Couldn’t save the key to your system keyring",
+  "keyringRemoveFailed": "Couldn’t remove the key from your system keyring",
+  "renewPremium": "Renew premium",
+  "update": "Update",
+  "checkAgain": "Check again",
+  "service": "Service",
+  "connect": "Connect",
+  "untilDate": "until {date}",
+  "@untilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "connectDebridService": "Connect a debrid service",
+  "toPlayInApp": "to play in Maku",
+  "premiumEndsToday": "Premium ends today",
+  "premiumEndsIn": "{count, plural, =1{Premium ends tomorrow} other{Premium ends in {count} days}}",
+  "@premiumEndsIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manage": "Manage",
+  "getYourToken": "Get your {token}",
+  "@getYourToken": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "pasteToken": "Paste {token}",
+  "@pasteToken": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "blurbRealDebrid": "The most widely used, with the largest cache.",
+  "blurbAllDebrid": "A large cache and many supported file hosts.",
+  "blurbPremiumize": "Cloud storage and Usenet in one plan.",
+  "blurbTorBox": "A newer service with fast downloads and Usenet.",
+  "blurbDebridLink": "A European service with a built-in seedbox.",
+  "welcomeTitle": "Welcome to Maku",
+  "onboardingRejectedToken": "{service} didn’t accept that {token}. Check you copied all of it.",
+  "@onboardingRejectedToken": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingBlocked": "{service} blocked this connection. Try turning off your VPN.",
+  "@onboardingBlocked": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNeedsPremium": "{service} needs a premium account for this.",
+  "@onboardingNeedsPremium": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingCouldntReach": "Couldn’t reach {service}. Check your connection and try again.",
+  "@onboardingCouldntReach": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "getStarted": "Get started",
+  "continueAction": "Continue",
+  "startWatching": "Start watching",
+  "chooseYourService": "Choose your service",
+  "chooseServiceBody": "Maku doesn’t host any video. It finds sources through Torrentio, and a debrid service turns them into direct, high-speed streams. Pick the one you have an account with.",
+  "switchServicesLater": "You can switch services later in Settings.",
+  "connectServiceBody": "Maku plays through your {service} account. Playback starts in seconds and nothing is torrented from your computer.",
+  "@connectServiceBody": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "signInStep": "Sign in to {service}. Playing needs a premium plan.",
+  "@signInStep": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "copyTokenStep": "Copy the {token} from your account.",
+  "@copyTokenStep": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "openTokenPage": "Open {token} page",
+  "@openTokenPage": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "pasteItHere": "Paste it here.",
+  "keptInKeyring": "Kept in your system keyring and only sent to {service} and Torrentio.",
+  "@keptInKeyring": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBody": "Movies and series in one calm place. Find something to watch, keep track of what you’ve seen, and play it right here.",
+  "featureDiscover": "What’s popular, top rated and new, by genre or year.",
+  "featureTrackTitle": "Keep track",
+  "featureTrack": "A watchlist, Continue watching, and a calendar of new episodes.",
+  "featurePlayTitle": "Press Play",
+  "featurePlay": "Maku picks the best source for your screen and plays it in its own player.",
+  "featureAddons": "Works with Stremio add-ons for more sources and subtitles.",
+  "signedInTo": "Signed in to {service}.",
+  "@signedInTo": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "signedInAs": "Signed in to {service} as {name}.",
+  "@signedInAs": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allSet": "You’re all set",
+  "streamsWontPlay": "{problem}. Streams won’t play until this is fixed.",
+  "@streamsWontPlay": {
+    "placeholders": {
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumActive": "Premium is active.",
+  "premiumUntil": "Premium until {date}.",
+  "@premiumUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tipSearch": "Search for any movie, series or person",
+  "tipRightClick": "Any title, for more options",
+  "connectedAs": "Connected as {name}",
+  "@connectedAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "change": "Change",
+  "rightClick": "Right-click",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "connectDebridToDownload": "Connect a debrid service to download",
+  "downloadsSavedFrom": "Downloads are saved from {service} links.",
+  "@downloadsSavedFrom": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "preparingDownload": "Preparing download",
+  "waitsForWifi": "waits for Wi-Fi",
+  "noCachedSource": "No cached {service} source was found. Pick one from Streams.",
+  "@noCachedSource": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "couldntDownload": "Couldn’t download",
+  "checkConnectionTryAgain": "Check your connection and try again.",
+  "waitingForWifiOrConnection": "Waiting for Wi-Fi or a connection",
+  "queued": "Queued",
+  "bytesOf": "{done} of {total}",
+  "@bytesOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseDownload": "Pause download",
+  "resumeDownload": "Resume download",
+  "downloadEpisode": "Download Episode",
+  "downloadForOffline": "Download for offline",
+  "removeDownloadItem": "Remove download",
+  "languageMultiple": "Multiple languages",
+  "languageDualAudio": "Dual audio",
+  "languageLatinSpanish": "Latin Spanish",
+  "languageCantonese": "Cantonese",
+  "languageCzech": "Czech",
+  "languageSlovak": "Slovak",
+  "languageDanish": "Danish",
+  "languageSwedish": "Swedish",
+  "languageNorwegian": "Norwegian",
+  "languageFinnish": "Finnish",
+  "languageThai": "Thai",
+  "languageGreek": "Greek",
+  "languageHungarian": "Hungarian",
+  "languageRomanian": "Romanian",
+  "languageBulgarian": "Bulgarian",
+  "languageCroatian": "Croatian",
+  "languageSerbian": "Serbian",
+  "languageHebrew": "Hebrew",
+  "languageVietnamese": "Vietnamese",
+  "languageIndonesian": "Indonesian",
+  "languageMalay": "Malay",
+  "languageFilipino": "Filipino",
+  "languagePersian": "Persian",
+  "languageUrdu": "Urdu",
+  "languageLithuanian": "Lithuanian",
+  "languageLatvian": "Latvian",
+  "languageEstonian": "Estonian",
+  "matchesQualitySetting": "Matches your quality setting",
+  "qualityFallback": "{quality} fallback for {target}",
+  "@qualityFallback": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "dataSaver": "Data saver",
+  "sizeUnknown": "Size unknown",
+  "directSource": "Direct source",
+  "seedCountUnknown": "Seed count unknown",
+  "apiAnswered": "{service} answered {status}",
+  "@apiAnswered": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "apiTookTooLong": "{service} took too long to answer",
+  "@apiTookTooLong": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "apiNoRecord": "{service} has no record of {id}",
+  "@apiNoRecord": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "apiDebridManifest": "Connect {service} from Settings instead of installing a manifest with a token",
+  "@apiDebridManifest": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "apiNoManifestAt": "No add-on manifest at {host}",
+  "@apiNoManifestAt": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "apiNoManifestHere": "No add-on manifest at that address",
+  "apiNotManifest": "That URL doesn’t serve a Stremio add-on manifest",
+  "couldntReachAddon": "Couldn’t reach that add-on",
+  "searchFailed": "Search didn’t work. Try again.",
+  "watchSubscription": "Subscription",
+  "watchFree": "Free",
+  "watchFreeWithAds": "Free with ads",
+  "watchRentOrBuy": "Rent or buy",
+  "watchRent": "Rent",
+  "watchBuy": "Buy",
+  "watchSubAndDub": "Sub and dub",
+  "watchSubtitled": "Subtitled",
+  "offlineFileRemoved": "The file was removed. Download it again.",
+  "offlineCouldNotStart": "The download could not start.",
+  "offlineNoConnection": "No connection. Resume to try again.",
+  "offlineNoSpace": "Not enough free space.",
+  "offlineServerRefused": "The server refused the download (HTTP {code}).",
+  "@offlineServerRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineFailed": "The download failed. Resume to try again.",
+  "offlineFileMissing": "The finished file is missing. Download it again.",
+  "downloadedForOffline": "Downloaded for offline",
+  "noPlayerChosen": "No player chosen",
+  "couldntOpenThePlayer": "Couldn’t open the player",
+  "couldntStartPlayer": "Couldn’t start {player}",
+  "@couldntStartPlayer": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "couldntOpenPlayer": "Couldn’t open {player}",
+  "@couldntOpenPlayer": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "hashMatch": "Hash match",
+  "filenameMatch": "Filename match",
+  "castUnreachable": "Couldn’t reach {device}. Check it is on and on the same network.",
+  "@castUnreachable": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castLost": "Lost the connection to {device}.",
+  "@castLost": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castNeedsPairing": "{device} needs pairing or a password, which Maku can’t do yet.",
+  "@castNeedsPairing": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryNotMaku": "This file isn’t a Maku library.",
+  "libraryNewerVersion": "This library was exported by a newer version of Maku. Update Maku to import it.",
+  "libraryTooLarge": "This file is too large to be a Maku library.",
+  "close": "Close",
+  "save": "Save",
+  "seeAll": "See all",
+  "loadingEllipsis": "Loading…",
+  "noMatches": "No matches",
+  "chooseEllipsis": "Choose…",
+  "dismiss": "Dismiss",
+  "verified": "Verified",
+  "minimize": "Minimize",
+  "maximize": "Maximize",
+  "restore": "Restore",
+  "scrollLeft": "Scroll left",
+  "scrollRight": "Scroll right",
+  "loading": "Loading",
+  "countUnread": "{label}, {count} unread",
+  "@countUnread": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratedOutOf10": "Rated {rating} out of 10",
+  "@ratedOutOf10": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  }
+}

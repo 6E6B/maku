@@ -1,0 +1,97 @@
+name: maku
+description: "Maku — a minimal movie & series streaming app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  material_ui: ^1.1.0
+  http: ^1.6.0
+  path_provider: ^2.1.6
+  url_launcher: ^6.3.3
+  phosphor_flutter: ^2.1.0
+  flutter_secure_storage: ^10.0.0
+  crypto: ^3.0.7
+  dbus: ^0.7.12
+  ffi: ^2.1.4
+  file_picker: ^13.4.1
+  background_downloader: ^9.7.1
+  flutter_svg: ^2.5.1
+  xml: ^7.0.1
+  # Pinned in dependency_overrides below.
+  media_kit: any
+  media_kit_video: any
+  media_kit_libs_video: any
+
+# media_kit is pinned to one upstream commit. media_kit_video is vendored: that
+# commit plus media-kit PR #1466 (GPU rendering on Linux with Flutter 3.38+).
+# See third_party/README.md.
+dependency_overrides:
+  media_kit:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      ref: 16ea5564266ae7e6a53df62c6cff4ba69e9288d9
+      path: media_kit
+  media_kit_video:
+    path: third_party/media_kit_video
+  media_kit_libs_video:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      ref: 16ea5564266ae7e6a53df62c6cff4ba69e9288d9
+      path: libs/universal/media_kit_libs_video
+  media_kit_libs_linux:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      ref: 16ea5564266ae7e6a53df62c6cff4ba69e9288d9
+      path: libs/linux/media_kit_libs_linux
+  media_kit_libs_android_video:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      ref: 16ea5564266ae7e6a53df62c6cff4ba69e9288d9
+      path: libs/android/media_kit_libs_android_video
+  media_kit_libs_windows_video:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      ref: 16ea5564266ae7e6a53df62c6cff4ba69e9288d9
+      path: libs/windows/media_kit_libs_windows_video
+  media_kit_libs_macos_video:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      ref: 16ea5564266ae7e6a53df62c6cff4ba69e9288d9
+      path: libs/macos/media_kit_libs_macos_video
+  media_kit_libs_ios_video:
+    git:
+      url: https://github.com/media-kit/media-kit.git
+      ref: 16ea5564266ae7e6a53df62c6cff4ba69e9288d9
+      path: libs/ios/media_kit_libs_ios_video
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/icon.svg
+    - assets/fonts/inter/OFL.txt
+    - assets/ratings/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter.ttf
+        - asset: assets/fonts/inter/Inter-Italic.ttf
+          style: italic

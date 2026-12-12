@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <title>Maku — Cue</title>
+  <rect width="128" height="128" rx="29" fill="#F17B58"/>
+  <path fill="#161618" d="
+    M18 92V60
+    A24 24 0 0 1 57.5 41.68
+    A24 24 0 0 1 89.2 42.3
+    L109.6 60.95
+    A5.5 5.5 0 0 1 109.6 69.05
+    L85.02 91.5
+    A3 3 0 0 1 80 89.28
+    V60a7 7 0 0 0-14 0
+    V83a9 9 0 0 1-9 9h-8
+    V60a7 7 0 0 0-14 0
+    V83a9 9 0 0 1-9 9Z"/>
+</svg>

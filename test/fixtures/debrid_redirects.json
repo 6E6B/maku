@@ -1,0 +1,10 @@
+{
+  "cached": {"status": 302, "location": "https://example.download.invalid/signed/video.mkv"},
+  "downloading": {"status": 302, "location": "/videos/downloading_v3.mp4"},
+  "access": {"status": 302, "location": "/videos/failed_access_v3.mp4"},
+  "blocked": {"status": 302, "location": "/videos/blocked_access_v2.mp4"},
+  "invalid": {"status": 401},
+  "premium": {"status": 402},
+  "unavailable": {"status": 302, "location": "/videos/failed_opening_v3.mp4"},
+  "failed": {"status": 502}
+}

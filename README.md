@@ -1,0 +1,49 @@
+<p align="center">
+  <img src="assets/icon.svg" width="96" height="96" alt="Maku icon">
+</p>
+
+<h1 align="center">Maku</h1>
+
+<p align="center">A minimal movie and series player for debrid services.</p>
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/home.webp" alt="Home"></td>
+    <td><img src="docs/screenshots/discover.webp" alt="Discover"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/details-series.webp" alt="Series details"></td>
+    <td><img src="docs/screenshots/details-movie.webp" alt="Movie details"></td>
+  </tr>
+</table>
+
+## Features
+
+- Streams via Torrentio with Real-Debrid, AllDebrid, Premiumize, TorBox or Debrid-Link
+- Browse, search and discover with Cinemeta, plus ratings and cast from TMDB, Kitsu and Wikidata
+- Watchlist, progress, history and a calendar of upcoming episodes
+- Subtitles from OpenSubtitles, and support for other Stremio add-ons
+- Cast to Chromecast, DLNA and AirPlay
+- Offline downloads
+- Linux, Windows, macOS, Android and iOS
+
+## Getting started
+
+Install a release build, pick your debrid service on first launch and paste its API token. The token is stored in the system keyring.
+
+## Building
+
+Requires Flutter 3.50.1. On Linux, install the GTK 3, libmpv, libepoxy and libsecret development packages.
+
+```sh
+flutter run
+flutter build linux --release   # or windows, macos, apk, ios
+```
+
+TMDB features need a read access token at build time: put it under `TMDB_READ_TOKEN` in a JSON file outside the repo and pass `--dart-define-from-file=<file>`.
+
+See the [guide](docs/guide.md) for details on every feature and platform-specific release notes.
+
+## License
+
+[GPL-3.0-or-later](LICENSE).

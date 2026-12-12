@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@APPLICATION_ID@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Maku</name>
+  <summary>Stream movies and series</summary>
+  <developer id="io.github._6e6b">
+    <name>6E6B</name>
+  </developer>
+  <description>
+    <p>
+      Maku is a minimal movie and series app that plays debrid streams through Torrentio.
+      It works with Real-Debrid, AllDebrid, Premiumize, TorBox and Debrid-Link, and with
+      Stremio add-ons for extra streams, catalogs and subtitles.
+    </p>
+    <ul>
+      <li>Track series progress, new episodes and watch history</li>
+      <li>Cast to Chromecast, DLNA and AirPlay receivers</li>
+      <li>Download titles for offline playback</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">@APPLICATION_ID@.desktop</launchable>
+  <url type="homepage">https://github.com/6E6B/media</url>
+  <url type="bugtracker">https://github.com/6E6B/media/issues</url>
+  <url type="vcs-browser">https://github.com/6E6B/media</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#F17B58</color>
+    <color type="primary" scheme_preference="dark">#161618</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>@BINARY_NAME@</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-12-11"/>
+  </releases>
+</component>
