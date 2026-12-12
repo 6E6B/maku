@@ -84,10 +84,27 @@ class SubtitleResult {
   ].where((s) => s.isNotEmpty).join(' · ');
 }
 
+/// The size of each end [_openSubtitlesHash] sums.
+const _hashChunk = 64 * 1024;
+
+/// The OpenSubtitles hash: the file size plus every little-endian 64-bit word
+/// of its first and last [_hashChunk] bytes, modulo 2^64. BigInt keeps words
+/// with the high bit set correct.
+String _openSubtitlesHash(int size, Uint8List head, Uint8List tail) {
+  var sum = BigInt.from(size);
+  for (final bytes in [head, tail]) {
+    final data = ByteData.sublistView(bytes);
+    for (var i = 0; i < _hashChunk; i += 8) {
+      sum += (BigInt.from(data.getUint32(i + 4, Endian.little)) << 32) + BigInt.from(data.getUint32(i, Endian.little));
+    }
+  }
+  return (sum % (BigInt.one << 64)).toRadixString(16).padLeft(16, '0');
+}
+
 /// The OpenSubtitles hash of a downloaded file: the same sum over its first
 /// and last 64 KB that [identifySubtitleRelease] reads with range requests.
 Future<SubtitleRelease> _identifyLocal(String path, StreamSource stream) async {
-  const count = 64 * 1024;
+  const count = _hashChunk;
   final filename = stream.filename.isNotEmpty ? stream.filename : path.split(RegExp(r'[/\\]')).last;
   if (stream.videoHash != null && stream.videoSize != null) return (hash: stream.videoHash, size: stream.videoSize, filename: filename);
   RandomAccessFile? file;
@@ -99,15 +116,7 @@ Future<SubtitleRelease> _identifyLocal(String path, StreamSource stream) async {
     await file.setPosition(size - count);
     final tail = await file.read(count);
     if (head.length != count || tail.length != count) return (hash: null, size: size, filename: filename);
-    var sum = BigInt.from(size);
-    final modulus = BigInt.one << 64;
-    for (final bytes in [head, tail]) {
-      final data = ByteData.sublistView(bytes);
-      for (var i = 0; i < count; i += 8) {
-        sum += (BigInt.from(data.getUint32(i + 4, Endian.little)) << 32) + BigInt.from(data.getUint32(i, Endian.little));
-      }
-    }
-    return (hash: (sum % modulus).toRadixString(16).padLeft(16, '0'), size: size, filename: filename);
+    return (hash: _openSubtitlesHash(size, head, tail), size: size, filename: filename);
   } catch (_) {
     return (hash: stream.videoHash, size: stream.videoSize, filename: filename);
   } finally {
@@ -119,7 +128,7 @@ Future<SubtitleRelease> _identifyLocal(String path, StreamSource stream) async {
 /// file's path.
 Future<SubtitleRelease> identifySubtitleRelease(String url, StreamSource stream, {http.Client? client}) async {
   if (!url.startsWith('http://') && !url.startsWith('https://')) return _identifyLocal(url, stream);
-  const count = 64 * 1024;
+  const count = _hashChunk;
   final uri = Uri.parse(url);
   final filename = stream.filename.isNotEmpty ? stream.filename : uri.pathSegments.lastOrNull;
   if (stream.videoHash != null && stream.videoSize != null) return (hash: stream.videoHash, size: stream.videoSize, filename: filename);
@@ -150,17 +159,7 @@ Future<SubtitleRelease> identifySubtitleRelease(String url, StreamSource stream,
     if (start != 0 || size < 2 * count) return (hash: stream.videoHash, size: size, filename: filename);
     final (tail, endStart, endSize) = await range('bytes=${size - count}-${size - 1}');
     if (endStart != size - count || endSize != size) return (hash: null, size: size, filename: filename);
-    // The format is an unsigned little-endian sum modulo 2^64. BigInt also
-    // preserves correctness when reading a word with its high bit set.
-    var sum = BigInt.from(size);
-    final modulus = BigInt.one << 64;
-    for (final bytes in [head, tail]) {
-      final data = ByteData.sublistView(bytes);
-      for (var i = 0; i < count; i += 8) {
-        sum += (BigInt.from(data.getUint32(i + 4, Endian.little)) << 32) + BigInt.from(data.getUint32(i, Endian.little));
-      }
-    }
-    return (hash: (sum % modulus).toRadixString(16).padLeft(16, '0'), size: size, filename: filename);
+    return (hash: _openSubtitlesHash(size, head, tail), size: size, filename: filename);
   } catch (_) {
     return (hash: stream.videoHash, size: stream.videoSize, filename: filename);
   } finally {

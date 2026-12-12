@@ -258,6 +258,8 @@ class _SpotlightState extends State<_Spotlight> {
       if (mounted) setState(f);
     }
 
+    // Every lookup here only enriches the pick; on failure it keeps what the
+    // catalog gave.
     var m = slim;
     if (!slim.detailed) {
       try {
