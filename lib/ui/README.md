@@ -89,6 +89,7 @@ Use `itemTitle()` for a card or list title above metadata. Allow two lines when 
 | `Panel`, `Rule` | A raised card grouping related content, and a hairline. |
 | `ListItem` | A row with leading art, title, subtitle, meta and actions that can appear on hover; `unread`, `selected` and `dim` states. |
 | `ShelfScroller` | A horizontal shelf with edge fades and arrows that appear on hover and step 80% of the view. |
+| `ScrollEdges` | State mixin: whether a horizontal scroll has more to show back and forward, for custom edge fades and arrows. |
 | `WindowControls` | Minimize, maximize/restore and close for the custom title bar. Glyphs are drawn on whole device pixels; close turns red on hover; everything fades back when the window loses focus. |
 | `NavItem` | Sidebar rows. The active row gets the lit overlay and an accent icon. |
 | `EmptyState` | What to show when a list has nothing in it, and what to do next. |

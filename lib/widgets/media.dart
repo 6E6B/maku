@@ -328,10 +328,8 @@ class Shelf extends StatefulWidget {
   State<Shelf> createState() => _ShelfState();
 }
 
-class _ShelfState extends State<Shelf> {
+class _ShelfState extends State<Shelf> with ScrollEdges {
   final _controller = ScrollController();
-  bool _canBack = false;
-  bool _canForward = false;
 
   @override
   void initState() {
@@ -340,17 +338,7 @@ class _ShelfState extends State<Shelf> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _sync());
   }
 
-  void _sync() {
-    if (!_controller.hasClients) return;
-    final p = _controller.position;
-    final back = p.pixels > 1;
-    final fwd = p.pixels < p.maxScrollExtent - 1;
-    if (back == _canBack && fwd == _canForward) return;
-    setState(() {
-      _canBack = back;
-      _canForward = fwd;
-    });
-  }
+  void _sync() => syncScrollEdges(_controller);
 
   void _page(int dir) {
     final p = _controller.position;
@@ -381,7 +369,7 @@ class _ShelfState extends State<Shelf> {
             widget.title,
             count: widget.count,
             onSeeAll: widget.onSeeAll,
-            trailing: layout.compact || !(_canBack || _canForward)
+            trailing: layout.compact || !(canScrollBack || canScrollForward)
                 ? null
                 : Padding(
                     padding: EdgeInsets.only(right: widget.onSeeAll == null ? 0 : 12),
@@ -392,7 +380,7 @@ class _ShelfState extends State<Shelf> {
                           size: Ctl.md,
                           kind: BtnKind.secondary,
                           hint: context.l10n.scrollBack,
-                          onTap: _canBack ? () => _page(-1) : null,
+                          onTap: canScrollBack ? () => _page(-1) : null,
                         ),
                         const SizedBox(width: 6),
                         IconBtn(
@@ -400,7 +388,7 @@ class _ShelfState extends State<Shelf> {
                           size: Ctl.md,
                           kind: BtnKind.secondary,
                           hint: context.l10n.scrollForward,
-                          onTap: _canForward ? () => _page(1) : null,
+                          onTap: canScrollForward ? () => _page(1) : null,
                         ),
                       ],
                     ),

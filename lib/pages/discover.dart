@@ -306,11 +306,9 @@ class _FilterBar extends StatefulWidget {
   State<_FilterBar> createState() => _FilterBarState();
 }
 
-class _FilterBarState extends State<_FilterBar> {
+class _FilterBarState extends State<_FilterBar> with ScrollEdges {
   final _controller = ScrollController();
   final _selectedKey = GlobalKey();
-  bool _canBack = false;
-  bool _canForward = false;
 
   @override
   void initState() {
@@ -343,18 +341,7 @@ class _FilterBarState extends State<_FilterBar> {
     );
   });
 
-  void _sync() {
-    if (!_controller.hasClients) return;
-    final p = _controller.position;
-    final back = p.pixels > 1;
-    final fwd = p.pixels < p.maxScrollExtent - 1;
-    if (back != _canBack || fwd != _canForward) {
-      setState(() {
-        _canBack = back;
-        _canForward = fwd;
-      });
-    }
-  }
+  void _sync() => syncScrollEdges(_controller);
 
   void _wheel(PointerSignalEvent e) {
     if (e is! PointerScrollEvent || !_controller.hasClients) return;
@@ -464,8 +451,8 @@ class _FilterBarState extends State<_FilterBar> {
               ),
             ),
           ),
-          edge(true, _canBack),
-          edge(false, _canForward),
+          edge(true, canScrollBack),
+          edge(false, canScrollForward),
         ],
       ),
     );

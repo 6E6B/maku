@@ -43,19 +43,34 @@ class ShelfScroller extends StatefulWidget {
   final ScrollController? controller;
 
   @override
-  State<ShelfScroller> createState() => ShelfScrollerState();
+  State<ShelfScroller> createState() => _ShelfScrollerState();
 }
 
-class ShelfScrollerState extends State<ShelfScroller> {
+/// Whether a horizontal scroll has more to show back and forward, for edge
+/// fades and arrows. Call [syncScrollEdges] when the position or extent changes.
+mixin ScrollEdges<T extends StatefulWidget> on State<T> {
+  bool _canScrollBack = false;
+  bool _canScrollForward = false;
+  bool get canScrollBack => _canScrollBack;
+  bool get canScrollForward => _canScrollForward;
+
+  void syncScrollEdges(ScrollController controller) {
+    if (!mounted || !controller.hasClients) return;
+    final p = controller.position;
+    final back = p.pixels > 1;
+    final forward = p.pixels < p.maxScrollExtent - 1;
+    if (back == _canScrollBack && forward == _canScrollForward) return;
+    setState(() {
+      _canScrollBack = back;
+      _canScrollForward = forward;
+    });
+  }
+}
+
+class _ShelfScrollerState extends State<ShelfScroller> with ScrollEdges {
   late final ScrollController _own = ScrollController();
   ScrollController get _scroll => widget.controller ?? _own;
-  bool _prev = false;
-  bool _next = false;
   bool _hover = false;
-
-  /// Whether there's more to scroll back and forward, for outside controls.
-  bool get canBack => _prev;
-  bool get canForward => _next;
 
   @override
   void initState() {
@@ -74,18 +89,7 @@ class ShelfScrollerState extends State<ShelfScroller> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
   }
 
-  void _measure() {
-    if (!mounted || !_scroll.hasClients) return;
-    final p = _scroll.position;
-    final prev = p.pixels > 1;
-    final next = p.pixels < p.maxScrollExtent - 1;
-    if (prev != _prev || next != _next) {
-      setState(() {
-        _prev = prev;
-        _next = next;
-      });
-    }
-  }
+  void _measure() => syncScrollEdges(_scroll);
 
   /// Scrolls 80% of the view back (-1) or forward (1).
   void step(int by) {
@@ -169,10 +173,10 @@ class ShelfScrollerState extends State<ShelfScroller> {
                 ),
               ),
             ),
-            Positioned(left: 0, top: 0, bottom: 0, child: fade(_prev, Alignment.centerLeft)),
-            Positioned(right: 0, top: 0, bottom: 0, child: fade(_next, Alignment.centerRight)),
-            if (_prev) Positioned(left: 4, top: arrowTop, child: arrow(-1)),
-            if (_next) Positioned(right: 4, top: arrowTop, child: arrow(1)),
+            Positioned(left: 0, top: 0, bottom: 0, child: fade(canScrollBack, Alignment.centerLeft)),
+            Positioned(right: 0, top: 0, bottom: 0, child: fade(canScrollForward, Alignment.centerRight)),
+            if (canScrollBack) Positioned(left: 4, top: arrowTop, child: arrow(-1)),
+            if (canScrollForward) Positioned(right: 4, top: arrowTop, child: arrow(1)),
           ],
         ),
       ),
