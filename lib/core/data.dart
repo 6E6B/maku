@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'package:crypto/crypto.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../playback/resolver.dart';
+import '../playback/debrid_route.dart';
 import '../l10n/l10n.dart';
 
 /// Models for the Stremio add-on protocol: Cinemeta metadata, stream add-ons
@@ -420,7 +420,7 @@ class Media {
     return i >= 0 && i + 1 < list.length ? list[i + 1] : null;
   }
 
-  /// Episodes that have aired, for picking a sensible default.
+  /// The first episode outside the specials season, for picking a sensible default.
   Episode? get firstEpisode {
     for (final e in episodes) {
       if (e.season > 0) return e;
@@ -428,8 +428,7 @@ class Media {
     return null;
   }
 
-  /// Cinemeta serves posters at small / medium / large.
-  String? posterAt(String size) => poster?.replaceFirst('/poster/small/', '/poster/$size/');
+  /// Cinemeta serves backgrounds at small / medium / large.
   String? backgroundAt(String size) => background?.replaceFirst('/background/medium/', '/background/$size/');
 
   List<Person> get people => credits();
@@ -710,6 +709,7 @@ final _captureRe = RegExp(r'\b(?:hd[ ._-]?(?:cam|ts|tc)|camrip|telesync|telecine
 final _youtubeIdRe = RegExp(r'^[a-zA-Z0-9_-]{11}$');
 final _infoHashRe = RegExp(r'^(?:[a-f0-9]{40}|[a-z2-7]{32})$', caseSensitive: false);
 final _flagRe = RegExp(r'([\u{1F1E6}-\u{1F1FF}]{2})', unicode: true);
+final _dolbyVisionRe = RegExp(r'\bdv\b|dolby.?vision|\bdovi\b');
 
 /// A stream as returned by any Stremio stream add-on, with Torrentio's
 /// conventions (resolution in the name, seeders/size/provider in the title)
@@ -828,7 +828,7 @@ class StreamSource {
 
   bool get dolbyVisionOnly {
     final label = _haystack;
-    if (!RegExp(r'\b(?:dv|dolby[ .-]?vision|dovi)\b').hasMatch(label)) return false;
+    if (!_dolbyVisionRe.hasMatch(label)) return false;
     if (RegExp(r'\b(?:hdr(?:10|10\+)?|hlg|(?:p|profile[ .-]*)[78])\b').hasMatch(label)) return false;
     return RegExp(r'\b(?:p|profile[ .-]*)5\b').hasMatch(label) || source == 'WEB';
   }
@@ -852,7 +852,7 @@ class StreamSource {
 
   String? get hdr {
     final h = _haystack;
-    if (RegExp(r'\bdv\b|dolby.?vision|\bdovi\b').hasMatch(h)) return 'Dolby Vision';
+    if (_dolbyVisionRe.hasMatch(h)) return 'Dolby Vision';
     if (h.contains('hdr10+')) return 'HDR10+';
     if (h.contains('hdr')) return 'HDR';
     return null;

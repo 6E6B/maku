@@ -6,14 +6,16 @@ import 'package:http/http.dart' as http;
 
 import 'data.dart';
 import '../l10n/l10n.dart';
-import '../playback/resolver.dart';
+import '../playback/debrid_route.dart';
 import '../playback/segments.dart';
 import '../playback/subtitles.dart';
 import 'title_details.dart';
 
-const cinemetaUrl = 'https://v3-cinemeta.strem.io/manifest.json';
-const torrentioUrl = 'https://torrentio.strem.fun/manifest.json';
-const kitsuUrl = 'https://anime-kitsu.strem.fun/manifest.json';
+const cinemetaHost = 'v3-cinemeta.strem.io';
+const kitsuHost = 'anime-kitsu.strem.fun';
+const cinemetaUrl = 'https://$cinemetaHost/manifest.json';
+const torrentioUrl = 'https://$torrentioHost/manifest.json';
+const kitsuUrl = 'https://$kitsuHost/manifest.json';
 
 /// The community TMDB add-on. Its records carry the billed cast with
 /// characters and headshots, which Cinemeta lacks.
@@ -69,8 +71,8 @@ class Api {
     return n;
   }
 
-  static const _cinemeta = 'https://v3-cinemeta.strem.io';
-  static const _kitsu = 'https://anime-kitsu.strem.fun';
+  static const _cinemeta = 'https://$cinemetaHost';
+  static const _kitsu = 'https://$kitsuHost';
   static const _timeout = Duration(seconds: 15);
 
   Future<Object?> _get(

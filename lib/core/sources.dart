@@ -1,6 +1,6 @@
 import 'api.dart';
 import 'data.dart';
-import '../playback/resolver.dart';
+import '../playback/debrid_route.dart';
 
 /// The sources Maku is built on. They're always asked, never listed as add-ons
 /// and never saved with the library: `AppState.addons` holds only the extras
@@ -34,7 +34,7 @@ final torrentio = Addon.fromManifest(torrentioUrl, const {
   ],
   'types': ['movie', 'series', 'anime', 'other'],
   'idPrefixes': ['tt', 'kitsu'],
-  'logo': 'https://torrentio.strem.fun/images/logo_v1.png',
+  'logo': 'https://$torrentioHost/images/logo_v1.png',
 });
 
 /// Anime catalogs and records, with Kitsu's own ids and numbering: one entry
@@ -50,7 +50,8 @@ final kitsu = Addon.fromManifest(kitsuUrl, const {
   'logo': 'https://i.imgur.com/7N6XGoO.png',
 });
 
-const openSubtitlesUrl = 'https://opensubtitles-v3.strem.io/manifest.json';
+const openSubtitlesHost = 'opensubtitles-v3.strem.io';
+const openSubtitlesUrl = 'https://$openSubtitlesHost/manifest.json';
 
 final openSubtitles = Addon.fromManifest(openSubtitlesUrl, const {
   'id': openSubtitlesId,
@@ -67,12 +68,11 @@ const cinemetaId = 'com.linvo.cinemeta';
 const torrentioId = 'com.stremio.torrentio.addon';
 const openSubtitlesId = 'org.stremio.opensubtitlesv3';
 const kitsuId = 'community.anime.kitsu';
-const kitsuHost = 'anime-kitsu.strem.fun';
 
 const _hosts = {
-  'v3-cinemeta.strem.io': 'Cinemeta',
+  cinemetaHost: 'Cinemeta',
   torrentioHost: 'Torrentio',
-  'opensubtitles-v3.strem.io': 'OpenSubtitles',
+  openSubtitlesHost: 'OpenSubtitles',
   kitsuHost: 'Anime Kitsu',
 };
 const _ids = {cinemetaId: 'Cinemeta', torrentioId: 'Torrentio', openSubtitlesId: 'OpenSubtitles', kitsuId: 'Anime Kitsu'};
@@ -87,12 +87,8 @@ String? builtInNameForUrl(String url) {
   return _hosts[host?.toLowerCase()];
 }
 
-bool isBuiltInUrl(String url) => builtInNameForUrl(url) != null;
-
 /// The built-in source a manifest describes, by its id, or null.
 String? builtInNameForManifest(Map<String, dynamic> manifest) => _ids[manifest['id']];
-
-bool isBuiltInManifest(Map<String, dynamic> manifest) => builtInNameForManifest(manifest) != null;
 
 /// The built-in source [a] is ("Torrentio"), by address or manifest id, or null.
 String? builtInName(Addon a) => builtInNameForUrl(a.transportUrl) ?? builtInNameForManifest(a.manifest);

@@ -2,78 +2,19 @@ import 'dart:async';
 
 import 'package:http/http.dart' as http;
 
-import 'debrid_provider.dart';
+import 'debrid_route.dart';
 import 'engine.dart';
 
-export 'debrid_provider.dart';
+export 'debrid_route.dart';
 
-const torrentioHost = 'torrentio.strem.fun';
 const _timeout = Duration(seconds: 15);
-
-bool isTorrentio(Uri uri) => uri.scheme == 'https' && uri.host == torrentioHost;
-
-typedef DebridLogin = ({DebridProvider provider, String token});
-
-/// The debrid sign-in inside a Torrentio manifest URL (`…/torbox=KEY|…/manifest.json`).
-DebridLogin? torrentioManifestLogin(Uri uri) {
-  if (!isTorrentio(uri) || uri.pathSegments.lastOrNull != 'manifest.json') return null;
-  for (final option in uri.pathSegments.expand((segment) => segment.split('|'))) {
-    final at = option.indexOf('=');
-    if (at <= 0) continue;
-    if (DebridProvider.byKey(option.substring(0, at)) case final provider?) {
-      return (provider: provider, token: option.substring(at + 1));
-    }
-  }
-  return null;
-}
-
-/// The Real-Debrid token an older Maku kept in its saved Torrentio URL.
-String? torrentioManifestToken(Uri uri) => switch (torrentioManifestLogin(uri)) {
-  (provider: DebridProvider.realDebrid, :final token) => token,
-  _ => null,
-};
-
-int? _tokenSegment(Uri uri) {
-  if (!isTorrentio(uri)) return null;
-  final segments = uri.pathSegments;
-  if (segments.length > 2 && DebridProvider.byKey(segments[0]) != null) return 1;
-  if (segments.length > 3 && segments[0] == 'resolve' && DebridProvider.byKey(segments[1]) != null) return 2;
-  return null;
-}
-
-bool isDebridRoute(Uri uri) => _tokenSegment(uri) != null;
-
-/// The service a Torrentio debrid route goes through, or null for any other URL.
-DebridProvider? debridProviderOf(Uri uri) {
-  final at = _tokenSegment(uri);
-  return at == null ? null : DebridProvider.byKey(uri.pathSegments[at - 1]);
-}
-
-/// [url] with the debrid token in its path swapped for [token], and the
-/// service swapped for [provider] when given. Offline downloads keep their
-/// route with a placeholder, never the token itself.
-String withDebridToken(String url, String token, {DebridProvider? provider}) {
-  final uri = Uri.parse(url);
-  final at = _tokenSegment(uri);
-  if (at == null) return url;
-  final segments = [...uri.pathSegments]..[at] = token;
-  if (provider != null) segments[at - 1] = provider.key;
-  return uri.replace(pathSegments: segments).toString();
-}
-
-String debridFileId(Uri uri) => uri.pathSegments.skip(_tokenSegment(uri)! + 1).take(3).join('/');
-
-final _secretOption = RegExp('($debridKeyPattern)(?:=|%3D|/|%2F)[^/\\s|?&#"\x27%]+', caseSensitive: false);
-final _secretQuery = RegExp(r'([?&](?:token|apikey|api_key|agent)=)[^&\s#"\x27]+', caseSensitive: false);
-
-String redactPlaybackSecrets(String value) => value
-    .replaceAllMapped(_secretOption, (m) => '${m[1]}=[redacted]')
-    .replaceAllMapped(_secretQuery, (m) => '${m[1]}[redacted]')
-    .replaceAll(RegExp(r'https?://[^\s"\x27]+', caseSensitive: false), '[url]');
 
 /// TorBox's resolve hands out its own API link first, with the key in the
 /// query; one more hop gives the file. That link is never returned or kept.
 bool _isTorBoxHop(Uri uri) => uri.scheme == 'https' && uri.host == 'api.torbox.app';
+
+/// An https link with a host and no credentials: safe to hand to a player.
+bool _isPlainHttps(Uri uri) => uri.scheme == 'https' && uri.host.isNotEmpty && uri.userInfo.isEmpty;
 
 class StreamResolver {
   StreamResolver({http.Client? client}) : _client = client ?? http.Client();
@@ -103,14 +44,8 @@ class StreamResolver {
     final uri = Uri.tryParse(url);
     if (uri == null || !isDebridRoute(uri)) throw const PlaybackError(PlaybackErrorKind.unsupported);
     try {
-      final request = http.Request('GET', uri)..followRedirects = false;
-      final response = await _client.send(request).timeout(_timeout);
-      // A redirect body is irrelevant. Cancel rather than buffering it.
-      unawaited(response.stream.listen(null).cancel().catchError((Object _) {}));
-      final status = response.statusCode;
-      final location = response.headers['location'];
-      if (status >= 300 && status < 400 && location != null) {
-        final target = uri.resolve(location);
+      final (:status, :target) = await _peek(uri);
+      if (target != null) {
         final path = target.path.toLowerCase();
         if (path.contains('/videos/')) {
           final name = target.pathSegments.lastOrNull?.toLowerCase() ?? '';
@@ -133,7 +68,7 @@ class StreamResolver {
           };
         }
         if (_isTorBoxHop(target)) return await _followTorBox(target);
-        if (target.scheme == 'https' && target.host.isNotEmpty && target.host != uri.host && target.userInfo.isEmpty) {
+        if (_isPlainHttps(target) && target.host != uri.host) {
           return target.toString();
         }
         throw const PlaybackError(PlaybackErrorKind.unsupported);
@@ -154,17 +89,23 @@ class StreamResolver {
     }
   }
 
-  Future<String> _followTorBox(Uri hop) async {
-    final request = http.Request('GET', hop)..followRedirects = false;
+  /// GETs [uri] without following redirects: the status, and where a
+  /// redirect points.
+  Future<({int status, Uri? target})> _peek(Uri uri) async {
+    final request = http.Request('GET', uri)..followRedirects = false;
     final response = await _client.send(request).timeout(_timeout);
+    // A redirect body is irrelevant. Cancel rather than buffering it.
     unawaited(response.stream.listen(null).cancel().catchError((Object _) {}));
     final status = response.statusCode;
     final location = response.headers['location'];
-    if (status >= 300 && status < 400 && location != null) {
-      final target = hop.resolve(location);
-      if (target.scheme == 'https' && target.host.isNotEmpty && !_isTorBoxHop(target) && target.userInfo.isEmpty) {
-        return target.toString();
-      }
+    final isRedirect = status >= 300 && status < 400 && location != null;
+    return (status: status, target: isRedirect ? uri.resolve(location) : null);
+  }
+
+  Future<String> _followTorBox(Uri hop) async {
+    final (:status, :target) = await _peek(hop);
+    if (target != null) {
+      if (_isPlainHttps(target) && !_isTorBoxHop(target)) return target.toString();
       throw const PlaybackError(PlaybackErrorKind.unsupported);
     }
     throw switch (status) {

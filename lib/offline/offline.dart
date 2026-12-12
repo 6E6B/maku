@@ -247,8 +247,6 @@ class OfflineDownloads extends ChangeNotifier {
   /// Bytes the finished downloads take.
   int get bytesUsed => _items.where((i) => i.done).fold(0, (sum, i) => sum + i.total);
 
-  int get activeCount => _items.where((i) => i.active).length;
-
   /// Combined download speed, one sample a second, for the last few minutes.
   /// Kept after the downloads stop so the chart shows the last run.
   List<SpeedSample> get speedHistory => List.unmodifiable(_speeds);

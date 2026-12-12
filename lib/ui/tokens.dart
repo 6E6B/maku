@@ -81,7 +81,6 @@ abstract final class Palette {
   // Misc
   static const scrim = Color(0x99000000);
   static const onMedia = Color(0xFFFFFFFF);
-  static const knobEdge = Color(0xFFFFFFFF);
 
   /// Backing for small marks laid over artwork.
   static const mediaChip = Color(0xA6000000);

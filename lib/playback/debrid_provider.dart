@@ -75,19 +75,7 @@ enum DebridProvider {
   /// older versions used, so an existing sign-in carries over.
   String get storageKey => this == realDebrid ? 'maku.realdebrid.api-token' : 'maku.$key.api-key';
 
-  static DebridProvider? byKey(String key) {
-    for (final p in values) {
-      if (p.key == key) return p;
-    }
-    return null;
-  }
-
-  static DebridProvider? byTag(String tag) {
-    for (final p in values) {
-      if (p.tag == tag) return p;
-    }
-    return null;
-  }
+  static DebridProvider? byKey(String key) => values.where((p) => p.key == key).firstOrNull;
 }
 
 /// Every provider's Torrentio key, for stripping tokens out of saved URLs.

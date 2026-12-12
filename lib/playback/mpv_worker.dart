@@ -55,8 +55,6 @@ class MpvWorker {
   /// String values of [names], in order. A property mpv doesn't have reads as ''.
   Future<List<String>> get(List<String> names) async => ((await _send(_Op.get, names)) as List<String>?) ?? List.filled(names.length, '');
 
-  Future<String> getOne(String name) async => (await get([name])).first;
-
   /// Sets each property in order.
   Future<void> set(Map<String, String> values) => _send(_Op.set, [for (final e in values.entries) (e.key, e.value)]);
 

@@ -5,8 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../core/data.dart';
-import '../core/sources.dart' as sources show torrentio;
-import '../core/sources.dart' show torrentioOptionList;
+import '../core/sources.dart' as sources show torrentio, torrentioOptionList;
 import 'engine.dart';
 import 'resolver.dart';
 
@@ -396,7 +395,7 @@ class Debrid {
   /// when one is connected. Debrid options in [options] are ignored.
   Addon torrentio(String options) {
     final config = [
-      ...torrentioOptionList(options),
+      ...sources.torrentioOptionList(options),
       if (configured) ...['${provider.key}=$_token', 'debridoptions=nocatalog'],
     ];
     if (config.isEmpty) return sources.torrentio;

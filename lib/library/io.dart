@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:ui' show Locale;
 
 import '../core/data.dart';
-import '../playback/resolver.dart';
+import '../playback/debrid_route.dart';
 import '../core/sources.dart';
 import '../l10n/l10n.dart';
 

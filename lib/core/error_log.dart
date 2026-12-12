@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../playback/resolver.dart' show redactPlaybackSecrets;
+import '../playback/debrid_route.dart' show redactPlaybackSecrets;
 
 /// Appends uncaught errors to `maku.log`, next to library.json, so a problem
 /// report has something to go on. Settings → Library opens that folder.
