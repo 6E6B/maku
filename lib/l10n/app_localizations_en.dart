@@ -3699,4 +3699,114 @@ class AppLocalizationsEn extends AppLocalizations {
   String ratedOutOf10(String rating) {
     return 'Rated $rating out of 10';
   }
+
+  @override
+  String get settingsGroupSync => 'Sync';
+
+  @override
+  String get settingSync => 'Sync';
+
+  @override
+  String get settingSyncCode => 'Sync code';
+
+  @override
+  String get settingSyncServer => 'Sync server';
+
+  @override
+  String get syncIntro =>
+      'Keep your watchlist, progress and history the same on every device. The library is encrypted on this device before it\'s sent, so the server can\'t read it.';
+
+  @override
+  String get syncStart => 'Start syncing';
+
+  @override
+  String get syncJoin => 'Join';
+
+  @override
+  String get syncHaveCode => 'Have a code from another device?';
+
+  @override
+  String get syncCodeHint => 'XXXXX-XXXXX-XXXXX-XXXXX';
+
+  @override
+  String get syncServerHint => 'https://sync.example.com';
+
+  @override
+  String get syncEnterCode =>
+      'Enter the sync code from your other device first';
+
+  @override
+  String get syncCodeDescription =>
+      'Enter this code on your other devices. Anyone with it can see your library, so keep it private.';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncing => 'Syncing…';
+
+  @override
+  String get syncedJustNow => 'Synced just now';
+
+  @override
+  String syncedAgo(String time) {
+    return 'Synced $time ago';
+  }
+
+  @override
+  String get syncOn => 'On';
+
+  @override
+  String get syncTurnOff => 'Turn off';
+
+  @override
+  String get syncTurnOffTitle => 'Turn off sync on this device?';
+
+  @override
+  String get syncTurnOffDescription =>
+      'The library here stays as it is. Other devices keep syncing with each other.';
+
+  @override
+  String get syncEraseTitle => 'Delete the synced library?';
+
+  @override
+  String get syncEraseDescription =>
+      'Deletes the encrypted copy on the server and turns off sync here. Each device keeps its own library, but they stop syncing.';
+
+  @override
+  String get syncErase => 'Delete from server';
+
+  @override
+  String get syncCodeLabel => 'Sync code';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get hide => 'Hide';
+
+  @override
+  String get syncNoServer =>
+      'This build has no sync server. Enter the address of one.';
+
+  @override
+  String get syncOffline => 'Couldn\'t reach the sync server.';
+
+  @override
+  String get syncServerError =>
+      'The sync server had a problem. Try again later.';
+
+  @override
+  String get syncCodeNotFound =>
+      'No library uses this code. Check it and try again.';
+
+  @override
+  String get syncTooLarge => 'The library is too large to sync.';
+
+  @override
+  String get syncNewerVersion =>
+      'A newer version of Maku synced this library. Update Maku to keep syncing.';
+
+  @override
+  String get syncDamaged => 'The synced library can\'t be read with this code.';
 }

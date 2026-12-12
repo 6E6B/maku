@@ -311,6 +311,13 @@ final List<SettingEntry> settingsIndex = [
     keywords: ['refresh', 'reload', 'stale', 'memory'],
   ),
   SettingEntry(
+    'sync',
+    SettingsTab.library,
+    (l) => l.settingsGroupSync,
+    (l) => l.settingSync,
+    keywords: ['sync', 'devices', 'account', 'code', 'cloud', 'backup', 'trakt', 'server', 'phone', 'tv'],
+  ),
+  SettingEntry(
     'libraryFile',
     SettingsTab.library,
     (l) => l.settingsGroupStorage,

@@ -19,6 +19,7 @@ import '../../widgets/library_transfer.dart';
 import '../../widgets/media.dart';
 import '../../widgets/offline.dart';
 import '../../widgets/settings_form.dart';
+import '../../widgets/sync.dart';
 import '../../l10n/l10n.dart';
 
 part 'index.dart';

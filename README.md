@@ -40,7 +40,7 @@ flutter run
 flutter build linux --release   # or windows, macos, apk, ios
 ```
 
-TMDB features need a read access token at build time: put it under `TMDB_READ_TOKEN` in a JSON file outside the repo and pass `--dart-define-from-file=<file>`.
+TMDB features need a read access token at build time: put it under `TMDB_READ_TOKEN` in a JSON file outside the repo and pass `--dart-define-from-file=<file>`. Library sync needs a server: deploy [maku-sync](https://github.com/6E6B/maku-sync) and put its URL under `SYNC_URL` in the same file, or enter it in the app.
 
 See the [guide](docs/guide.md) for details on every feature and platform-specific release notes.
 

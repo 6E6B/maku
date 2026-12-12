@@ -70,6 +70,7 @@ abstract final class AppIcons {
   static const circleX = IconData(0xe4f8, fontFamily: 'PhosphorRegular', fontPackage: _pkg); // xCircle
   static const clapperboard = IconData(0xe8c2, fontFamily: 'PhosphorRegular', fontPackage: _pkg); // filmSlate
   static const compass = IconData(0xe1c8, fontFamily: 'PhosphorRegular', fontPackage: _pkg); // compass
+  static const cloud = IconData(0xe1aa, fontFamily: 'PhosphorRegular', fontPackage: _pkg); // cloud
   static const copy = IconData(0xe1ca, fontFamily: 'PhosphorRegular', fontPackage: _pkg); // copy
   static const crown = IconData(0xe614, fontFamily: 'PhosphorRegular', fontPackage: _pkg); // crown
   static const ellipsis = IconData(0xe1fe, fontFamily: 'PhosphorRegular', fontPackage: _pkg); // dotsThree

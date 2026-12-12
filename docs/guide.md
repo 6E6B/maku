@@ -26,6 +26,18 @@ When Torrentio starts an uncached debrid download, the player and notification b
 
 In the player’s **Playback settings → Sleep timer** menu, choose 15, 30, 45 or 60 minutes to pause playback, or **Stop after this episode** to prevent autoplay for the current episode.
 
+## Syncing between devices
+
+**Settings → Library → Sync** keeps the library the same on every device: the watchlist, watched titles and episodes, progress, reminders, hidden titles, audio and subtitle choices, and the playback and display settings. Add-ons, the debrid token and device-only settings (downloads folder, window and casting choices) stay on each device.
+
+Press **Start syncing** on one device to get a sync code, then enter it under **Have a code from another device?** on the others. The code is the account: there is no sign-up, and anyone with the code can read and change the library, so keep it private. Lose every device and the code, and the synced library is gone with them. **Show** reveals the code again on any synced device.
+
+The library is encrypted on the device with a key derived from the code. The server stores only that encrypted copy under a hash of a second key, so it never sees the code or the library. Each change is stamped per item, and the latest change to an item wins, so editing on two devices at once loses neither change. Libraries already on a device when it joins give way to the synced one where they clash. Removals are remembered for a year.
+
+Maku syncs about 15 seconds after a change, every five minutes while open, and when it comes to the front. **Turn off** stops syncing on this device and leaves its library as it is. **Delete from server** erases the synced copy for every device.
+
+Builds have no server built in unless `SYNC_URL` is set at build time; otherwise enter its address under **Sync server**. The server is [maku-sync](https://github.com/6E6B/maku-sync), a Cloudflare Worker you can deploy on the free plan.
+
 ## Casting to a TV
 
 Maku can play on a Chromecast or Google TV, a DLNA TV or renderer (most smart TVs, Kodi), or an AirPlay receiver on the same network. Press the cast button in the player's top bar, or in the title bar once a TV has been found, then pick a TV. What's playing moves there at the same spot. Everything you play after that goes to the TV until you choose **Stop casting**, which brings playback back to this device where the TV was. Closing the player stops the TV but stays connected. If the TV drops off the network, playback carries on here, paused.

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -23,6 +24,7 @@ import '../playback/resolver.dart';
 import '../playback/session.dart';
 import 'sources.dart';
 import 'stream_match.dart';
+import '../sync/sync.dart';
 import '../l10n/l10n.dart';
 
 enum SeriesStatus { episodesLeft, caughtUp, ended, unavailable }
@@ -56,6 +58,8 @@ class AppState extends ChangeNotifier {
     ExternalPlayers? externalPlayers,
     OfflineDownloads? offlineDownloads,
     CastController? cast,
+    http.Client? syncClient,
+    String syncServer = builtInSyncServer,
   }) : api = api ?? Api(),
        cast = cast ?? CastController(enabled: persist && !kIsWeb),
        externalPlayers = externalPlayers ?? ExternalPlayers(enabled: persist),
@@ -76,6 +80,7 @@ class AppState extends ChangeNotifier {
           debridProvider: () => this.debrid.provider,
           strings: () => strings,
         );
+    sync = LibrarySync(read: snapshot, write: _applySynced, persist: persist, client: syncClient, builtInServer: syncServer);
     // Library counts follow what's saved, not every progress tick.
     var count = 0;
     offline.addListener(() {
@@ -88,6 +93,10 @@ class AppState extends ChangeNotifier {
   /// Movies and episodes saved for offline playback. Listen to it directly
   /// for progress; it doesn't wake the whole app on every tick.
   late final OfflineDownloads offline;
+
+  /// The library on other devices with the same sync code. Listen to it
+  /// directly for its status.
+  late final LibrarySync sync;
 
   final PlaybackEngine Function()? engineFactory;
   final StreamResolver resolver;
@@ -755,10 +764,13 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     if (!persist) return;
     LibrarySnapshot? saved;
+    Object? ledger;
     try {
       final f = await _file();
       if (await f.exists()) {
-        saved = LibrarySnapshot.fromJson(jsonDecode(await f.readAsString()) as Map<String, dynamic>);
+        final json = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
+        saved = LibrarySnapshot.fromJson(json);
+        ledger = json['sync'];
         _apply(saved);
       }
     } catch (e) {
@@ -780,6 +792,7 @@ class AppState extends ChangeNotifier {
     _scheduleTimer = Timer.periodic(const Duration(minutes: 1), (_) => refreshEpisodeSchedule());
     // Rewrite the file without the built-in add-ons and the token.
     if (saved?.cleaned ?? false) await _save();
+    unawaited(sync.load(ledger));
     unawaited(
       debrid.refresh().then((_) {
         if (!_disposed) notifyListeners();
@@ -804,7 +817,9 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> _save() {
-    final text = jsonEncode(snapshot().toJson());
+    final s = snapshot();
+    sync.observe(s);
+    final text = jsonEncode({...s.toJson(), 'sync': ?sync.ledgerJson});
     return _saveQueue = _saveQueue.then((_) async {
       try {
         await _atomicWrite(await _file(), text);
@@ -874,6 +889,7 @@ class AppState extends ChangeNotifier {
       'showFps': showFps,
       'miniCorner': miniCorner,
       'miniWidth': miniWidth,
+      'syncServer': sync.customServer,
     },
     sourceHistory: Map.of(_sourceHistory),
     recentSearches: List.of(recentSearches),
@@ -924,6 +940,7 @@ class AppState extends ChangeNotifier {
     miniCorner = v('miniCorner', miniCorner).clamp(0, 3);
     miniWidth = d('miniWidth', miniWidth).clamp(160, 2000);
     onboarded = v('onboarded', onboarded);
+    sync.customServer = v('syncServer', sync.customServer);
 
     void fill<T>(List<T> list, Iterable<T> items) => list
       ..clear()
@@ -950,6 +967,13 @@ class AppState extends ChangeNotifier {
     fillMap(subtitleOffsets, s.subtitleOffsets);
     fillMap(_sourceHistory, s.sourceHistory);
     fill(recentSearches, s.recentSearches);
+  }
+
+  /// Shows a library merged with other devices' by [sync].
+  void _applySynced(LibrarySnapshot s) {
+    _apply(s);
+    notifyListeners();
+    if (_loaded) unawaited(refreshEpisodeSchedule());
   }
 
   /// Saves the library through the system save dialog. Null when cancelled.
@@ -1014,6 +1038,7 @@ class AppState extends ChangeNotifier {
     resolver.close();
     player.dispose();
     cast.dispose();
+    sync.dispose();
     if (_saveTimer?.isActive ?? false) {
       _saveTimer!.cancel();
       _save();

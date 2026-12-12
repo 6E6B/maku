@@ -344,6 +344,10 @@ class _Library extends StatelessWidget {
         ),
       ),
       FormGroup(
+        title: l.settingsGroupSync,
+        children: const [FormRow.custom(id: 'sync', child: SyncSettings())],
+      ),
+      FormGroup(
         title: l.settingsGroupStorage,
         children: [
           FutureBuilder<String?>(

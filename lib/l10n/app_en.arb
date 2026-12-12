@@ -2723,5 +2723,45 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsGroupSync": "Sync",
+  "settingSync": "Sync",
+  "settingSyncCode": "Sync code",
+  "settingSyncServer": "Sync server",
+  "syncIntro": "Keep your watchlist, progress and history the same on every device. The library is encrypted on this device before it's sent, so the server can't read it.",
+  "syncStart": "Start syncing",
+  "syncJoin": "Join",
+  "syncHaveCode": "Have a code from another device?",
+  "syncCodeHint": "XXXXX-XXXXX-XXXXX-XXXXX",
+  "syncServerHint": "https://sync.example.com",
+  "syncEnterCode": "Enter the sync code from your other device first",
+  "syncCodeDescription": "Enter this code on your other devices. Anyone with it can see your library, so keep it private.",
+  "syncNow": "Sync now",
+  "syncing": "Syncing…",
+  "syncedJustNow": "Synced just now",
+  "syncedAgo": "Synced {time} ago",
+  "@syncedAgo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOn": "On",
+  "syncTurnOff": "Turn off",
+  "syncTurnOffTitle": "Turn off sync on this device?",
+  "syncTurnOffDescription": "The library here stays as it is. Other devices keep syncing with each other.",
+  "syncEraseTitle": "Delete the synced library?",
+  "syncEraseDescription": "Deletes the encrypted copy on the server and turns off sync here. Each device keeps its own library, but they stop syncing.",
+  "syncErase": "Delete from server",
+  "syncCodeLabel": "Sync code",
+  "copy": "Copy",
+  "hide": "Hide",
+  "syncNoServer": "This build has no sync server. Enter the address of one.",
+  "syncOffline": "Couldn't reach the sync server.",
+  "syncServerError": "The sync server had a problem. Try again later.",
+  "syncCodeNotFound": "No library uses this code. Check it and try again.",
+  "syncTooLarge": "The library is too large to sync.",
+  "syncNewerVersion": "A newer version of Maku synced this library. Update Maku to keep syncing.",
+  "syncDamaged": "The synced library can't be read with this code."
 }

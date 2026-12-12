@@ -6087,6 +6087,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rated {rating} out of 10'**
   String ratedOutOf10(String rating);
+
+  /// No description provided for @settingsGroupSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get settingsGroupSync;
+
+  /// No description provided for @settingSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get settingSync;
+
+  /// No description provided for @settingSyncCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync code'**
+  String get settingSyncCode;
+
+  /// No description provided for @settingSyncServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync server'**
+  String get settingSyncServer;
+
+  /// No description provided for @syncIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your watchlist, progress and history the same on every device. The library is encrypted on this device before it\'s sent, so the server can\'t read it.'**
+  String get syncIntro;
+
+  /// No description provided for @syncStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start syncing'**
+  String get syncStart;
+
+  /// No description provided for @syncJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get syncJoin;
+
+  /// No description provided for @syncHaveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a code from another device?'**
+  String get syncHaveCode;
+
+  /// No description provided for @syncCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'XXXXX-XXXXX-XXXXX-XXXXX'**
+  String get syncCodeHint;
+
+  /// No description provided for @syncServerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://sync.example.com'**
+  String get syncServerHint;
+
+  /// No description provided for @syncEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the sync code from your other device first'**
+  String get syncEnterCode;
+
+  /// No description provided for @syncCodeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter this code on your other devices. Anyone with it can see your library, so keep it private.'**
+  String get syncCodeDescription;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncing;
+
+  /// No description provided for @syncedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced just now'**
+  String get syncedJustNow;
+
+  /// No description provided for @syncedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {time} ago'**
+  String syncedAgo(String time);
+
+  /// No description provided for @syncOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get syncOn;
+
+  /// No description provided for @syncTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get syncTurnOff;
+
+  /// No description provided for @syncTurnOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off sync on this device?'**
+  String get syncTurnOffTitle;
+
+  /// No description provided for @syncTurnOffDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The library here stays as it is. Other devices keep syncing with each other.'**
+  String get syncTurnOffDescription;
+
+  /// No description provided for @syncEraseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the synced library?'**
+  String get syncEraseTitle;
+
+  /// No description provided for @syncEraseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes the encrypted copy on the server and turns off sync here. Each device keeps its own library, but they stop syncing.'**
+  String get syncEraseDescription;
+
+  /// No description provided for @syncErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete from server'**
+  String get syncErase;
+
+  /// No description provided for @syncCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync code'**
+  String get syncCodeLabel;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get hide;
+
+  /// No description provided for @syncNoServer.
+  ///
+  /// In en, this message translates to:
+  /// **'This build has no sync server. Enter the address of one.'**
+  String get syncNoServer;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the sync server.'**
+  String get syncOffline;
+
+  /// No description provided for @syncServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync server had a problem. Try again later.'**
+  String get syncServerError;
+
+  /// No description provided for @syncCodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No library uses this code. Check it and try again.'**
+  String get syncCodeNotFound;
+
+  /// No description provided for @syncTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The library is too large to sync.'**
+  String get syncTooLarge;
+
+  /// No description provided for @syncNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version of Maku synced this library. Update Maku to keep syncing.'**
+  String get syncNewerVersion;
+
+  /// No description provided for @syncDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'The synced library can\'t be read with this code.'**
+  String get syncDamaged;
 }
 
 class _AppLocalizationsDelegate

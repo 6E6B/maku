@@ -39,7 +39,7 @@ const portableSettings = [
 
 /// Settings that depend on this device's hardware or history. Saved in
 /// `library.json`, never exported and never touched by an import.
-const deviceSettings = ['volume', 'muted', 'passthrough', 'audioDelayMs', 'videoProfile', 'matchFrameRate', 'externalPlayer', 'onboarded'];
+const deviceSettings = ['volume', 'muted', 'passthrough', 'audioDelayMs', 'videoProfile', 'matchFrameRate', 'externalPlayer', 'onboarded', 'syncServer'];
 
 enum LibraryFormatProblem { notLibrary, newerVersion, tooLarge }
 
