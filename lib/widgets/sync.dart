@@ -19,11 +19,17 @@ class SyncSettings extends StatefulWidget {
 
 class _SyncSettingsState extends State<SyncSettings> {
   final _code = TextEditingController();
-  late final _server = TextEditingController(text: AppScope.read(context).sync.customServer);
+  late final TextEditingController _server;
   bool _busy = false;
   bool _reveal = false;
   bool _ownServer = false;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _server = TextEditingController(text: AppScope.read(context).sync.customServer);
+  }
 
   @override
   void dispose() {
