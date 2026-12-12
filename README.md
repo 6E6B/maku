@@ -29,7 +29,7 @@
 
 ## Getting started
 
-Install a release build, pick your debrid service on first launch and paste its API token. The token is stored in the system keyring.
+Build the app (see below), pick your debrid service on first launch and paste its API token. The token is stored in the system keyring.
 
 ## Building
 
