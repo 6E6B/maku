@@ -78,7 +78,7 @@ Both actions are also in the command palette (Ctrl K) under "Library".
 
 ## Translations
 
-Maku's text lives in `lib/l10n/app_en.arb`. Flutter's `gen-l10n` generates `AppLocalizations` from it (configured in `l10n.yaml`, and run automatically by `flutter run`, `flutter build` and `flutter gen-l10n`). The app follows the system language and uses English when that language isn't translated. English is the only language for now.
+Maku's text lives in `lib/l10n/app_en.arb`. Flutter's `gen-l10n` generates `AppLocalizations` from it (configured in `l10n.yaml`, and run automatically by `flutter pub get`, `flutter run` and `flutter build`). The generated Dart files are not committed: run `flutter pub get` after cloning. The app follows the system language and uses English when that language isn't translated. English is the only language for now.
 
 - Widgets read strings with `context.l10n.someKey`. Code outside widgets takes an `AppLocalizations l` parameter, or uses `AppState.strings`.
 - Saved data and comparisons always use fixed values such as enums or English, never translated text. Errors carry a problem enum and expose `describe(l)`.
