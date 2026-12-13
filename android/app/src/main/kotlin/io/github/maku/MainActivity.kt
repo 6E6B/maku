@@ -1,4 +1,4 @@
-package io.github._6e6b.maku
+package io.github.maku
 
 import android.app.PendingIntent
 import android.app.PictureInPictureParams
@@ -477,7 +477,7 @@ class MainActivity : FlutterActivity() {
     }
 
     private companion object {
-        const val PIP_ACTION = "io.github._6e6b.maku.PIP_BUTTON"
+        const val PIP_ACTION = "io.github.maku.PIP_BUTTON"
         const val PIP_BUTTON = "button"
         const val PIP_BACK = 1
         const val PIP_TOGGLE = 2
