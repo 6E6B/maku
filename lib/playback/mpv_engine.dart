@@ -50,7 +50,15 @@ class MpvEngine implements PlaybackEngine {
     _statsTimer = Timer.periodic(const Duration(seconds: 1), (_) => unawaited(_readStats()));
   }
 
-  static bool get supported => !kIsWeb && (Platform.isLinux || Platform.isAndroid || Platform.isWindows);
+  static bool get supported => !kIsWeb && (Platform.isLinux || Platform.isAndroid || Platform.isWindows || Platform.isMacOS);
+
+  /// The libmpv on Android (media_kit_libs_android_video) and macOS
+  /// (libmpv-darwin-build's video-default flavor) is mpv 0.36 with a trimmed
+  /// ffmpeg: no `alimiter`, `acompressor` or `aformat` filters, and
+  /// `subs-with-matching-audio` takes only yes/no. Asking for any of them makes
+  /// mpv drop the audio (and with it the whole file), so it gets mpv's own
+  /// normalized downmix and no filter chain. Settings hides what needs them.
+  static bool get trimmed => !kIsWeb && (Platform.isAndroid || Platform.isMacOS);
 
   static void initialize() {
     if (supported) kit.MediaKit.ensureInitialized();
@@ -137,8 +145,8 @@ class MpvEngine implements PlaybackEngine {
     // mpv's normalized downmix scales 5.1 down ~8 dB so it can never clip,
     // which buries dialogue. Maku downmixes at full level instead and catches
     // the rare overs with a limiter; see [_audioFilters].
-    'audio-normalize-downmix': 'no',
-    'subs-with-matching-audio': 'forced',
+    'audio-normalize-downmix': trimmed ? 'yes' : 'no',
+    'subs-with-matching-audio': trimmed ? 'no' : 'forced',
     'subs-fallback-forced': 'yes',
     'prefetch-playlist': 'yes',
     'keep-open': 'always',
@@ -534,11 +542,11 @@ class MpvEngine implements PlaybackEngine {
       'slang': prefs.subtitleLanguage,
       'aid': prefs.audioLanguage == 'off' ? 'no' : 'auto',
       'sid': prefs.subtitleLanguage == 'off' ? 'no' : 'auto',
-      'subs-with-matching-audio': prefs.rememberedSubtitles ? 'yes' : 'forced',
+      'subs-with-matching-audio': prefs.rememberedSubtitles ? 'yes' : (trimmed ? 'no' : 'forced'),
       'sub-scale': prefs.subtitleScale.toString(),
       'sub-border-style': prefs.subtitleBox ? 'opaque-box' : 'outline-and-shadow',
       'sub-ass-override': prefs.overrideAss ? 'force' : 'no',
-      'audio-spdif': prefs.passthrough && !Platform.isAndroid ? 'ac3,eac3,dts,truehd' : '',
+      'audio-spdif': prefs.passthrough && !trimmed ? 'ac3,eac3,dts,truehd' : '',
     });
     _passthrough = prefs.passthrough;
     _reduceLoudSounds = prefs.boostDialogue;
@@ -567,7 +575,7 @@ class MpvEngine implements PlaybackEngine {
   ///
   /// Passthrough sends the bitstream to the receiver untouched, so no filters.
   String get _audioFilters {
-    if (_passthrough) return '';
+    if (_passthrough || trimmed) return '';
     return 'lavfi=[${[if (_audioInChannels > 2 && _audioOutChannels == 2) 'aformat=sample_fmts=fltp:channel_layouts=stereo', if (_reduceLoudSounds) 'acompressor=threshold=0.1:ratio=3:attack=20:release=250:knee=4:makeup=2', 'alimiter=limit=0.891:level=disabled'].join(',')}]';
   }
 

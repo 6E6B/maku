@@ -32,7 +32,7 @@ class PlaybackPlatform {
   final PlaybackAction onAction;
 
   static const _channel = MethodChannel('maku/playback');
-  bool get _native => !kIsWeb && (Platform.isAndroid || Platform.isWindows);
+  bool get _native => !kIsWeb && (Platform.isAndroid || Platform.isWindows || Platform.isMacOS);
   DBusClient? _bus;
   _Mpris? _mpris;
   DBusRemoteObject? _screensaver;

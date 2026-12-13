@@ -200,6 +200,7 @@ final List<SettingEntry> settingsIndex = [
     (l) => l.settingsGroupAudio,
     (l) => l.settingBoostDialogue,
     keywords: ['dialogue', 'night', 'mode', 'compressor', 'volume', 'normalize', 'quiet'],
+    available: !MpvEngine.trimmed,
   ),
   SettingEntry(
     'audioDelay',
@@ -214,7 +215,7 @@ final List<SettingEntry> settingsIndex = [
     (l) => l.settingsGroupAudio,
     (l) => l.settingPassthrough,
     keywords: const ['receiver', 'dolby', 'atmos', 'dts', 'truehd', 'bitstream', 'hdmi', 'surround', 'spdif'],
-    available: !Platform.isAndroid,
+    available: !MpvEngine.trimmed,
   ),
   SettingEntry(
     'subtitleLanguage',

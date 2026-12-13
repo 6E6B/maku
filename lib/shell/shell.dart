@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/gestures.dart' show kBackMouseButton;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -107,6 +110,9 @@ class ShellState extends State<Shell> {
   void initState() {
     super.initState();
     _player.addListener(_playerChanged);
+    AppWindow.onSettings = () {
+      if (mounted) unawaited(openSettings());
+    };
     // Over the first frame, so the welcome sits on the real app, blurred.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && AppScope.read(context).needsOnboarding) showOnboarding(context);
@@ -118,6 +124,7 @@ class ShellState extends State<Shell> {
   @override
   void dispose() {
     _player.removeListener(_playerChanged);
+    AppWindow.onSettings = null;
     super.dispose();
   }
 
@@ -285,27 +292,30 @@ class ShellState extends State<Shell> {
       ),
     );
 
-    final bottom = MediaQuery.paddingOf(context).bottom;
+    final MediaQueryData(padding: EdgeInsets(:top, :bottom)) = MediaQuery.of(context);
     return _ShellScope(
       state: this,
       child: PlayerLayer(
         compact: compact,
         // The content panel: clear of the title bar, and the sidebar or bottom tabs.
         panel: compact
-            ? EdgeInsets.only(top: kTopBarHeight, bottom: kBottomNavHeight + 1 + bottom)
-            : const EdgeInsets.only(left: kSidebarWidth, top: kTopBarHeight),
+            ? EdgeInsets.only(top: kTopBarHeight + top, bottom: kBottomNavHeight + 1 + bottom)
+            : EdgeInsets.only(left: kSidebarWidth, top: kTopBarHeight + top),
         onCollapsed: _refocus,
         shell: CallbackShortcuts(
           bindings: {
             const SingleActivator(LogicalKeyboardKey.keyK, control: true): openPalette,
             const SingleActivator(LogicalKeyboardKey.keyK, meta: true): openPalette,
-            const SingleActivator(LogicalKeyboardKey.keyF, control: true): openPalette,
+            primaryShortcut(LogicalKeyboardKey.keyF): openPalette,
             const SingleActivator(LogicalKeyboardKey.escape): back,
             const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): back,
+            // macOS's back: Command [ .
+            if (macKeys) const SingleActivator(LogicalKeyboardKey.bracketLeft, meta: true): back,
             for (var i = 0; i < AppTab.primary.length; i++)
-              SingleActivator(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i), control: true): () => goTo(AppTab.primary[i]),
-            const SingleActivator(LogicalKeyboardKey.comma, control: true): openSettings,
-            const SingleActivator(LogicalKeyboardKey.keyP, control: true, shift: true): () {
+              primaryShortcut(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i)): () => goTo(AppTab.primary[i]),
+            // On macOS the menu bar's Settings item takes Command , (see [AppWindow.onSettings]).
+            primaryShortcut(LogicalKeyboardKey.comma): openSettings,
+            primaryShortcut(LogicalKeyboardKey.keyP, shift: true): () {
               final app = AppScope.read(context);
               app.update(() => app.showFps = !app.showFps);
             },
@@ -398,8 +408,11 @@ class TitleBar extends StatelessWidget {
               active: win.active,
             )
           : null;
-      return SizedBox(
-        height: kTopBarHeight,
+      // On phones the bar sits below the status bar, not under it.
+      final inset = MediaQuery.paddingOf(context).top;
+      return Container(
+        height: kTopBarHeight + inset,
+        padding: EdgeInsets.only(top: inset),
         child: Stack(
           children: [
             const Positioned.fill(child: WindowDragArea()),
@@ -451,7 +464,8 @@ class TitleBar extends StatelessWidget {
     final shell = Shell.of(context);
     final settingsActive = shell.settingsOpen || shell.tab == AppTab.addons;
     return Padding(
-      padding: const EdgeInsets.only(left: 12, right: 8),
+      // Clear of the macOS traffic lights.
+      padding: EdgeInsets.only(left: math.max(12, AppWindow.leading(AppWindow.state.value)), right: 8),
       child: Row(
         children: [
           if (canPop) ...[IconBtn(AppIcons.arrowLeft, hint: '${context.l10n.back}  (Esc)', onTap: shell.back), const SizedBox(width: 4)],
@@ -462,7 +476,7 @@ class TitleBar extends StatelessWidget {
           // Settings lives up here, beside the bottom bar's four tabs.
           IconBtn(
             settingsActive ? AppIcons.filled(AppIcons.settings) : AppIcons.settings,
-            hint: '${context.l10n.settings}  (Ctrl ,)',
+            hint: '${context.l10n.settings}  (${shortcutLabel('Ctrl ,')})',
             active: settingsActive,
             onTap: shell.openSettings,
           ),
@@ -515,7 +529,7 @@ class _SearchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      IconBtn(AppIcons.search, hint: '${context.l10n.search}  (Ctrl K)', onTap: Shell.of(context).openPalette);
+      IconBtn(AppIcons.search, hint: '${context.l10n.search}  (${shortcutLabel('Ctrl K')})', onTap: Shell.of(context).openPalette);
 }
 
 /// New episodes of series in the library from the past week, plus episodes

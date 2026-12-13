@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../ui/ui.dart';
@@ -52,16 +54,15 @@ class Sidebar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              height: kTopBarHeight,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 16),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: IgnorePointer(
-                    child: ValueListenableBuilder<WindowState>(
-                      valueListenable: AppWindow.state,
-                      builder: (context, win, _) => Wordmark(dim: !win.active),
-                    ),
+              height: kTopBarHeight + MediaQuery.paddingOf(context).top,
+              child: ValueListenableBuilder<WindowState>(
+                valueListenable: AppWindow.state,
+                // On macOS the wordmark follows the traffic lights.
+                builder: (context, win, _) => Padding(
+                  padding: EdgeInsets.only(left: math.max(16, AppWindow.leading(win)), top: MediaQuery.paddingOf(context).top),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: IgnorePointer(child: Wordmark(dim: !win.active)),
                   ),
                 ),
               ),

@@ -45,21 +45,42 @@ class WindowState {
 /// The window the app draws its own frame for.
 ///
 /// On Linux the runner (linux/runner/my_application.cc) hides the system title bar
-/// but keeps the shadow and resize edges, and answers on `maku/window`. Elsewhere
-/// the system frame stays and [custom] is false.
+/// but keeps the shadow and resize edges, and answers on `maku/window`. On macOS
+/// (macos/Runner/MainFlutterWindow.swift) the title bar is transparent and the
+/// content runs under it: the system's traffic lights sit in the app's own bar,
+/// [leading] keeps clear of them, and the bar moves the window. On Windows the
+/// system frame stays and both [custom] and [mac] are false.
 abstract final class AppWindow {
   static const _channel = MethodChannel('maku/window');
 
   /// The title bar carries the window controls and moves the window.
   static final bool custom = !kIsWeb && Platform.isLinux;
 
+  /// The app's bar sits under macOS's transparent title bar and moves the window.
+  static final bool mac = !kIsWeb && Platform.isMacOS;
+
+  /// The app's own bar moves the window: there is no system title bar to grab.
+  static bool get drawsTitleBar => custom || mac;
+
+  /// Room the macOS traffic lights take at the bar's left edge, or 0 where there
+  /// are none (other systems, and full screen, where they leave with the menu bar).
+  static double leading(WindowState win) => mac && !win.fullscreen ? 80 : 0;
+
   static final state = ValueNotifier(const WindowState());
+
+  /// The menu bar's Settings item (macOS), which the shell opens Settings for.
+  static VoidCallback? onSettings;
 
   /// Called before the first frame, so the first frame already has the right corners.
   static Future<void> init() async {
-    if (!custom) return;
+    if (!drawsTitleBar) return;
     _channel.setMethodCallHandler((call) async {
-      if (call.method == 'state') state.value = WindowState.from(call.arguments);
+      switch (call.method) {
+        case 'state':
+          state.value = WindowState.from(call.arguments);
+        case 'openSettings':
+          onSettings?.call();
+      }
     });
     try {
       state.value = WindowState.from(await _channel.invokeMethod<Object>('state'));
@@ -84,7 +105,17 @@ abstract final class AppWindow {
   static void showMenu() => _call('showMenu');
 
   /// Whether the window can shrink into a floating picture-in-picture video.
-  static final bool supportsPip = !kIsWeb && (Platform.isLinux || Platform.isWindows);
+  static final bool supportsPip = !kIsWeb && (Platform.isLinux || Platform.isWindows || Platform.isMacOS);
+
+  static bool _buttonsHidden = false;
+
+  /// macOS: hides the traffic lights while the player's controls are hidden, so
+  /// nothing sits on the picture. Repeating the current value sends nothing.
+  static void setButtonsHidden(bool hidden) {
+    if (!mac || hidden == _buttonsHidden) return;
+    _buttonsHidden = hidden;
+    _call('setButtonsHidden', hidden);
+  }
 
   /// Shrinks the window to a small video of [aspect] (width over height) in a
   /// corner of the screen, above other windows. Returns whether it could be kept
@@ -166,7 +197,8 @@ class _Edge extends CustomPainter {
 }
 
 /// The empty part of the title bar. Dragging it moves the window, a double click
-/// maximizes or restores, and a right click opens the compositor's window menu.
+/// maximizes or restores (on macOS, does what the Dock setting for it says), and a
+/// right click opens the compositor's window menu (Linux).
 ///
 /// Sits under the title bar's controls, so only the gaps between them reach it.
 /// Uses raw pointer events rather than gestures, so it never holds up a click on
@@ -218,7 +250,7 @@ class _WindowDragAreaState extends State<WindowDragArea> {
 
   @override
   Widget build(BuildContext context) {
-    if (!AppWindow.custom) return const SizedBox.expand();
+    if (!AppWindow.drawsTitleBar) return const SizedBox.expand();
     return Listener(
       behavior: HitTestBehavior.opaque,
       onPointerDown: _down,

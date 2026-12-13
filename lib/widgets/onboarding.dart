@@ -248,7 +248,7 @@ class _OnboardingState extends State<Onboarding> {
             minimum: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
             child: Center(
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(16, AppWindow.custom ? kTopBarHeight : 16, 16, 24),
+                padding: EdgeInsets.fromLTRB(16, AppWindow.drawsTitleBar ? kTopBarHeight : 16, 16, 24),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 480),
                   child: Semantics(
@@ -263,7 +263,7 @@ class _OnboardingState extends State<Onboarding> {
             ),
           ),
           // The title bar is under the blur, so the window still needs a way to move and close.
-          if (AppWindow.custom) const Positioned(top: 0, left: 0, right: 0, height: kTopBarHeight, child: _WindowStrip()),
+          if (AppWindow.drawsTitleBar) const Positioned(top: 0, left: 0, right: 0, height: kTopBarHeight, child: _WindowStrip()),
         ],
       ),
     );
@@ -728,7 +728,7 @@ class _Dots extends StatelessWidget {
   );
 }
 
-/// A drag strip with the window controls, laid over the blur where the title bar is.
+/// A drag strip with the window controls (Linux), laid over the blur where the title bar is.
 class _WindowStrip extends StatelessWidget {
   const _WindowStrip();
 
@@ -738,7 +738,8 @@ class _WindowStrip extends StatelessWidget {
     builder: (context, win, _) => Stack(
       children: [
         const Positioned.fill(child: WindowDragArea()),
-        if (!win.fullscreen)
+        // macOS draws its own traffic lights over the strip.
+        if (AppWindow.custom && !win.fullscreen)
           Positioned(
             top: 0,
             bottom: 0,

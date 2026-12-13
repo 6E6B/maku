@@ -116,7 +116,7 @@ class _Playback extends StatelessWidget {
         title: l.settingsGroupAudio,
         children: [
           _language(l, 'audioLanguage', app.audioLanguage, (v) => app.update(() => app.audioLanguage = v)),
-          _toggle(l, 'boostDialogue', app.boostDialogue, (v) => app.update(() => app.boostDialogue = v)),
+          if (!MpvEngine.trimmed) _toggle(l, 'boostDialogue', app.boostDialogue, (v) => app.update(() => app.boostDialogue = v)),
           FormRow(
             id: 'audioDelay',
             label: _label(l, 'audioDelay'),
@@ -127,7 +127,7 @@ class _Playback extends StatelessWidget {
               onChanged: (v) => app.update(() => app.audioDelayMs = v),
             ),
           ),
-          if (!Platform.isAndroid) _toggle(l, 'passthrough', app.passthrough, (v) => app.update(() => app.passthrough = v)),
+          if (!MpvEngine.trimmed) _toggle(l, 'passthrough', app.passthrough, (v) => app.update(() => app.passthrough = v)),
         ],
       ),
       FormGroup(

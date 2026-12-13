@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'icons.dart';
+import 'kbd.dart';
 import 'pressable.dart';
 import 'tokens.dart';
 import 'tooltip.dart';
@@ -103,7 +104,7 @@ class NavItem extends StatelessWidget {
                               duration: d,
                               curve: Motion.ease,
                               opacity: s.lit ? 1 : 0,
-                              child: Text(shortcut!, style: ui(Fs.small, color: Palette.fgFaint)),
+                              child: Text(shortcutLabel(shortcut!), style: ui(Fs.small, color: Palette.fgFaint)),
                             ),
                           ],
                           if (trailing != null) ...[const SizedBox(width: 10), trailing!],

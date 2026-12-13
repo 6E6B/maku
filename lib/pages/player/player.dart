@@ -327,6 +327,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver imp
       listenable.removeListener(callback);
     }
     if (_fullscreen) AppWindow.setFullscreen(false);
+    AppWindow.setButtonsHidden(false);
     for (final timer in [_hideTimer, _saveTimer, _resumeTimer, _seekTimer, _optimisticTimer, _tvVolumeTimer, ..._stallTimers]) {
       timer?.cancel();
     }
@@ -806,6 +807,8 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver imp
     final visible = !_small && (_controls || !_playing);
     final controls = visible && _ready;
     final top = !_small && (visible || !_ready);
+    // The traffic lights come and go with the top bar.
+    AppWindow.setButtonsHidden(!_small && !top);
     final frameLink = _resolved ?? _stream?.magnet ?? _stream?.externalUrl ?? (_stream?.debrid == null ? _stream?.url : null);
     final motion = context.motion;
     final aboveControls = controls ? (compact ? 168.0 : 196.0) : (compact ? 24.0 : 36.0);

@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../cast/controller.dart';
 import '../../library/io.dart';
 import '../../offline/offline.dart';
+import '../../playback/mpv_engine.dart';
 import '../../playback/subtitles.dart';
 import '../../shell/shell.dart';
 import '../../core/state.dart';

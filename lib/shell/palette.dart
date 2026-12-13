@@ -233,7 +233,7 @@ class _PaletteState extends State<_Palette> {
     }
   }
 
-  static String? _shortcut(AppTab t) => AppTab.primary.contains(t) ? 'Ctrl ${AppTab.primary.indexOf(t) + 1}' : null;
+  static String? _shortcut(AppTab t) => AppTab.primary.contains(t) ? shortcutLabel('Ctrl ${AppTab.primary.indexOf(t) + 1}') : null;
 
   /// The places "Go to" lists: the tabs, Add-ons, and the Settings modal.
   List<_Result> _places(String lower) {
@@ -249,7 +249,7 @@ class _PaletteState extends State<_Palette> {
           run: t == AppTab.addons ? shell.openAddons : () => shell.goTo(t),
         ),
       if (l.settings.toLowerCase().contains(lower))
-        _Result(group: l.goTo, title: l.settings, icon: AppIcons.settings, hint: 'Ctrl ,', run: shell.openSettings),
+        _Result(group: l.goTo, title: l.settings, icon: AppIcons.settings, hint: shortcutLabel('Ctrl ,'), run: shell.openSettings),
     ];
   }
 

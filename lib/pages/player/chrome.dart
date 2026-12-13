@@ -466,7 +466,13 @@ extension _PlayerChrome on _PlayerPageState {
       // Moves the window, like the title bar it stands in for.
       const Positioned.fill(child: WindowDragArea()),
       Padding(
-        padding: EdgeInsets.fromLTRB(compact ? 12 : 24, compact ? 12 : 18, compact ? 12 : 24, 0),
+        padding: EdgeInsets.fromLTRB(
+          // Clear of the macOS traffic lights, which stay over the player with its controls.
+          math.max(compact ? 12 : 24, AppWindow.leading(AppWindow.state.value)),
+          compact ? 12 : 18,
+          compact ? 12 : 24,
+          0,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

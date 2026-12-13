@@ -224,7 +224,7 @@ class AppState extends ChangeNotifier {
     preferredQuality: defaultQuality,
     previous: previous,
     history: sourceHistory,
-    penalizeDolbyVision: Platform.isLinux || Platform.isWindows,
+    penalizeDolbyVision: Platform.isLinux || Platform.isWindows || Platform.isMacOS,
   );
 
   Future<void> connectDebrid(DebridProvider provider, String token) async {
