@@ -113,7 +113,7 @@ class _AddonsPageState extends State<AddonsPage> {
                           _showUrl ? TaigaIcons.chevronUp : TaigaIcons.plus,
                           hint: l.installFromUrl,
                           kind: BtnKind.secondary,
-                          active: _showUrl,
+                          pressed: _showUrl,
                           onTap: () => setState(() => _showUrl = !_showUrl),
                         )
                       : Btn(
@@ -337,7 +337,7 @@ class _AddonRow extends StatelessWidget {
             IconBtn(TaigaIcons.settings2, hint: l.configureInBrowser, onTap: () => openExternal(context, '${a.base}/configure')),
           Popover(
             alignRight: true,
-            anchor: (context, toggle, open) => IconBtn(TaigaIcons.ellipsis, hint: open ? null : l.more, active: open, onTap: toggle),
+            anchor: (context, toggle, open) => IconBtn(TaigaIcons.ellipsis, hint: l.more, showHint: !open, expanded: open, onTap: toggle),
             panel: (context, close) => MenuPanel(
               width: 220,
               children: [

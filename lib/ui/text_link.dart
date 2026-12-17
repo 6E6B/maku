@@ -1,62 +1,13 @@
+// TextLink and TextLinkTone now come from Taiga (taiga-flutter, docs/maku.md
+// group E). VerifiedBadge stays here. To revert, restore this file's previous
+// implementation.
 import 'package:material_ui/material_ui.dart';
 
-import 'pressable.dart';
 import 'tokens.dart';
 import 'tooltip.dart';
 import '../l10n/l10n.dart';
 
-/// [accent] for actions in text, [name] for a person or title in fg, [muted] for
-/// quiet links, [verified] for verified names, [danger] for destructive links and
-/// [inherit] for a link in running text (takes the text's colour, always underlined).
-enum TextLinkTone { accent, name, muted, verified, danger, inherit }
-
-/// A button that looks like text. Hover turns it fg and underlines it; verified
-/// names stay blue, danger brightens, inherit thickens its underline.
-class TextLink extends StatelessWidget {
-  const TextLink(this.text, {required this.onTap, this.tone = TextLinkTone.accent, this.style, super.key});
-  final String text;
-  final VoidCallback? onTap;
-  final TextLinkTone tone;
-
-  /// Size and weight; defaults to the surrounding text style.
-  final TextStyle? style;
-
-  @override
-  Widget build(BuildContext context) {
-    final base = DefaultTextStyle.of(context).style.merge(style);
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: text,
-      radius: Radii.xs,
-      builder: (context, hovered) {
-        final rest = switch (tone) {
-          TextLinkTone.accent => Palette.accent,
-          TextLinkTone.name => Palette.fg,
-          TextLinkTone.muted => Palette.fgMuted,
-          TextLinkTone.verified => Palette.verified,
-          TextLinkTone.danger => Palette.danger,
-          TextLinkTone.inherit => base.color ?? Palette.fg,
-        };
-        final hover = switch (tone) {
-          TextLinkTone.verified || TextLinkTone.inherit => rest,
-          TextLinkTone.danger => Palette.dangerHover,
-          _ => Palette.fg,
-        };
-        final underline = hovered || tone == TextLinkTone.inherit;
-        final c = hovered ? hover : rest;
-        return Text(
-          text,
-          style: base.copyWith(
-            color: c,
-            decoration: underline ? TextDecoration.underline : TextDecoration.none,
-            decorationColor: c,
-            decorationThickness: tone == TextLinkTone.inherit && hovered ? 2 : 1,
-          ),
-        );
-      },
-    );
-  }
-}
+export 'package:taiga/taiga.dart' show TextLink, TextLinkTone;
 
 /// The verified checkmark after a verified person's name: a blue rounded square
 /// turned 15° holding a white tick. Pair it with [TextLinkTone.verified].

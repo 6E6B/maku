@@ -609,15 +609,16 @@ class PlayButton extends StatelessWidget {
 
 /// A round icon button to sit beside a [PlayButton] in a hero, at its height.
 class HeroAction extends StatelessWidget {
-  const HeroAction(this.icon, {required this.hint, required this.onTap, this.active = false, super.key});
+  const HeroAction(this.icon, {required this.hint, required this.onTap, this.pressed, super.key});
   final IconData icon;
   final String hint;
   final VoidCallback onTap;
-  final bool active;
+  /// Non-null makes this an on/off toggle; true lights the icon.
+  final bool? pressed;
 
   static const iconSize = 18.0;
 
   @override
   Widget build(BuildContext context) =>
-      IconBtn(icon, hint: hint, size: PlayButton.height, iconSize: iconSize, circle: true, kind: BtnKind.secondary, active: active, onTap: onTap);
+      IconBtn(icon, hint: hint, size: PlayButton.height, iconSize: iconSize, circle: true, kind: BtnKind.secondary, pressed: pressed, onTap: onTap);
 }

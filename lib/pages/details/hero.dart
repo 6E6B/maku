@@ -240,7 +240,7 @@ class _HeroCopy extends StatelessWidget {
     );
 
     final trailer = m.trailers.isEmpty ? null : () => openExternal(context, youtubeUrl(m.trailers.first));
-    Widget round(IconData icon, String hint, VoidCallback onTap, {bool active = false}) => HeroAction(icon, hint: hint, onTap: onTap, active: active);
+    Widget round(IconData icon, String hint, VoidCallback onTap, {bool? pressed}) => HeroAction(icon, hint: hint, onTap: onTap, pressed: pressed);
 
     final playButton = PlayButton(label: resuming ? l.resume : l.play, progress: resuming ? progress.progress : null, expand: compact, onTap: play);
 
@@ -304,13 +304,13 @@ class _HeroCopy extends StatelessWidget {
               saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmark,
               saved ? l.removeFromWatchlistAction : l.addToWatchlistAction,
               () => toggleWatchlist(context, m),
-              active: saved,
+              pressed: saved,
             ),
             round(
               watched ? TaigaIcons.check : TaigaIcons.circleCheck,
               watched ? l.markAsUnwatched : (m.isSeries ? l.markAiredAsWatched : l.markAsWatched),
               () => toggleWatched(context, m),
-              active: watched,
+              pressed: watched,
             ),
             Row(
               mainAxisSize: MainAxisSize.min,

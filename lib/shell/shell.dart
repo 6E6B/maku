@@ -477,7 +477,7 @@ class TitleBar extends StatelessWidget {
           IconBtn(
             settingsActive ? TaigaIcons.filled(TaigaIcons.settings) : TaigaIcons.settings,
             hint: '${context.l10n.settings}  (${shortcutLabel('Ctrl ,')})',
-            active: settingsActive,
+            pressed: settingsActive,
             onTap: shell.openSettings,
           ),
           if (controls != null) ...[const SizedBox(width: 8), controls],
@@ -548,7 +548,7 @@ class _CastSlot extends StatelessWidget {
       builder: (context, _) => cast.devices.isEmpty && cast.device == null
           ? const SizedBox.shrink()
           : CastButton(
-              builder: (context, icon, hint, onTap) => IconBtn(icon, hint: hint, active: cast.device != null, onTap: onTap),
+              builder: (context, icon, hint, onTap) => IconBtn(icon, hint: hint, pressed: cast.device != null, onTap: onTap),
             ),
     );
   }

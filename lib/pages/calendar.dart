@@ -383,7 +383,7 @@ class _EpisodeRow extends StatelessWidget {
               IconBtn(
                 reminded ? TaigaIcons.bellRing : TaigaIcons.bell,
                 hint: reminded ? l.cancelReminder : l.remindMe,
-                active: reminded,
+                pressed: reminded,
                 onTap: toggleReminder,
               ),
             ],

@@ -155,7 +155,7 @@ class _EpisodeTile extends StatelessWidget {
                   if (!upcoming)
                     IconBtn(
                       watched ? TaigaIcons.circleCheck : TaigaIcons.circle,
-                      active: watched,
+                      pressed: watched,
                       hint: watched ? l.markEpisodeUnwatched(e.code(l)) : l.markEpisodeWatched(e.code(l)),
                       onTap: () => AppScope.read(context).setEpisodeWatched(e, !watched, media: media),
                     ),

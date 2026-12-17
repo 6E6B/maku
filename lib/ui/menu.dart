@@ -710,7 +710,7 @@ class MoreMenu extends StatelessWidget {
   Widget build(BuildContext context) => Popover(
     alignRight: true,
     anchor: (context, toggle, open) =>
-        IconBtn(TaigaIcons.ellipsis, hint: open ? null : hint ?? context.l10n.more, kind: kind, size: size, active: open, onTap: toggle),
+        IconBtn(TaigaIcons.ellipsis, hint: hint ?? context.l10n.more, showHint: !open, expanded: open, kind: kind, size: size, onTap: toggle),
     panel: (context, close) => MenuPanel(width: width, children: items(close)),
   );
 }

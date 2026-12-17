@@ -95,7 +95,7 @@ void main() {
       final details = find.byType(DetailsPage);
       Finder heroAction(String hint, {bool active = false}) => find.descendant(
         of: details,
-        matching: find.byWidgetPredicate((widget) => widget is IconBtn && widget.hint == hint && widget.circle && widget.active == active),
+        matching: find.byWidgetPredicate((widget) => widget is IconBtn && widget.hint == hint && widget.circle && widget.pressed == active),
       );
       await tester.tap(heroAction('Add to watchlist'));
       await tester.pumpAndSettle();

@@ -255,7 +255,7 @@ class _LibraryPageState extends State<LibraryPage> {
                       if (m.rating case final rating? when !layout.compact && app.showRatings) Rating(rating),
                       IconBtn(
                         saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmark,
-                        active: saved,
+                        pressed: saved,
                         hint: saved ? l.removeFromWatchlist(m.title) : l.addToWatchlist(m.title),
                         onTap: () => toggleWatchlist(context, m),
                       ),

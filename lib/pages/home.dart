@@ -529,7 +529,7 @@ class _SpotlightCopy extends StatelessWidget {
             HeroAction(
               saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmark,
               hint: saved ? l.removeFromWatchlistAction : l.addToWatchlistAction,
-              active: saved,
+              pressed: saved,
               onTap: () => toggleWatchlist(context, m),
             ),
             HeroAction(TaigaIcons.info, hint: l.details, onTap: () => shell.openMedia(m)),
