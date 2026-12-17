@@ -473,7 +473,7 @@ class _PaletteState extends State<_Palette> {
                                 controller: _text,
                                 focusNode: _focus,
                                 autofocus: true,
-                                cursorColor: Palette.accent,
+                                cursorColor: Brand.accent,
                                 style: ui(16),
                                 decoration: InputDecoration.collapsed(
                                   hintText: compact ? context.l10n.paletteHintCompact : context.l10n.paletteHint,

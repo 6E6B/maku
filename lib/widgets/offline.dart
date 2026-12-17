@@ -180,7 +180,7 @@ class _Ring extends StatelessWidget {
   final bool active;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(painter: _RingPainter(value, active ? Palette.accent : Palette.fgFaint));
+  Widget build(BuildContext context) => CustomPaint(painter: _RingPainter(value, active ? Brand.accent : Palette.fgFaint));
 }
 
 class _RingPainter extends CustomPainter {

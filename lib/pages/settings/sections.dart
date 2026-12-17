@@ -277,7 +277,7 @@ class _Sources extends StatelessWidget {
           FormRow(
             id: 'clearCache',
             label: l.settingClearCache,
-            labelColor: Palette.accent,
+            labelColor: Brand.accent,
             onTap: () {
               final n = app.api.clearCache();
               toast(context, l.cacheCleared, description: l.responsesForgotten(n));

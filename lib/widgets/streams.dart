@@ -70,7 +70,7 @@ double? streamMbps(StreamSource s, int? minutes) {
 
 String _mbps(double v) => v < 10 ? v.toStringAsFixed(1) : '${v.round()}';
 
-Color seedHealth(int seeds) => seeds >= 50 ? Palette.success : (seeds >= 10 ? Palette.warning : Palette.danger);
+Color seedHealth(int seeds) => seeds >= 50 ? Brand.success : (seeds >= 10 ? Brand.warning : Brand.danger);
 
 /// What a row is called: where the picture came from, else its resolution.
 String streamTitle(AppLocalizations l, StreamSource s) {
@@ -510,7 +510,7 @@ class StreamRow extends StatelessWidget {
               alignment: PlaceholderAlignment.middle,
               child: Padding(
                 padding: EdgeInsets.only(right: 4),
-                child: Icon(TaigaIcons.bolt, size: 11, color: Palette.success),
+                child: Icon(TaigaIcons.bolt, size: 11, color: Brand.success),
               ),
             ),
           ] else if (seeds != null)
@@ -643,7 +643,7 @@ class _Availability extends StatelessWidget {
     final seeds = s.seeders;
     final l = context.l10n;
     final (Widget? mark, String text) = switch (s) {
-      _ when s.cached => (const Icon(TaigaIcons.bolt, size: 12, color: Palette.success), l.instant),
+      _ when s.cached => (const Icon(TaigaIcons.bolt, size: 12, color: Brand.success), l.instant),
       _ when s.debrid != null => (null, l.notCached),
       _ when seeds != null => (
         Container(
@@ -738,11 +738,11 @@ class StreamDetails extends StatelessWidget {
             children: [
               const Padding(
                 padding: EdgeInsets.only(top: 1),
-                child: Icon(TaigaIcons.triangleAlert, size: 14, color: Palette.warning),
+                child: Icon(TaigaIcons.triangleAlert, size: 14, color: Brand.warning),
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(l.dvWarning, style: ui(Fs.meta, color: Palette.warning, height: 1.4)),
+                child: Text(l.dvWarning, style: ui(Fs.meta, color: Brand.warning, height: 1.4)),
               ),
             ],
           ),
@@ -923,7 +923,7 @@ class _DvWarning extends StatelessWidget {
   @override
   Widget build(BuildContext context) => HoverHint(
     message: context.l10n.dvWarning,
-    child: Icon(TaigaIcons.triangleAlert, size: size, color: Palette.warning),
+    child: Icon(TaigaIcons.triangleAlert, size: size, color: Brand.warning),
   );
 }
 

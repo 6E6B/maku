@@ -5,12 +5,11 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter/widgets.dart' show Focus, FocusManager, ImageFiltered, SizedBox;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:maku/core/data.dart';
+import 'package:maku/ui/ui.dart';
 import 'package:maku/main.dart';
 import 'package:maku/pages/details/details.dart';
 import 'package:maku/pages/person.dart';
 import 'package:maku/shell/shell.dart';
-import 'package:maku/ui/menu.dart';
-import 'package:maku/ui/text_link.dart';
 import 'package:maku/widgets/media.dart';
 
 import 'support/fake_api.dart';

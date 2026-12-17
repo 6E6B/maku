@@ -320,7 +320,7 @@ extension _PlayerChrome on _PlayerPageState {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (cached) ...[const Icon(TaigaIcons.bolt, size: 12, color: Palette.success), const SizedBox(width: 5)],
+                if (cached) ...[const Icon(TaigaIcons.bolt, size: 12, color: Brand.success), const SizedBox(width: 5)],
                 Text(
                   s.isExternal ? context.l10n.link : s.quality,
                   style: ui(Fs.meta, weight: FontWeight.w600, features: tabular),

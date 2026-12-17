@@ -259,7 +259,7 @@ class _StorageCardState extends State<_StorageCard> {
               spacing: 14,
               runSpacing: 4,
               children: [
-                _Key(color: Palette.accent, label: l.downloads, value: formatBytes(used)),
+                _Key(color: Brand.accent, label: l.downloads, value: formatBytes(used)),
                 _Key(color: Palette.fgFaint, label: l.other, value: formatBytes((disk.total - disk.free - used).clamp(0, disk.total))),
                 _Key(color: Palette.track, label: l.free, value: formatBytes(disk.free)),
               ],
@@ -313,7 +313,7 @@ class _DiskBar extends StatelessWidget {
         child: Row(
           spacing: 2,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [seg(mine.toDouble(), Palette.accent), seg(rest, Palette.fgFaint), seg(free, Palette.track)],
+          children: [seg(mine.toDouble(), Brand.accent), seg(rest, Palette.fgFaint), seg(free, Palette.track)],
         ),
       ),
     );
@@ -379,7 +379,7 @@ class _SizeRow extends StatelessWidget {
             widthFactor: of <= 0 ? 0 : (item.total / of).clamp(0.02, 1.0),
             child: Container(
               height: 3,
-              decoration: BoxDecoration(color: Palette.accentSoft, borderRadius: BorderRadius.circular(Radii.xs)),
+              decoration: BoxDecoration(color: Brand.accentSoft, borderRadius: BorderRadius.circular(Radii.xs)),
             ),
           ),
         ],
@@ -472,7 +472,7 @@ class _DownloadRow extends StatelessWidget {
                   if (i.done)
                     Row(
                       children: [
-                        const Icon(TaigaIcons.circleCheck, size: 14, color: Palette.success),
+                        const Icon(TaigaIcons.circleCheck, size: 14, color: Brand.success),
                         const SizedBox(width: 6),
                         Text(
                           i.total > 0 ? formatBytes(i.total) : context.l10n.downloaded,
@@ -483,7 +483,7 @@ class _DownloadRow extends StatelessWidget {
                   else if (failed)
                     Text(
                       i.error ?? context.l10n.downloadFailed,
-                      style: ui(Fs.meta, color: Palette.danger),
+                      style: ui(Fs.meta, color: Brand.danger),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     )

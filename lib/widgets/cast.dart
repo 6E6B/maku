@@ -85,10 +85,10 @@ class _CastPicker extends StatelessWidget {
               ListItem(
                 title: d.name,
                 subtitle: [d.protocol.label, if (d.model.isNotEmpty && d.model != d.name) d.model].join(' · '),
-                leading: Icon(castProtocolIcon(d.protocol), size: 20, color: d.key == current?.key ? Palette.accent : Palette.fgMuted),
+                leading: Icon(castProtocolIcon(d.protocol), size: 20, color: d.key == current?.key ? Brand.accent : Palette.fgMuted),
                 selected: d.key == current?.key,
                 meta: d.key == current?.key
-                    ? (cast.connecting ? const Spinner(size: 14) : const Icon(TaigaIcons.check, size: 16, color: Palette.accent))
+                    ? (cast.connecting ? const Spinner(size: 14) : const Icon(TaigaIcons.check, size: 16, color: Brand.accent))
                     : d.requiresPassword
                     ? const Icon(TaigaIcons.lock, size: 14, color: Palette.fgMuted)
                     : null,

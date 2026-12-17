@@ -156,7 +156,7 @@ class _SyncSettingsState extends State<SyncSettings> {
       children: [
         Row(
           children: [
-            Icon(problem ? TaigaIcons.triangleAlert : TaigaIcons.cloud, size: 18, color: problem ? Palette.danger : Palette.fgMuted),
+            Icon(problem ? TaigaIcons.triangleAlert : TaigaIcons.cloud, size: 18, color: problem ? Brand.danger : Palette.fgMuted),
             const SizedBox(width: 10),
             Expanded(child: Text(_state(l, sync), style: ui(Fs.body, height: 1.4))),
             const SizedBox(width: 12),

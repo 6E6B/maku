@@ -234,7 +234,7 @@ class _Problem extends StatelessWidget {
                               const SizedBox(width: 16),
                               Text(
                                 reason,
-                                style: ui(Fs.meta, weight: FontWeight.w500, color: Palette.danger),
+                                style: ui(Fs.meta, weight: FontWeight.w500, color: Brand.danger),
                               ),
                             ],
                           ),

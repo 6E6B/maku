@@ -254,14 +254,14 @@ class _DayCell extends StatelessWidget {
       duration: context.motion,
       width: math.max(56, MediaQuery.textScalerOf(context).scale(42) + 10),
       decoration: selected
-          ? Skin(color: Palette.accentSoft, radius: Radii.lg)
+          ? Skin(color: Brand.accentSoft, radius: Radii.lg)
           : Skin(color: Palette.surface, overlay: hovered ? Palette.hover : null, radius: Radii.lg),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             today ? context.l10n.today : DateFormat.E(context.l10n.localeName).format(date),
-            style: ui(Fs.meta, weight: FontWeight.w500, color: today || selected ? Palette.accentHover : Palette.fgMuted),
+            style: ui(Fs.meta, weight: FontWeight.w500, color: today || selected ? Brand.accentHover : Palette.fgMuted),
           ),
           const SizedBox(height: 2),
           Text(
@@ -278,7 +278,7 @@ class _DayCell extends StatelessWidget {
           Container(
             width: 4,
             height: 4,
-            decoration: count > 0 ? Skin(color: Palette.accent, sheen: Sheens.trackOn, circle: true) : const BoxDecoration(),
+            decoration: count > 0 ? Skin(color: Brand.accent, sheen: Sheens.trackOn, circle: true) : const BoxDecoration(),
           ),
         ],
       ),
@@ -369,7 +369,7 @@ class _EpisodeRow extends StatelessWidget {
                         if (item.premiere) ...[
                           Text(
                             l.premiere,
-                            style: ui(Fs.meta, weight: FontWeight.w500, color: Palette.accent),
+                            style: ui(Fs.meta, weight: FontWeight.w500, color: Brand.accent),
                           ),
                           const SizedBox(width: 8),
                         ],

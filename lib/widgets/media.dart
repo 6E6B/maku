@@ -186,9 +186,9 @@ class PosterCard extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                if (watched) _PosterStatus(TaigaIcons.check, Palette.success, l.watched, showLabel: showLabels),
+                                if (watched) _PosterStatus(TaigaIcons.check, Brand.success, l.watched, showLabel: showLabels),
                                 if (watched && saved) const SizedBox(height: 5),
-                                if (saved) _PosterStatus(TaigaIcons.bookmarkCheck, Palette.accentHover, l.inWatchlist, showLabel: showLabels),
+                                if (saved) _PosterStatus(TaigaIcons.bookmarkCheck, Brand.accentHover, l.inWatchlist, showLabel: showLabels),
                               ],
                             ),
                           ),

@@ -120,7 +120,7 @@ class _ImportChoiceState extends State<_ImportChoice> {
         ),
         const SizedBox(height: 16),
         Text(line, style: ui(Fs.body, color: Palette.fgMuted, height: 1.5)),
-        if (_replace) ...[const SizedBox(height: 8), Text(l.replaceWarning, style: ui(Fs.meta, color: Palette.warning, height: 1.5))],
+        if (_replace) ...[const SizedBox(height: 8), Text(l.replaceWarning, style: ui(Fs.meta, color: Brand.warning, height: 1.5))],
         const SizedBox(height: 24),
         Row(
           mainAxisAlignment: MainAxisAlignment.end,

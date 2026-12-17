@@ -131,7 +131,7 @@ class _SpeedPainter extends CustomPainter {
     for (final p in points.skip(1)) {
       line.lineTo(p.dx, p.dy);
     }
-    final color = live ? Palette.accent : Palette.fgFaint;
+    final color = live ? Brand.accent : Palette.fgFaint;
     final area = Path.from(line)
       ..lineTo(points.last.dx, plot.bottom)
       ..lineTo(points.first.dx, plot.bottom)

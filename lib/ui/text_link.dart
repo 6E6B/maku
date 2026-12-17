@@ -1,13 +1,8 @@
-// TextLink and TextLinkTone now come from Taiga (taiga-flutter, docs/maku.md
-// group E). VerifiedBadge stays here. To revert, restore this file's previous
-// implementation.
 import 'package:material_ui/material_ui.dart';
+import 'package:taiga/taiga.dart';
 
-import 'tokens.dart';
-import 'tooltip.dart';
+import 'brand.dart';
 import '../l10n/l10n.dart';
-
-export 'package:taiga/taiga.dart' show TextLink, TextLinkTone;
 
 /// The verified checkmark after a verified person's name: a blue rounded square
 /// turned 15° holding a white tick. Pair it with [TextLinkTone.verified].
@@ -53,7 +48,7 @@ class _VerifiedPainter extends CustomPainter {
       ..save()
       ..translate(5.88818, 0)
       ..rotate(15 * 3.141592653589793 / 180)
-      ..drawRect(const Rect.fromLTWH(0, 0, 22.89, 22.89), Paint()..color = Palette.verified)
+      ..drawRect(const Rect.fromLTWH(0, 0, 22.89, 22.89), Paint()..color = Brand.verified)
       ..restore()
       ..drawPath(_tick, Paint()..color = const Color(0xFFFFFFFF))
       ..restore();

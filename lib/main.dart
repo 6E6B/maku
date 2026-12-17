@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:taiga/taiga.dart' show TaigaTheme, TaigaThemeData;
 
 import 'core/error_log.dart';
 import 'l10n/l10n.dart';
@@ -59,13 +58,13 @@ class _MakuAppState extends State<MakuApp> {
           onSecondary: Palette.fg,
           surface: Palette.canvas,
           onSurface: Palette.fg,
-          error: Palette.danger,
+          error: Brand.danger,
         ),
         splashFactory: NoSplash.splashFactory,
         scaffoldBackgroundColor: Palette.canvas,
         canvasColor: Palette.canvas,
         textSelectionTheme: TextSelectionThemeData(
-          selectionColor: Palette.accent.withValues(alpha: 0.4),
+          selectionColor: Brand.accent.withValues(alpha: 0.4),
         ),
       ),
       builder: (context, child) {
@@ -98,13 +97,13 @@ class _MakuAppState extends State<MakuApp> {
 
 /// Maku's colors for controls adopted from Taiga.
 const _taigaTheme = TaigaThemeData(
-  accent: Palette.accent,
+  accent: Brand.accent,
   track: Palette.track,
   knob: Palette.knob,
-  focus: Palette.focus,
-  success: Palette.success,
-  warning: Palette.warning,
-  danger: Palette.danger,
+  focus: Brand.focus,
+  success: Brand.success,
+  warning: Brand.warning,
+  danger: Brand.danger,
 );
 
 /// Applies the in-app "Reduce motion" setting on top of the OS preference,

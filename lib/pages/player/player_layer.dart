@@ -988,7 +988,7 @@ class _BarChrome extends StatelessWidget {
               // Out to the stop glyph's edge, not its button's.
               Padding(
                 padding: const EdgeInsets.only(right: (_button - _stopIcon) / 2),
-                child: _Progress(session: session, color: Palette.accent, track: Palette.fg.withValues(alpha: 0.12), rounded: true),
+                child: _Progress(session: session, color: Brand.accent, track: Palette.fg.withValues(alpha: 0.12), rounded: true),
               ),
             ],
           ),

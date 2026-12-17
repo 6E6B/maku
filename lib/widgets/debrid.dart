@@ -64,14 +64,14 @@ typedef _Status = ({String label, Color color});
 
 _Status _status(AppLocalizations l, AppState app) {
   final debrid = app.debrid;
-  if (debrid.issue case final issue?) return (label: debridProblem(l, issue, debrid.provider), color: Palette.danger);
+  if (debrid.issue case final issue?) return (label: debridProblem(l, issue, debrid.provider), color: Brand.danger);
   final account = debrid.account;
   if (account == null) return (label: l.connected, color: Palette.fgMuted);
   final expiry = account.expiry;
-  if (expiry == null) return (label: l.premium, color: Palette.success);
+  if (expiry == null) return (label: l.premium, color: Brand.success);
   final days = expiry.difference(DateTime.now()).inDays;
   final left = days <= 0 ? l.endsToday : l.daysLeft(days);
-  return (label: '${l.premium} · $left', color: debrid.expiring ? Palette.warning : Palette.success);
+  return (label: '${l.premium} · $left', color: debrid.expiring ? Brand.warning : Brand.success);
 }
 
 /// Choose a debrid service, connect, check and sign out. Used as a Settings
@@ -336,8 +336,8 @@ class DebridNotice extends StatelessWidget {
     final (icon, color, text, note) = !debrid.configured
         ? (TaigaIcons.plug, Palette.fgMuted, l.connectDebridService, l.toPlayInApp)
         : issue != null
-        ? (TaigaIcons.triangleAlert, Palette.danger, debridProblem(l, issue, debrid.provider), debrid.provider.label)
-        : (TaigaIcons.hourglass, Palette.warning, days <= 0 ? l.premiumEndsToday : l.premiumEndsIn(days), debrid.provider.label);
+        ? (TaigaIcons.triangleAlert, Brand.danger, debridProblem(l, issue, debrid.provider), debrid.provider.label)
+        : (TaigaIcons.hourglass, Brand.warning, days <= 0 ? l.premiumEndsToday : l.premiumEndsIn(days), debrid.provider.label);
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
       decoration: const Skin(

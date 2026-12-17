@@ -298,7 +298,7 @@ class _UrlFieldState extends State<_UrlField> {
             const SizedBox(height: 8),
             Semantics(
               liveRegion: true,
-              child: Text(error, style: ui(Fs.meta, color: Palette.danger)),
+              child: Text(error, style: ui(Fs.meta, color: Brand.danger)),
             ),
           ],
         ],

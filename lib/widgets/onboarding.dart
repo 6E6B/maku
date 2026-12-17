@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:taiga/taiga.dart' show TaigaShell;
 
 import '../core/data.dart' show formatDate;
 import '../playback/debrid_provider.dart';
@@ -313,7 +312,7 @@ class _OnboardingState extends State<Onboarding> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _Mark(icon: TaigaIcons.bolt, color: Palette.success),
+        const _Mark(icon: TaigaIcons.bolt, color: Brand.success),
         const SizedBox(height: 18),
         Text(l.chooseYourService, style: displayType(26)),
         const SizedBox(height: 10),
@@ -340,7 +339,7 @@ class _OnboardingState extends State<Onboarding> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _Mark(icon: TaigaIcons.key, color: Palette.success),
+        const _Mark(icon: TaigaIcons.key, color: Brand.success),
         const SizedBox(height: 18),
         Text(l.connectService(provider.label), style: displayType(26)),
         const SizedBox(height: 10),
@@ -388,7 +387,7 @@ class _OnboardingState extends State<Onboarding> {
                 liveRegion: true,
                 child: _Footnote(
                   icon: TaigaIcons.triangleAlert,
-                  color: Palette.danger,
+                  color: Brand.danger,
                   // The longest message holds the slot open while there's no error.
                   text: _error ?? _connectError(l, const PlaybackError(PlaybackErrorKind.auth), provider),
                 ),
@@ -448,7 +447,7 @@ class _Done extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _Mark(icon: TaigaIcons.check, color: Palette.success),
+        const _Mark(icon: TaigaIcons.check, color: Brand.success),
         const SizedBox(height: 18),
         Text(l.allSet, style: displayType(30)),
         const SizedBox(height: 10),
@@ -470,7 +469,7 @@ class _Done extends StatelessWidget {
         const SizedBox(height: 18),
         if (issue != null)
           _Note(
-            color: Palette.warning,
+            color: Brand.warning,
             icon: TaigaIcons.triangleAlert,
             text: l.streamsWontPlay(debridProblem(l, issue, app.debrid.provider)),
             link: issue.kind == PlaybackErrorKind.noPremium ? l.renewPremium : null,
@@ -478,7 +477,7 @@ class _Done extends StatelessWidget {
           )
         else
           _Note(
-            color: Palette.success,
+            color: Brand.success,
             icon: TaigaIcons.bolt,
             text: expiry == null ? l.premiumActive : l.premiumUntil(formatDate(l, expiry)),
           ),
@@ -600,7 +599,7 @@ class _Connected extends StatelessWidget {
       decoration: const Skin(color: Palette.field, shadows: Shadows.field, radius: Radii.md),
       child: Row(
         children: [
-          const Icon(TaigaIcons.circleCheck, size: 16, color: Palette.success),
+          const Icon(TaigaIcons.circleCheck, size: 16, color: Brand.success),
           const SizedBox(width: 8),
           Expanded(
             child: Text(context.l10n.connectedAs(name), maxLines: 1, overflow: TextOverflow.ellipsis, style: ui(Fs.body)),

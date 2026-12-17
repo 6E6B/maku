@@ -1,12 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:taiga/taiga.dart';
 
-import 'icons.dart';
-import 'tokens.dart';
+import 'brand.dart';
 import '../l10n/l10n.dart';
-
-// MetaLine now comes from Taiga (taiga-flutter, docs/maku.md group C). To revert,
-// restore it here.
-export 'package:taiga/taiga.dart' show MetaLine;
 
 /// "8.6" with a star.
 class Rating extends StatelessWidget {
@@ -21,7 +17,7 @@ class Rating extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(TaigaIcons.star, size: size + 1, color: Palette.warning),
+        Icon(TaigaIcons.star, size: size + 1, color: Brand.warning),
         const SizedBox(width: 3),
         Text(
           value.toStringAsFixed(1),

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:taiga/taiga.dart' show ShellDestination, TaigaShell, TaigaShellState;
 
 import '../widgets/cast.dart';
 import '../core/data.dart';
@@ -596,7 +595,7 @@ class _Note extends StatelessWidget {
                 width: 6,
                 height: 6,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(color: Palette.accent, shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: Brand.accent, shape: BoxShape.circle),
                 ),
               ),
             ),

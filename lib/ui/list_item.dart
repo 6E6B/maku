@@ -1,14 +1,9 @@
-// ListItem now comes from Taiga (taiga-flutter, docs/maku.md group E).
-// PersonTile stays here. To revert, restore this file's previous implementation.
 import 'package:material_ui/material_ui.dart';
+import 'package:taiga/taiga.dart';
 
-import 'avatar.dart';
-import 'pressable.dart';
+import 'brand.dart';
 import 'text_link.dart';
-import 'tokens.dart';
 import '../l10n/l10n.dart';
-
-export 'package:taiga/taiga.dart' show ListItem;
 
 /// A person in a grid: an 88px avatar over their name and @username. Hover tints
 /// and focus rings the picture, not a box around the whole tile.
@@ -42,7 +37,7 @@ class PersonTile extends StatelessWidget {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: ui(Fs.meta, weight: FontWeight.w500, color: verified ? Palette.verified : Palette.fg),
+                  style: ui(Fs.meta, weight: FontWeight.w500, color: verified ? Brand.verified : Palette.fg),
                 ),
               ),
               if (verified) ...[const SizedBox(width: 4), const VerifiedBadge(size: 12)],

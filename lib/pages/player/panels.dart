@@ -246,7 +246,7 @@ class _SourceRow extends StatelessWidget {
                   if (failure case final f?)
                     Text(
                       _failureLabel(context.l10n, f.kind),
-                      style: ui(Fs.small, weight: FontWeight.w500, color: Palette.danger),
+                      style: ui(Fs.small, weight: FontWeight.w500, color: Brand.danger),
                     )
                   else
                     Text(
@@ -269,11 +269,11 @@ class _SourceRow extends StatelessWidget {
             SizedBox(
               width: 16,
               child: current
-                  ? const Icon(TaigaIcons.check, size: 14, color: Palette.accent)
+                  ? const Icon(TaigaIcons.check, size: 14, color: Brand.accent)
                   : cached && failure == null
                   ? HoverHint(
                       message: context.l10n.cachedOnShort(s.debridProvider?.label ?? 'debrid'),
-                      child: Icon(TaigaIcons.bolt, size: 13, color: Palette.success),
+                      child: Icon(TaigaIcons.bolt, size: 13, color: Brand.success),
                     )
                   : null,
             ),

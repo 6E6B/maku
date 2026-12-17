@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:taiga/taiga.dart' show FormRow;
 
 import '../ui/ui.dart';
 import '../l10n/l10n.dart';

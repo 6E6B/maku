@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:maku/core/api.dart';
+import 'package:maku/ui/ui.dart';
 import 'package:maku/core/data.dart';
 import 'package:maku/library/io.dart';
 import 'package:maku/main.dart';
@@ -13,7 +14,6 @@ import 'package:maku/pages/details/details.dart';
 import 'package:maku/playback/debrid.dart';
 import 'package:maku/shell/shell.dart';
 import 'package:maku/core/state.dart';
-import 'package:maku/ui/button.dart';
 
 import 'support/fake_api.dart';
 import 'support/l10n.dart';

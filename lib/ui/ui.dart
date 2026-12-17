@@ -1,44 +1,17 @@
 /// Maku's component library. Feature code imports this file only.
-/// See README.md in this folder for what each component is for.
+///
+/// Controls, tokens and primitives come from Taiga (taiga-flutter); see its
+/// docs/maku.md for the adoption record. Maku keeps its brand colours, app mark
+/// and the few widgets that know about its data. To revert a group, restore its
+/// file from before the shim removal and export it here.
 library;
 
-export 'alert.dart';
-export 'avatar.dart';
-export 'button.dart';
-export 'checkbox.dart';
-export 'chip.dart';
-export 'combobox.dart';
-export 'dialog.dart';
-export 'empty_state.dart';
-export 'fade.dart';
-export 'frost.dart';
+// Maku's palette (shell/palette.dart) has its own showCommandPalette.
+export 'package:taiga/taiga.dart' hide showCommandPalette;
+
+export 'brand.dart';
 export 'icons.dart';
-export 'kbd.dart';
 export 'list_item.dart';
-export 'menu.dart';
-export 'motion.dart';
-export 'nav_item.dart';
-export 'page.dart';
-export 'panel.dart';
-export 'pressable.dart';
-export 'progress.dart';
-export 'radio.dart';
-export 'section_header.dart';
-export 'segmented.dart';
-export 'shelf.dart';
-export 'skin.dart';
-export 'slider.dart';
-export 'spinner.dart';
-export 'switch.dart';
-export 'tabs.dart';
-export 'tag.dart';
 export 'text.dart';
-export 'text_field.dart';
 export 'text_link.dart';
-export 'thumbnail.dart';
-export 'toast.dart';
-export 'toggle_button.dart';
-export 'tokens.dart';
-export 'tooltip.dart';
 export 'util.dart';
-export 'window_controls.dart';
