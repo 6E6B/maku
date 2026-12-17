@@ -108,6 +108,9 @@ class FormRow extends StatefulWidget {
   static const height = control + padY * 2;
   static const gap = 10.0;
 
+  /// The narrowest a label gets beside a wide control.
+  static const minLabel = 120.0;
+
   /// Matches an entry in the settings index, for search and deep links.
   final String? id;
   final String label;
@@ -198,7 +201,8 @@ class _FormRowState extends State<FormRow> {
     final end = [
       ?value,
       if (value != null && (w.trailing != null || w.chevron)) const SizedBox(width: 8),
-      ?w.trailing,
+      // Flexible so a control that can narrow, such as [Segmented], is told the room it has.
+      if (w.trailing case final trailing?) Flexible(child: trailing),
       if (w.chevron) ...[
         if (w.trailing != null) const SizedBox(width: 6),
         const Icon(TaigaIcons.chevronRight, size: 13, color: Palette.fgFaint),
@@ -225,13 +229,19 @@ class _FormRowState extends State<FormRow> {
                 ?w.trailing,
               ],
             )
-          : Row(
-              children: [
-                ...start,
-                const SizedBox(width: 16),
-                // The label gives way: controls keep their natural width.
-                Row(mainAxisSize: MainAxisSize.min, children: end),
-              ],
+          : LayoutBuilder(
+              builder: (context, box) => Row(
+                children: [
+                  ...start,
+                  const SizedBox(width: 16),
+                  // The label gives way: controls keep their natural width, up to
+                  // what leaves the label [FormRow.minLabel].
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: (box.maxWidth - 16 - FormRow.minLabel).clamp(0, double.infinity)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: end),
+                  ),
+                ],
+              ),
             );
       // Hover and press follow the pointer at once; only the search flash
       // lingers as it fades out.
