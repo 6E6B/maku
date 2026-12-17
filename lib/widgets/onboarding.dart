@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:ui' show ImageFilter;
 
-import 'package:material_ui/material_ui.dart' hide RadioGroup;
+import 'package:material_ui/material_ui.dart';
 
 import '../core/data.dart' show formatDate;
 import '../playback/debrid_provider.dart';
@@ -318,7 +318,7 @@ class _OnboardingState extends State<Onboarding> {
         const SizedBox(height: 10),
         Text(l.chooseServiceBody, style: ui(Fs.lg, color: Palette.fgMuted, height: 1.5)),
         const SizedBox(height: 20),
-        RadioGroup<DebridProvider>(
+        RadioChoices<DebridProvider>(
           label: l.debridService,
           options: [for (final p in DebridProvider.values) RadioOption(p, p.label, description: _blurb(l, p))],
           value: provider,

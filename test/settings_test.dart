@@ -123,7 +123,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('Escape clears the search, leaves it, then closes Settings', (tester) async {
+  testWidgets('Escape clears the search, then closes Settings', (tester) async {
     final shell = await boot(tester, testState());
     shell.openSettings();
     await settle(tester);
@@ -137,10 +137,7 @@ void main() {
     expect(tester.widget<EditableText>(field).controller.text, isEmpty);
     expect(shell.settingsOpen, isTrue);
 
-    // The next leaves the field, as it does everywhere, and the one after closes.
-    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-    await settle(tester);
-    expect(shell.settingsOpen, isTrue);
+    // An empty search passes Escape on, so the next one closes Settings.
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await settle(tester);
     expect(shell.settingsOpen, isFalse);

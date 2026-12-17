@@ -297,9 +297,13 @@ void main() {
       await tester.tap(find.text('Speed'));
       await _settle(tester, 300);
       await _shot(tester, '$label-menu-player');
+      // Escape closes the Speed submenu, then the menu, not the player under it.
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await _settle(tester, 300);
-      // Escape closes the menu, not the player under it.
+      expect(find.text('Speed'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await _settle(tester, 300);
+      expect(find.text('Speed'), findsNothing);
       expect(find.text('Keyboard shortcuts'), findsNothing);
       expect(find.text('Start over'), findsOneWidget);
       debugPrint('player done');
