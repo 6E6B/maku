@@ -110,7 +110,7 @@ class _EpisodeTile extends StatelessWidget {
                     child: p != null && !watched
                         ? Align(
                             alignment: Alignment.bottomCenter,
-                            child: Padding(padding: const EdgeInsets.all(6), child: ProgressLine(p, onMedia: true)),
+                            child: Padding(padding: const EdgeInsets.all(6), child: ProgressLine(p, onMedia: true, semanticSuffix: 'watched')),
                           )
                         : null,
                   ),

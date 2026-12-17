@@ -44,7 +44,7 @@ class _MakuAppState extends State<MakuApp> {
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
       color: Palette.canvas,
-      scrollBehavior: const AppScrollBehavior(),
+      scrollBehavior: const TaigaScrollBehavior(),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
@@ -100,6 +100,9 @@ const _taigaTheme = TaigaThemeData(
   track: Palette.track,
   knob: Palette.knob,
   focus: Palette.focus,
+  success: Palette.success,
+  warning: Palette.warning,
+  danger: Palette.danger,
 );
 
 /// Applies the in-app "Reduce motion" setting on top of the OS preference,

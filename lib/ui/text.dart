@@ -4,6 +4,10 @@ import 'icons.dart';
 import 'tokens.dart';
 import '../l10n/l10n.dart';
 
+// MetaLine now comes from Taiga (taiga-flutter, docs/maku.md group C). To revert,
+// restore it here.
+export 'package:taiga/taiga.dart' show MetaLine;
+
 /// "8.6" with a star.
 class Rating extends StatelessWidget {
   const Rating(this.value, {this.size = Fs.meta, super.key});
@@ -25,23 +29,5 @@ class Rating extends StatelessWidget {
         ),
       ],
     ),
-  );
-}
-
-/// "2025 · Drama · 2h 4m" with quiet separators.
-class MetaLine extends StatelessWidget {
-  const MetaLine(this.parts, {this.size = Fs.meta, this.color = Palette.fgMuted, this.maxLines = 1, super.key});
-  final List<String> parts;
-  final int? maxLines;
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Text(
-    // Parts never break inside ("2h 22m" stays whole); lines wrap only between them.
-    parts.where((p) => p.isNotEmpty).map((p) => p.replaceAll(' ', '\u00A0')).join('  ·  '),
-    maxLines: maxLines,
-    overflow: TextOverflow.ellipsis,
-    style: ui(size, color: color, features: tabular),
   );
 }
