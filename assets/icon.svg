@@ -1,29 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
-  <title>Maku — Cue</title>
-  <defs>
-    <!-- A restrained tonal shift around the brand coral: a touch lighter at the top, a touch deeper at the bottom. -->
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F68D6B"/>
-      <stop offset="1" stop-color="#EA6B48"/>
-    </linearGradient>
-    <!-- Barely-there sheen across the upper half. -->
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
-      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="29" fill="url(#base)"/>
-  <rect width="128" height="128" rx="29" fill="url(#sheen)"/>
-  <path fill="#161618" d="
-    M18 92V60
-    A24 24 0 0 1 57.5 41.68
-    A24 24 0 0 1 89.2 42.3
-    L109.6 60.95
-    A5.5 5.5 0 0 1 109.6 69.05
-    L85.02 91.5
-    A3 3 0 0 1 80 89.28
-    V60a7 7 0 0 0-14 0
-    V83a9 9 0 0 1-9 9h-8
-    V60a7 7 0 0 0-14 0
-    V83a9 9 0 0 1-9 9Z"/>
+  <title>Maku</title>
+  <rect width="128" height="128" rx="29.44" fill="#F26B1D"/>
+  <g fill="#0B0A09">
+    <path d="M18 97V59
+      A25 25 0 0 1 59 39.79
+      A25 25 0 0 1 91.61 40.31
+      L111.86 58.31
+      A8.13 8.13 0 0 1 111.86 70.47
+      L82 97V59a7 7 0 0 0-14 0
+      V81L50 97V59a7 7 0 0 0-14 0
+      V81Z"/>
+  </g>
 </svg>
