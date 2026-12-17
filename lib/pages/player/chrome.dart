@@ -464,7 +464,7 @@ extension _PlayerChrome on _PlayerPageState {
   Widget _topBar(bool compact) => Stack(
     children: [
       // Moves the window, like the title bar it stands in for.
-      const Positioned.fill(child: WindowDragArea()),
+      Positioned.fill(child: WindowDragArea(window: AppWindow.adapter)),
       Padding(
         padding: EdgeInsets.fromLTRB(
           // Clear of the macOS traffic lights, which stay over the player with its controls.

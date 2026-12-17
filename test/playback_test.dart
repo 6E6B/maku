@@ -10,6 +10,7 @@ import 'package:maku/core/api.dart';
 import 'package:maku/core/data.dart';
 import 'package:maku/main.dart';
 import 'package:maku/playback/debrid.dart';
+import 'package:maku/pages/details/details.dart' show DetailsPage;
 import 'package:maku/pages/player/player.dart';
 import 'package:maku/playback/engine.dart';
 import 'package:maku/playback/session.dart';
@@ -393,6 +394,28 @@ void main() {
       expect(state.player.active, isFalse);
       expect(find.byType(PlayerPage), findsNothing);
       expect(state.progressFor(movie.id)?.positionMs, const Duration(minutes: 5).inMilliseconds);
+      await finish(tester);
+    });
+
+    testWidgets('System Back collapses the player before it pops the page beneath', (tester) async {
+      await start(tester);
+      final shell = tester.state<ShellState>(find.byType(Shell));
+      shell.openMedia(movie);
+      await _pump(tester, 400);
+      final details = find.byType(DetailsPage, skipOffstage: false);
+      expect(details, findsOneWidget);
+      await play(tester, movie);
+      expect(state.player.mode, PlayerMode.full);
+
+      await tester.binding.handlePopRoute();
+      await _pump(tester, 400);
+      expect(state.player.mode, PlayerMode.mini);
+      expect(details, findsOneWidget, reason: 'The details page stays under the player');
+
+      await tester.binding.handlePopRoute();
+      await _pump(tester, 400);
+      expect(details, findsNothing);
+      expect(state.player.mode, PlayerMode.mini);
       await finish(tester);
     });
 

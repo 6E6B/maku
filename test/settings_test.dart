@@ -12,7 +12,7 @@ import 'package:maku/pages/addons.dart';
 import 'package:maku/pages/settings/settings.dart' show searchSettings, settingsIndex;
 import 'package:maku/shell/shell.dart';
 import 'package:maku/core/state.dart';
-import 'package:maku/ui/ui.dart' show TaigaIcons, Btn, DialogClose, Field, IconBtn, NavItem, Pressable, SearchField;
+import 'package:maku/ui/ui.dart' show TaigaIcons, Btn, DialogClose, Field, IconBtn, NavItem, SearchField;
 import 'package:maku/widgets/debrid.dart';
 import 'package:maku/widgets/settings_form.dart';
 
@@ -174,7 +174,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('Ctrl 1–5 switch tabs, Ctrl 6 does nothing, and Ctrl , opens Settings', (tester) async {
+  testWidgets('Ctrl 1–5 switch tabs, Ctrl 6 does nothing, Ctrl K searches and Ctrl , opens Settings', (tester) async {
     final shell = await boot(tester, testState());
     Future<void> ctrl(LogicalKeyboardKey key) async {
       await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
@@ -189,6 +189,12 @@ void main() {
     expect(shell.tab, AppTab.calendar);
     await ctrl(LogicalKeyboardKey.digit6);
     expect(shell.tab, AppTab.calendar);
+    // Ctrl K is Maku's own search, with its Go to results.
+    await ctrl(LogicalKeyboardKey.keyK);
+    expect(find.text('Go to'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+    expect(find.text('Go to'), findsNothing);
     await ctrl(LogicalKeyboardKey.comma);
     expect(shell.settingsOpen, isTrue);
     expect(shell.tab, AppTab.calendar, reason: 'Settings opens over the page');
@@ -211,10 +217,26 @@ void main() {
     expect(settingsMarked(), isTrue);
 
     await boot(tester, testState(), size: const Size(390, 844));
-    final tabs = find.descendant(of: find.byType(BottomNav), matching: find.byType(Pressable));
-    expect(tabs, findsNWidgets(5));
-    expect(find.descendant(of: find.byType(BottomNav), matching: find.text('Add-ons')), findsNothing);
+    // The bottom bar holds the five primary tabs, not Add-ons.
+    for (final tab in ['Home', 'Discover', 'Library', 'Downloads', 'Calendar']) {
+      expect(find.text(tab), findsWidgets);
+    }
+    expect(find.text('Add-ons'), findsNothing);
     expect(tester.takeException(), isNull);
+    await unmount(tester);
+  });
+
+  testWidgets('Back from the top of Add-ons returns to Settings over the tab it came from', (tester) async {
+    final shell = await boot(tester, testState());
+    shell.goTo(AppTab.library);
+    shell.openAddons();
+    await settle(tester);
+    expect(shell.tab, AppTab.addons);
+    expect(find.bySemanticsLabel(RegExp('^Back')), findsWidgets);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+    expect(shell.tab, AppTab.library);
+    expect(shell.settingsOpen, isTrue);
     await unmount(tester);
   });
 

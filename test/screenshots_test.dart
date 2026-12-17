@@ -21,7 +21,7 @@ import 'package:maku/main.dart';
 import 'package:maku/playback/resolver.dart';
 import 'package:maku/shell/shell.dart';
 import 'package:maku/core/state.dart';
-import 'package:maku/ui/ui.dart' show SearchField;
+import 'package:maku/ui/ui.dart' show PageScroll, SearchField;
 import 'package:maku/widgets/media.dart';
 
 import 'support/fake_api.dart';
@@ -55,6 +55,9 @@ Future<void> _settle(WidgetTester tester, [int ms = 900]) async {
     await tester.pump(const Duration(milliseconds: 50));
   }
 }
+
+/// The page's own scroll view, not the sidebar's.
+final _page = find.descendant(of: find.byType(PageScroll), matching: find.byType(Scrollable)).first;
 
 void main() {
   setUpAll(_loadFonts);
@@ -137,7 +140,7 @@ void main() {
       );
       await _settle(tester);
       final first = 'Top ${state.genrePicks.first.genre} series';
-      await tester.scrollUntilVisible(find.text(first), 300, scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(find.text(first), 300, scrollable: _page);
       await tester.drag(find.text(first), const Offset(0, -120));
       await _settle(tester);
       await _shot(tester, '$label-home-genres');
@@ -261,7 +264,7 @@ void main() {
       await tester.tap(find.text('About').hitTestable().first);
       await _settle(tester);
       if (find.text('Cast & Crew').evaluate().isEmpty) {
-        await tester.scrollUntilVisible(find.text('Cast & Crew'), 200, scrollable: find.byType(Scrollable).first);
+        await tester.scrollUntilVisible(find.text('Cast & Crew'), 200, scrollable: _page);
       }
       await tester.drag(find.text('Cast & Crew'), const Offset(0, -440));
       await _settle(tester);

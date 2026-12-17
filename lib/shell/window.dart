@@ -1,9 +1,12 @@
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart' show kPrimaryButton, kSecondaryMouseButton;
 import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:taiga/taiga.dart' show WindowAdapter, WindowButtonLayout, WindowChrome, WindowControlsStyle, WindowStatus;
+
+// The window frame and drag area now come from Taiga (taiga-flutter,
+// docs/maku.md shell). To revert, restore them here from git history.
+export 'package:taiga/taiga.dart' show WindowDragArea, WindowFrame;
 
 /// What the title bar shows about the window.
 @immutable
@@ -67,6 +70,10 @@ abstract final class AppWindow {
   static double leading(WindowState win) => mac && !win.fullscreen ? 80 : 0;
 
   static final state = ValueNotifier(const WindowState());
+
+  /// The window for Taiga's title bar, frame and drag areas: null where the
+  /// system frame stays (Windows), so they draw no buttons and move nothing.
+  static final WindowAdapter? adapter = drawsTitleBar ? _MakuWindow() : null;
 
   /// The menu bar's Settings item (macOS), which the shell opens Settings for.
   static VoidCallback? onSettings;
@@ -144,120 +151,39 @@ abstract final class AppWindow {
   }
 }
 
-/// Rounds the app to the window's corners while it floats and traces a hairline
-/// just inside the edge, lit from the top, so the window reads against any
-/// wallpaper. Square and edgeless when maximized or snapped.
-///
-/// The widget tree is the same either way, so maximizing never rebuilds the app.
-class WindowFrame extends StatelessWidget {
-  const WindowFrame({required this.child, super.key});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!AppWindow.custom) return child;
-    return ValueListenableBuilder<WindowState>(
-      valueListenable: AppWindow.state,
-      child: child,
-      builder: (context, s, child) => ClipRRect(
-        borderRadius: BorderRadius.circular(s.radius),
-        clipBehavior: s.radius > 0 ? Clip.antiAlias : Clip.none,
-        child: CustomPaint(foregroundPainter: _Edge(s.radius), child: child),
-      ),
-    );
+/// [AppWindow] as Taiga's window: Linux in Taiga's own button style, macOS
+/// with room for the system's traffic lights. Full screen has no buttons.
+class _MakuWindow implements WindowAdapter {
+  _MakuWindow() {
+    AppWindow.state.addListener(_sync);
+    _sync();
   }
-}
-
-class _Edge extends CustomPainter {
-  const _Edge(this.radius);
-  final double radius;
-
-  static const _shader = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0x2EFFFFFF), Color(0x12FFFFFF), Color(0x0AFFFFFF)],
-    stops: [0, 0.06, 1],
-  );
 
   @override
-  void paint(Canvas canvas, Size size) {
-    if (radius == 0) return;
-    final rect = Offset.zero & size;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect.deflate(0.5), Radius.circular(radius - 0.5)),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..shader = _shader.createShader(rect),
+  final ValueNotifier<WindowStatus> status = ValueNotifier(const WindowStatus());
+
+  static const _none = WindowButtonLayout(trailing: []);
+
+  void _sync() {
+    final s = AppWindow.state.value;
+    status.value = WindowStatus(
+      maximized: s.maximized,
+      active: s.active,
+      radius: s.radius,
+      chrome: AppWindow.mac
+          ? WindowChrome(style: WindowControlsStyle.macos, layout: s.fullscreen ? _none : WindowButtonLayout.macos, native: true)
+          : WindowChrome(layout: s.fullscreen ? _none : WindowButtonLayout.standard),
     );
   }
 
   @override
-  bool shouldRepaint(_Edge old) => old.radius != radius;
-}
-
-/// The empty part of the title bar. Dragging it moves the window, a double click
-/// maximizes or restores (on macOS, does what the Dock setting for it says), and a
-/// right click opens the compositor's window menu (Linux).
-///
-/// Sits under the title bar's controls, so only the gaps between them reach it.
-/// Uses raw pointer events rather than gestures, so it never holds up a click on
-/// a control above it.
-class WindowDragArea extends StatefulWidget {
-  const WindowDragArea({super.key});
-
+  void minimize() => AppWindow.minimize();
   @override
-  State<WindowDragArea> createState() => _WindowDragAreaState();
-}
-
-class _WindowDragAreaState extends State<WindowDragArea> {
-  /// GTK's defaults: the drag threshold, and the double-click time and distance.
-  static const _dragSlop = 4.0;
-  static const _doubleTime = Duration(milliseconds: 400);
-  static const _doubleSlop = 6.0;
-
-  Offset? _press;
-  ({Duration time, Offset at})? _lastClick;
-
-  void _down(PointerDownEvent e) {
-    if (e.buttons == kSecondaryMouseButton) {
-      AppWindow.showMenu();
-      return;
-    }
-    if (e.buttons != kPrimaryButton) return;
-    final last = _lastClick;
-    if (last != null && e.timeStamp - last.time < _doubleTime && (e.position - last.at).distance < _doubleSlop) {
-      _lastClick = null;
-      _press = null;
-      AppWindow.toggleMaximize();
-      return;
-    }
-    _press = e.position;
-  }
-
-  void _move(PointerMoveEvent e) {
-    final press = _press;
-    if (press == null || (e.position - press).distance < _dragSlop) return;
-    _press = null;
-    _lastClick = null;
-    AppWindow.startDrag();
-  }
-
-  void _up(PointerUpEvent e) {
-    if (_press != null) _lastClick = (time: e.timeStamp, at: e.position);
-    _press = null;
-  }
-
+  void toggleMaximize() => AppWindow.toggleMaximize();
   @override
-  Widget build(BuildContext context) {
-    if (!AppWindow.drawsTitleBar) return const SizedBox.expand();
-    return Listener(
-      behavior: HitTestBehavior.opaque,
-      onPointerDown: _down,
-      onPointerMove: _move,
-      onPointerUp: _up,
-      onPointerCancel: (_) => _press = null,
-      child: const SizedBox.expand(),
-    );
-  }
+  void close() => AppWindow.close();
+  @override
+  void startDrag() => AppWindow.startDrag();
+  @override
+  void showMenu() => AppWindow.showMenu();
 }

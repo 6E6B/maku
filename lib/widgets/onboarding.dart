@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:taiga/taiga.dart' show TaigaShell;
 
 import '../core/data.dart' show formatDate;
 import '../playback/debrid_provider.dart';
@@ -248,7 +249,7 @@ class _OnboardingState extends State<Onboarding> {
             minimum: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
             child: Center(
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(16, AppWindow.drawsTitleBar ? kTopBarHeight : 16, 16, 24),
+                padding: EdgeInsets.fromLTRB(16, AppWindow.drawsTitleBar ? TaigaShell.titleBarHeight : 16, 16, 24),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 480),
                   child: Semantics(
@@ -263,7 +264,7 @@ class _OnboardingState extends State<Onboarding> {
             ),
           ),
           // The title bar is under the blur, so the window still needs a way to move and close.
-          if (AppWindow.drawsTitleBar) const Positioned(top: 0, left: 0, right: 0, height: kTopBarHeight, child: _WindowStrip()),
+          if (AppWindow.drawsTitleBar) const Positioned(top: 0, left: 0, right: 0, height: TaigaShell.titleBarHeight, child: _WindowStrip()),
         ],
       ),
     );
@@ -737,7 +738,7 @@ class _WindowStrip extends StatelessWidget {
     valueListenable: AppWindow.state,
     builder: (context, win, _) => Stack(
       children: [
-        const Positioned.fill(child: WindowDragArea()),
+        Positioned.fill(child: WindowDragArea(window: AppWindow.adapter)),
         // macOS draws its own traffic lights over the strip.
         if (AppWindow.custom && !win.fullscreen)
           Positioned(

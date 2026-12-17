@@ -74,6 +74,8 @@ class _MakuAppState extends State<MakuApp> {
         return TaigaTheme(
           data: _taigaTheme,
           child: WindowFrame(
+            // Rounded corners only where Maku draws the whole frame (Linux).
+            window: AppWindow.custom ? AppWindow.adapter : null,
             child: AppScope(
               state: _state,
               child: Toaster(

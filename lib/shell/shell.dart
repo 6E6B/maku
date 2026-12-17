@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:math' as math;
-
-import 'package:flutter/gestures.dart' show kBackMouseButton;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:taiga/taiga.dart' show ShellDestination, TaigaShell, TaigaShellState;
 
 import '../widgets/cast.dart';
 import '../core/data.dart';
@@ -86,19 +84,9 @@ class Shell extends StatefulWidget {
 
 class ShellState extends State<Shell> {
   AppTab _tab = AppTab.home;
-  final _visited = <AppTab>{AppTab.home};
-  final _navKeys = {for (final t in AppTab.values) t: GlobalKey<NavigatorState>()};
-  late final _observers = {for (final t in AppTab.values) t: _NavObserver(_onNavigate)};
 
-  /// Shared-element transitions within each tab (a cast portrait flying into
-  /// the person page). Straight paths, not Material's arc.
-  late final _heroes = {
-    for (final t in AppTab.values)
-      t: HeroController(
-        createRectTween: (a, b) => RectTween(begin: a, end: b),
-      ),
-  };
-  bool _canPop = false;
+  /// Taiga's frame: the sidebar or bottom bar, the title bar and a history per tab.
+  final _frame = GlobalKey<TaigaShellState>();
   late final PlayerSession _player = AppScope.read(context).player;
 
   /// While the player covers the app, the system Back gesture collapses it.
@@ -146,16 +134,16 @@ class ShellState extends State<Shell> {
     }
   }
 
-  /// Focus left somewhere now excluded (the previous tab, the player) falls back
-  /// above the shell, where Escape and the shortcuts no longer reach it.
+  /// Focus left in the player, now excluded, falls back above the shell, where
+  /// Escape and the shortcuts no longer reach it.
   void _refocus() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    final scope = _navKeys[_tab]!.currentState?.focusNode;
+    final scope = _nav?.focusNode;
     final focus = FocusManager.instance.primaryFocus;
     if (!mounted || scope == null) return;
     if (focus == null || (focus != scope && !focus.ancestors.contains(scope))) scope.requestFocus();
   });
 
-  NavigatorState? get _nav => _navKeys[_tab]!.currentState;
+  NavigatorState? get _nav => _frame.currentState?.navigator;
 
   void goTo(AppTab t) {
     if (t == AppTab.downloads) AppScope.read(context).offline.markSeen();
@@ -163,13 +151,7 @@ class ShellState extends State<Shell> {
       _nav?.popUntil((r) => r.isFirst);
       return;
     }
-    setState(() {
-      _tab = t;
-      _visited.add(t);
-      _canPop = _navKeys[t]!.currentState?.canPop() ?? false;
-    });
-    // Focus left in the previous tab is excluded, like focus left in the player.
-    _refocus();
+    setState(() => _tab = t);
   }
 
   void openMedia(Media m) => _nav?.push(detailsRoute(m));
@@ -192,6 +174,9 @@ class ShellState extends State<Shell> {
 
   /// Whether the Settings modal is up. The sidebar marks Settings meanwhile.
   bool get settingsOpen => _settingsOpen;
+
+  /// Settings is open, or Add-ons (which belongs to it) is showing.
+  bool get _settingsActive => _settingsOpen || _tab == AppTab.addons;
 
   /// The tab Add-ons was opened from, which its back returns to.
   AppTab _beforeAddons = AppTab.home;
@@ -220,24 +205,14 @@ class ShellState extends State<Shell> {
     goTo(AppTab.addons);
   }
 
+  /// At the top of Add-ons, Back returns to Settings.
+  void _leaveAddons() {
+    goTo(_beforeAddons);
+    openSettings(section: SettingsTab.sources);
+  }
+
   /// Pops the current tab or, at the top of Add-ons, returns to Settings.
-  void back() {
-    if (_tab == AppTab.addons && !(_nav?.canPop() ?? false)) {
-      goTo(_beforeAddons);
-      openSettings(section: SettingsTab.sources);
-      return;
-    }
-    _nav?.maybePop();
-  }
-
-  /// Add-ons always has somewhere to go back to: Settings.
-  bool get _showBack => _canPop || _tab == AppTab.addons;
-
-  void _onNavigate() {
-    if (!mounted) return;
-    final can = _nav?.canPop() ?? false;
-    if (can != _canPop) setState(() => _canPop = can);
-  }
+  void back() => _frame.currentState?.back();
 
   Widget _page(AppTab t) => switch (t) {
     AppTab.home => const HomePage(),
@@ -248,71 +223,67 @@ class ShellState extends State<Shell> {
     AppTab.addons => const AddonsPage(),
   };
 
-  Widget _tabs() => Stack(
-    children: [
-      for (final t in AppTab.values)
-        if (_visited.contains(t))
-          Positioned.fill(
-            key: ValueKey(t),
-            child: IgnorePointer(
-              ignoring: t != _tab,
-              child: ExcludeFocus(
-                excluding: t != _tab,
-                // The fade lives outside TickerMode so an outgoing tab can finish fading
-                // before its subtree is paused.
-                child: AnimatedOpacity(
-                  opacity: t == _tab ? 1 : 0,
-                  duration: context.motion,
-                  child: TickerMode(
-                    enabled: t == _tab,
-                    child: Navigator(
-                      key: _navKeys[t],
-                      observers: [_observers[t]!, _heroes[t]!],
-                      onGenerateRoute: (_) => PageRouteBuilder<void>(pageBuilder: (_, _, _) => _page(t), transitionDuration: Duration.zero),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-    ],
+  Widget _settingsButton(BuildContext context) => IconBtn(
+    _settingsActive ? TaigaIcons.filled(TaigaIcons.settings) : TaigaIcons.settings,
+    hint: '${context.l10n.settings}  (${shortcutLabel('Ctrl ,')})',
+    pressed: _settingsActive,
+    onTap: openSettings,
   );
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final size = MediaQuery.sizeOf(context);
-    final compact = size.width < Bp.compact;
-
-    // A LayoutBuilder relays out whenever an animated widget below it rebuilds, and
-    // that relayout repaints up to the nearest boundary. This one keeps a hover or
-    // a spinner on a page from repainting the title bar and sidebar every frame.
-    final content = RepaintBoundary(
-      child: LayoutBuilder(
-        builder: (context, c) => Layout(width: c.maxWidth, child: _tabs()),
+    final compact = size.width < TaigaShell.compactWidth;
+    final MediaQueryData(padding: EdgeInsets(:top, :bottom)) = MediaQuery.of(context);
+    final frame = TaigaShell(
+      key: _frame,
+      selected: _tab,
+      onSelected: (t) => goTo(t as AppTab),
+      window: AppWindow.adapter,
+      onSearch: openPalette,
+      brand: ValueListenableBuilder<WindowState>(
+        valueListenable: AppWindow.state,
+        builder: (context, win, _) => Wordmark(dim: !win.active),
       ),
+      actions: [const _CastSlot(), const _Notifications(), if (compact) _settingsButton(context)],
+      footer: NavItem(
+        icon: TaigaIcons.settings,
+        label: l.settings,
+        active: _settingsActive,
+        shortcut: 'Ctrl ,',
+        onTap: openSettings,
+      ),
+      destinations: [
+        for (final t in AppTab.values)
+          ShellDestination(
+            id: t,
+            label: t.label(l),
+            icon: t.icon,
+            group: l.browse,
+            inNavigation: t != AppTab.addons,
+            onBack: t == AppTab.addons ? _leaveAddons : null,
+            builder: (_) => _page(t),
+          ),
+      ],
     );
 
-    final MediaQueryData(padding: EdgeInsets(:top, :bottom)) = MediaQuery.of(context);
     return _ShellScope(
       state: this,
       child: PlayerLayer(
         compact: compact,
         // The content panel: clear of the title bar, and the sidebar or bottom tabs.
         panel: compact
-            ? EdgeInsets.only(top: kTopBarHeight + top, bottom: kBottomNavHeight + 1 + bottom)
-            : EdgeInsets.only(left: kSidebarWidth, top: kTopBarHeight + top),
+            ? EdgeInsets.only(top: TaigaShell.titleBarHeight + top, bottom: TaigaShell.bottomBarHeight + 1 + bottom)
+            : EdgeInsets.only(left: TaigaShell.sidebarWidth, top: TaigaShell.titleBarHeight + top),
         onCollapsed: _refocus,
+        // Escape, Back, Ctrl K and Ctrl 1–5 are Taiga's. Add-ons has no digit.
         shell: CallbackShortcuts(
           bindings: {
-            const SingleActivator(LogicalKeyboardKey.keyK, control: true): openPalette,
-            const SingleActivator(LogicalKeyboardKey.keyK, meta: true): openPalette,
             primaryShortcut(LogicalKeyboardKey.keyF): openPalette,
-            const SingleActivator(LogicalKeyboardKey.escape): back,
             const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): back,
             // macOS's back: Command [ .
             if (macKeys) const SingleActivator(LogicalKeyboardKey.bracketLeft, meta: true): back,
-            for (var i = 0; i < AppTab.primary.length; i++)
-              primaryShortcut(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + i)): () => goTo(AppTab.primary[i]),
             // On macOS the menu bar's Settings item takes Command , (see [AppWindow.onSettings]).
             primaryShortcut(LogicalKeyboardKey.comma): openSettings,
             primaryShortcut(LogicalKeyboardKey.keyP, shift: true): () {
@@ -320,216 +291,11 @@ class ShellState extends State<Shell> {
               app.update(() => app.showFps = !app.showFps);
             },
           },
-          child: Focus(
-            autofocus: true,
-            child: Listener(
-              onPointerDown: (e) {
-                if (e.buttons == kBackMouseButton) back();
-              },
-              child: ColoredBox(
-                color: Palette.canvas,
-                child: compact
-                    ? Column(
-                        children: [
-                          TitleBar(title: _tab.label(context.l10n), canPop: _showBack, compact: true),
-                          Expanded(child: content),
-                          BottomNav(current: _tab, onSelect: goTo),
-                        ],
-                      )
-                    : Row(
-                        children: [
-                          Sidebar(
-                            current: _tab,
-                            settingsActive: _settingsOpen || _tab == AppTab.addons,
-                            onSelect: goTo,
-                            onSearch: openPalette,
-                            onSettings: openSettings,
-                          ),
-                          Expanded(
-                            child: Column(
-                              children: [
-                                TitleBar(title: _tab.label(context.l10n), canPop: _showBack, compact: false),
-                                Expanded(child: content),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-              ),
-            ),
-          ),
+          child: Layout(width: compact ? size.width : size.width - TaigaShell.sidebarWidth, child: frame),
         ),
       ),
     );
   }
-}
-
-class _NavObserver extends NavigatorObserver {
-  _NavObserver(this.onChange);
-  final VoidCallback onChange;
-
-  void _notify() => WidgetsBinding.instance.addPostFrameCallback((_) => onChange());
-
-  @override
-  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => _notify();
-  @override
-  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => _notify();
-  @override
-  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) => _notify();
-  @override
-  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) => _notify();
-}
-
-// ---------------------------------------------------------------------------
-// Title bar
-
-/// The window's title bar. Wide, it is the toolbar over the content, right of the
-/// sidebar: back and the current tab's name on the left, notifications and the
-/// window controls on the right. Compact, it also carries search and settings.
-/// Anything that isn't a control moves the window.
-class TitleBar extends StatelessWidget {
-  const TitleBar({required this.title, required this.canPop, required this.compact, super.key});
-
-  /// The current tab's name. Pages don't repeat it as a heading.
-  final String title;
-  final bool canPop;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<WindowState>(
-    valueListenable: AppWindow.state,
-    builder: (context, win, _) {
-      final controls = AppWindow.custom && !win.fullscreen
-          ? WindowControls(
-              onMinimize: AppWindow.minimize,
-              onMaximize: AppWindow.toggleMaximize,
-              onClose: AppWindow.close,
-              maximized: win.maximized,
-              active: win.active,
-            )
-          : null;
-      // On phones the bar sits below the status bar, not under it.
-      final inset = MediaQuery.paddingOf(context).top;
-      return Container(
-        height: kTopBarHeight + inset,
-        padding: EdgeInsets.only(top: inset),
-        child: Stack(
-          children: [
-            const Positioned.fill(child: WindowDragArea()),
-            // Filled, so the row is the bar's full height and centres its controls.
-            Positioned.fill(
-              child: compact
-                  ? _compactRow(context, win.active, controls)
-                  : Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Row(
-                        children: [
-                          _BackSlot(visible: canPop, onTap: Shell.of(context).back),
-                          const SizedBox(width: 6),
-                          _title(win.active),
-                          const Spacer(),
-                          _trailing(controls),
-                        ],
-                      ),
-                    ),
-            ),
-          ],
-        ),
-      );
-    },
-  );
-
-  Widget _title(bool active) => IgnorePointer(
-    child: Semantics(
-      header: true,
-      child: Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: ui(Fs.md, weight: FontWeight.w600, color: active ? Palette.fg : Palette.fgMuted),
-      ),
-    ),
-  );
-
-  Widget _trailing(Widget? controls) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      const _CastSlot(),
-      const _Notifications(),
-      if (controls != null) ...[const SizedBox(width: 6), const _Divider(), const SizedBox(width: 4), controls],
-    ],
-  );
-
-  Widget _compactRow(BuildContext context, bool active, Widget? controls) {
-    final shell = Shell.of(context);
-    final settingsActive = shell.settingsOpen || shell.tab == AppTab.addons;
-    return Padding(
-      // Clear of the macOS traffic lights.
-      padding: EdgeInsets.only(left: math.max(12, AppWindow.leading(AppWindow.state.value)), right: 8),
-      child: Row(
-        children: [
-          if (canPop) ...[IconBtn(TaigaIcons.arrowLeft, hint: '${context.l10n.back}  (Esc)', onTap: shell.back), const SizedBox(width: 4)],
-          Expanded(child: _title(active)),
-          const _SearchButton(),
-          const _CastSlot(),
-          const _Notifications(),
-          // Settings lives up here, beside the bottom bar's four tabs.
-          IconBtn(
-            settingsActive ? TaigaIcons.filled(TaigaIcons.settings) : TaigaIcons.settings,
-            hint: '${context.l10n.settings}  (${shortcutLabel('Ctrl ,')})',
-            pressed: settingsActive,
-            onTap: shell.openSettings,
-          ),
-          if (controls != null) ...[const SizedBox(width: 8), controls],
-        ],
-      ),
-    );
-  }
-}
-
-/// The back button, which slides open at the toolbar's left edge once there is
-/// somewhere to go back to.
-class _BackSlot extends StatelessWidget {
-  const _BackSlot({required this.visible, required this.onTap});
-  final bool visible;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => ClipRect(
-    child: AnimatedAlign(
-      alignment: Alignment.centerRight,
-      widthFactor: visible ? 1 : 0,
-      duration: context.motion,
-      curve: Motion.ease,
-      child: AnimatedOpacity(
-        opacity: visible ? 1 : 0,
-        duration: context.motion,
-        curve: Motion.ease,
-        child: ExcludeFocus(
-          excluding: !visible,
-          child: IconBtn(TaigaIcons.arrowLeft, hint: '${context.l10n.back}  (Esc)', onTap: visible ? onTap : null),
-        ),
-      ),
-    ),
-  );
-}
-
-/// Separates the app's controls from the window's.
-class _Divider extends StatelessWidget {
-  const _Divider();
-
-  @override
-  Widget build(BuildContext context) => const SizedBox(width: 1, height: 16, child: ColoredBox(color: Palette.line));
-}
-
-// ---------------------------------------------------------------------------
-/// Opens the command palette.
-class _SearchButton extends StatelessWidget {
-  const _SearchButton();
-
-  @override
-  Widget build(BuildContext context) =>
-      IconBtn(TaigaIcons.search, hint: '${context.l10n.search}  (${shortcutLabel('Ctrl K')})', onTap: Shell.of(context).openPalette);
 }
 
 /// New episodes of series in the library from the past week, plus episodes
@@ -840,67 +606,4 @@ class _Note extends StatelessWidget {
       ),
     ),
   );
-}
-
-// ---------------------------------------------------------------------------
-// Compact bottom navigation
-
-/// The compact tab bar's height, above its top hairline and the system inset.
-const kBottomNavHeight = 58.0;
-
-class BottomNav extends StatelessWidget {
-  const BottomNav({required this.current, required this.onSelect, super.key});
-  final AppTab current;
-  final ValueChanged<AppTab> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    final bottom = MediaQuery.paddingOf(context).bottom;
-    return Container(
-      padding: EdgeInsets.only(bottom: bottom),
-      decoration: const BoxDecoration(
-        color: Palette.deep,
-        border: Border(top: BorderSide(color: Palette.line)),
-      ),
-      child: SizedBox(
-        height: kBottomNavHeight,
-        child: Row(
-          children: [
-            for (final t in AppTab.primary)
-              Expanded(
-                child: Pressable(
-                  onTap: () => onSelect(t),
-                  selected: t == current,
-                  semanticLabel: t.label(context.l10n),
-                  builder: (context, hovered) {
-                    final active = t == current;
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        AnimatedContainer(
-                          duration: context.motion,
-                          width: 44,
-                          height: 26,
-                          decoration: Skin(color: active ? Palette.accentSoft : const Color(0x00FFFFFF), radius: 13),
-                          child: Icon(
-                            active ? TaigaIcons.filled(t.icon) : t.icon,
-                            size: 18,
-                            color: active ? Palette.accentHover : Palette.fgMuted,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          t.label(context.l10n),
-                          style: ui(Fs.small, weight: FontWeight.w500, control: true, color: active ? Palette.fg : Palette.fgMuted),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
 }
