@@ -201,7 +201,7 @@ class _FormRowState extends State<FormRow> {
       ?w.trailing,
       if (w.chevron) ...[
         if (w.trailing != null) const SizedBox(width: 6),
-        const Icon(AppIcons.chevronRight, size: 13, color: Palette.fgFaint),
+        const Icon(TaigaIcons.chevronRight, size: 13, color: Palette.fgFaint),
       ],
     ];
     Widget body(Color? overlay) {
@@ -336,7 +336,7 @@ class FormStepper extends StatelessWidget {
             duration: context.motion,
             child: IgnorePointer(
               ignoring: value == 0,
-              child: IconBtn(AppIcons.undo2, hint: context.l10n.reset, size: Ctl.sm, iconSize: 13, onTap: () => onChanged(0)),
+              child: IconBtn(TaigaIcons.undo2, hint: context.l10n.reset, size: Ctl.sm, iconSize: 13, onTap: () => onChanged(0)),
             ),
           ),
           const SizedBox(width: 6),
@@ -356,9 +356,9 @@ class FormStepper extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _StepHalf(icon: AppIcons.minus, enabled: value > min, onStep: () => _nudge(-step), hint: context.l10n.less),
+                  _StepHalf(icon: TaigaIcons.minus, enabled: value > min, onStep: () => _nudge(-step), hint: context.l10n.less),
                   const SizedBox(width: 1, height: 14, child: ColoredBox(color: Palette.lineStrong)),
-                  _StepHalf(icon: AppIcons.plus, enabled: value < max, onStep: () => _nudge(step), hint: context.l10n.more),
+                  _StepHalf(icon: TaigaIcons.plus, enabled: value < max, onStep: () => _nudge(step), hint: context.l10n.more),
                 ],
               ),
             ),

@@ -12,9 +12,9 @@ import '../l10n/l10n.dart';
 /// [neutral] has no icon; the others colour theirs.
 enum ToastVariant {
   neutral(null, Palette.fgMuted),
-  success(AppIcons.circleCheck, Palette.success),
-  warning(AppIcons.triangleAlert, Palette.warning),
-  error(AppIcons.circleX, Palette.danger);
+  success(TaigaIcons.circleCheck, Palette.success),
+  warning(TaigaIcons.triangleAlert, Palette.warning),
+  error(TaigaIcons.circleX, Palette.danger);
 
   const ToastVariant(this.icon, this.color);
   final IconData? icon;
@@ -272,7 +272,7 @@ class _ToastCardState extends State<ToastCard> {
                         width: 20,
                         height: 20,
                         decoration: BoxDecoration(color: hovered ? Palette.hover : null, borderRadius: BorderRadius.circular(Radii.sm)),
-                        child: Icon(AppIcons.x, size: 12, color: hovered ? Palette.fg : Palette.fgFaint),
+                        child: Icon(TaigaIcons.x, size: 12, color: hovered ? Palette.fg : Palette.fgFaint),
                       ),
                     ),
                   ),

@@ -457,7 +457,7 @@ extension _PlayerLoading on _PlayerPageState {
     scheduleMicrotask(() {
       if (!mounted || !_ready) return;
       _skipSegment(skip);
-      _flash(AppIcons.skipForward, skip.kind == SegmentKind.recap ? _app.strings.recapSkipped : _app.strings.introSkipped);
+      _flash(TaigaIcons.skipForward, skip.kind == SegmentKind.recap ? _app.strings.recapSkipped : _app.strings.introSkipped);
     });
   }
 

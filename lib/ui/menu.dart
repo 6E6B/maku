@@ -401,7 +401,7 @@ class MenuItem extends StatelessWidget {
         color: fg,
         trailing: [
           if (detail != null) Text(detail!, style: ui(Fs.small, color: Palette.fgFaint)),
-          if (selected) const Icon(AppIcons.check, size: 14, color: Palette.accent),
+          if (selected) const Icon(TaigaIcons.check, size: 14, color: Palette.accent),
           ?trailing,
         ],
       ),
@@ -512,7 +512,7 @@ class _SubMenuItemState extends State<SubMenuItem> {
           iconColor: Palette.fgMuted,
           label: widget.label,
           color: Palette.fg,
-          trailing: const [Icon(AppIcons.chevronRight, size: 14, color: Palette.fgMuted)],
+          trailing: const [Icon(TaigaIcons.chevronRight, size: 14, color: Palette.fgMuted)],
         ),
       ),
     ),
@@ -576,7 +576,7 @@ class SelectButton extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 4),
-            const Icon(AppIcons.chevronsUpDown, size: 14, color: Palette.fgMuted),
+            const Icon(TaigaIcons.chevronsUpDown, size: 14, color: Palette.fgMuted),
           ],
         ),
       ),
@@ -691,7 +691,7 @@ class FieldTrigger extends StatelessWidget {
       children: [
         Flexible(child: child),
         const SizedBox(width: 8),
-        const Icon(AppIcons.chevronDown, size: 14, color: Palette.fgMuted),
+        const Icon(TaigaIcons.chevronDown, size: 14, color: Palette.fgMuted),
       ],
     ),
   );
@@ -710,7 +710,7 @@ class MoreMenu extends StatelessWidget {
   Widget build(BuildContext context) => Popover(
     alignRight: true,
     anchor: (context, toggle, open) =>
-        IconBtn(AppIcons.ellipsis, hint: open ? null : hint ?? context.l10n.more, kind: kind, size: size, active: open, onTap: toggle),
+        IconBtn(TaigaIcons.ellipsis, hint: open ? null : hint ?? context.l10n.more, kind: kind, size: size, active: open, onTap: toggle),
     panel: (context, close) => MenuPanel(width: width, children: items(close)),
   );
 }

@@ -101,7 +101,7 @@ extension _PlayerCasting on _PlayerPageState {
           mainAxisSize: MainAxisSize.min,
           children: [
             _Ctl(
-              level == 0 ? AppIcons.volumeX : (level < 0.5 ? AppIcons.volume1 : AppIcons.volume2),
+              level == 0 ? TaigaIcons.volumeX : (level < 0.5 ? TaigaIcons.volume1 : TaigaIcons.volume2),
               hint: context.l10n.tvVolume,
               keys: const ['↑', '↓'],
               onTap: () => _setTvVolume(level == 0 ? 0.3 : 0),
@@ -150,7 +150,7 @@ extension _PlayerCasting on _PlayerPageState {
                   Text([device.protocol.label, _castStateText(context.l10n, s)].join(' · '), style: ui(Fs.body, color: Palette.fgMuted)),
             ),
             SizedBox(height: compact ? 14 : 20),
-            Btn(context.l10n.stopCasting, icon: AppIcons.x, kind: BtnKind.media, onTap: () => unawaited(_app.cast.disconnect())),
+            Btn(context.l10n.stopCasting, icon: TaigaIcons.x, kind: BtnKind.media, onTap: () => unawaited(_app.cast.disconnect())),
           ],
         ),
       ),

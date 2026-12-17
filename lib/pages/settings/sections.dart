@@ -247,24 +247,24 @@ class _Sources extends StatelessWidget {
       FormGroup(
         title: l.settingsGroupServices,
         children: [
-          FormRow(id: 'cinemeta', label: 'Cinemeta', leading: const FormIcon(AppIcons.film), value: l.serviceCatalogs),
+          FormRow(id: 'cinemeta', label: 'Cinemeta', leading: const FormIcon(TaigaIcons.film), value: l.serviceCatalogs),
           FormRow(
             id: 'torrentio',
             label: 'Torrentio',
-            leading: const FormIcon(AppIcons.magnet),
+            leading: const FormIcon(TaigaIcons.magnet),
             value: app.debrid.configured ? l.streamsVia(app.debrid.provider.label) : l.serviceStreams,
           ),
-          FormRow(id: 'openSubtitles', label: 'OpenSubtitles', leading: const FormIcon(AppIcons.captions), value: l.settingsTabSubtitles),
+          FormRow(id: 'openSubtitles', label: 'OpenSubtitles', leading: const FormIcon(TaigaIcons.captions), value: l.settingsTabSubtitles),
           FormRow(
             id: 'introDb',
             label: 'IntroDB',
-            leading: const FormIcon(AppIcons.skipForward),
+            leading: const FormIcon(TaigaIcons.skipForward),
             value: app.onlineSkipTimes ? l.skipTimes : l.off,
           ),
           FormRow(
             id: 'addons',
             label: l.settingAddons,
-            leading: const FormIcon(AppIcons.puzzle),
+            leading: const FormIcon(TaigaIcons.puzzle),
             value: installed == 0 ? null : '$installed',
             chevron: true,
             onTap: () => _leave(context, Shell.of(context).openAddons),
@@ -359,7 +359,7 @@ class _Library extends StatelessWidget {
                 id: 'libraryFile',
                 label: _label(l, 'libraryFile'),
                 description: saved ? _friendly(path) : l.notSavedOnDevice,
-                leading: const FormIcon(AppIcons.folderOpen),
+                leading: const FormIcon(TaigaIcons.folderOpen),
                 stacked: compact && saved,
                 trailing: saved
                     ? Btn(
@@ -380,7 +380,7 @@ class _Library extends StatelessWidget {
               return FormRow(
                 id: 'offlineStorage',
                 label: _label(l, 'offlineStorage'),
-                leading: const FormIcon(AppIcons.download),
+                leading: const FormIcon(TaigaIcons.download),
                 value: count == 0 ? l.none : null,
                 description: count == 0 ? null : '${l.titleCount(count)} · ${formatBytes(offline.bytesUsed)}',
                 stacked: compact && count > 0,
@@ -427,11 +427,11 @@ class _Library extends StatelessWidget {
               final actions = [
                 FormRow.custom(
                   id: 'export',
-                  child: Btn(_label(l, 'export'), icon: AppIcons.upload, expand: true, onTap: () => exportLibrary(context)),
+                  child: Btn(_label(l, 'export'), icon: TaigaIcons.upload, expand: true, onTap: () => exportLibrary(context)),
                 ),
                 FormRow.custom(
                   id: 'import',
-                  child: Btn(_label(l, 'import'), icon: AppIcons.download, expand: true, onTap: () => importLibrary(context)),
+                  child: Btn(_label(l, 'import'), icon: TaigaIcons.download, expand: true, onTap: () => importLibrary(context)),
                 ),
               ];
               if (c.maxWidth < MediaQuery.textScalerOf(context).scale(336)) return Column(children: actions);
@@ -446,14 +446,14 @@ class _Library extends StatelessWidget {
           FormRow(
             id: 'recentSearches',
             label: _label(l, 'recentSearches'),
-            leading: const FormIcon(AppIcons.history),
+            leading: const FormIcon(TaigaIcons.history),
             value: searches == 0 ? l.none : '$searches',
             trailing: searches == 0 ? null : Btn(l.clear, size: BtnSize.sm, onTap: () => app.update(app.recentSearches.clear)),
           ),
           FormRow(
             id: 'hiddenTitles',
             label: _label(l, 'hiddenTitles'),
-            leading: const FormIcon(AppIcons.eyeSlash),
+            leading: const FormIcon(TaigaIcons.eyeSlash),
             value: hidden == 0 ? l.none : '$hidden',
             trailing: hidden == 0
                 ? null
@@ -514,14 +514,14 @@ class _About extends StatelessWidget {
             FormRow(
               id: 'shortcuts',
               label: _label(l, 'shortcuts'),
-              leading: const FormIcon(AppIcons.keyboard),
+              leading: const FormIcon(TaigaIcons.keyboard),
               chevron: true,
               onTap: () => _showShortcuts(context),
             ),
           FormRow(
             id: 'acknowledgements',
             label: _label(l, 'acknowledgements'),
-            leading: const FormIcon(AppIcons.info),
+            leading: const FormIcon(TaigaIcons.info),
             chevron: true,
             onTap: () => _showCredits(context),
           ),

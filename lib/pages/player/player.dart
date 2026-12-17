@@ -521,7 +521,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver imp
     _autoplayCount = 0;
     if (_engine!.completed.value) _seek(Duration.zero);
     unawaited(_playing ? _engine.pause() : _engine.play());
-    _flash(_playing ? AppIcons.pause : AppIcons.play);
+    _flash(_playing ? TaigaIcons.pause : TaigaIcons.play);
     _poke();
   }
 
@@ -570,7 +570,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver imp
     _displayPosition.value = _optimistic = target;
     _seekTimer?.cancel();
     _seekTimer = Timer(const Duration(milliseconds: 150), () => _seek(target));
-    _flash(seconds > 0 ? AppIcons.fastForward : AppIcons.rewind, '${_seekDelta > 0 ? '+' : ''}${_seekDelta}s');
+    _flash(seconds > 0 ? TaigaIcons.fastForward : TaigaIcons.rewind, '${_seekDelta > 0 ? '+' : ''}${_seekDelta}s');
     _poke();
   }
 
@@ -677,7 +677,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver imp
     final key = _stream?.savedPlaybackKey;
     if (key != null) _app.update(() => _app.subtitleOffsets[key] = _subtitleOffset);
     unawaited(_engine!.setSubtitleDelay(Duration(milliseconds: _subtitleOffset)));
-    _flash(AppIcons.captions, _app.strings.subtitlesOffset(_ms(_app.strings, _subtitleOffset)));
+    _flash(TaigaIcons.captions, _app.strings.subtitlesOffset(_ms(_app.strings, _subtitleOffset)));
   }
 
   Future<void> _screenshot() async {
@@ -741,7 +741,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver imp
       if (_castEngine?.receiver.hasVolume == true) {
         final level = (_tvLevel + (k == LogicalKeyboardKey.arrowUp ? 0.05 : -0.05)).clamp(0.0, 1.0);
         _setTvVolume(level);
-        _flash(level == 0 ? AppIcons.volumeX : AppIcons.volume2, null, level);
+        _flash(level == 0 ? TaigaIcons.volumeX : TaigaIcons.volume2, null, level);
       }
     } else if (k == LogicalKeyboardKey.arrowUp) {
       _setVolume(_volume + 0.05);
@@ -943,7 +943,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver imp
                   bottom: aboveControls,
                   child: Btn(
                     context.l10n.startOver,
-                    icon: AppIcons.rotateCcw,
+                    icon: TaigaIcons.rotateCcw,
                     kind: BtnKind.media,
                     onTap: () {
                       setState(() => _resuming = false);
@@ -993,14 +993,14 @@ String _errorTitle(AppLocalizations l, PlaybackErrorKind kind, String service) =
 };
 
 IconData _errorIcon(PlaybackErrorKind kind) => switch (kind) {
-  PlaybackErrorKind.network => AppIcons.wifiOff,
-  PlaybackErrorKind.linkExpired => AppIcons.unlink,
-  PlaybackErrorKind.notReady => AppIcons.hourglass,
-  PlaybackErrorKind.auth => AppIcons.key,
-  PlaybackErrorKind.noPremium => AppIcons.crown,
-  PlaybackErrorKind.blocked => AppIcons.ban,
-  PlaybackErrorKind.unsupported => AppIcons.fileX,
-  PlaybackErrorKind.unknown => AppIcons.triangleAlert,
+  PlaybackErrorKind.network => TaigaIcons.wifiOff,
+  PlaybackErrorKind.linkExpired => TaigaIcons.unlink,
+  PlaybackErrorKind.notReady => TaigaIcons.hourglass,
+  PlaybackErrorKind.auth => TaigaIcons.key,
+  PlaybackErrorKind.noPremium => TaigaIcons.crown,
+  PlaybackErrorKind.blocked => TaigaIcons.ban,
+  PlaybackErrorKind.unsupported => TaigaIcons.fileX,
+  PlaybackErrorKind.unknown => TaigaIcons.triangleAlert,
 };
 
 String _failureLabel(AppLocalizations l, PlaybackErrorKind kind) => switch (kind) {

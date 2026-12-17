@@ -195,7 +195,7 @@ class _PaletteState extends State<_Palette> {
     return _Result(
       group: anime ? l.anime : 'IMDb',
       title: l.openId(id),
-      icon: AppIcons.hash,
+      icon: TaigaIcons.hash,
       hint: l.open,
       run: () async {
         final api = AppScope.read(shell.context).api;
@@ -249,7 +249,7 @@ class _PaletteState extends State<_Palette> {
           run: t == AppTab.addons ? shell.openAddons : () => shell.goTo(t),
         ),
       if (l.settings.toLowerCase().contains(lower))
-        _Result(group: l.goTo, title: l.settings, icon: AppIcons.settings, hint: shortcutLabel('Ctrl ,'), run: shell.openSettings),
+        _Result(group: l.goTo, title: l.settings, icon: TaigaIcons.settings, hint: shortcutLabel('Ctrl ,'), run: shell.openSettings),
     ];
   }
 
@@ -266,7 +266,7 @@ class _PaletteState extends State<_Palette> {
           _Result(
             group: l.recent,
             title: s,
-            icon: AppIcons.history,
+            icon: TaigaIcons.history,
             run: () => shell.openPalette(initial: s),
           ),
         );
@@ -297,7 +297,7 @@ class _PaletteState extends State<_Palette> {
     if (_isLink(q)) {
       final isManifest = lower.startsWith('stremio://') || lower.contains('manifest.json');
       if (isManifest) {
-        out.add(_Result(group: l.link, title: l.installAddon, subtitle: q, icon: AppIcons.puzzle, hint: l.install, run: () => _install(q)));
+        out.add(_Result(group: l.link, title: l.installAddon, subtitle: q, icon: TaigaIcons.puzzle, hint: l.install, run: () => _install(q)));
       }
       final imdb = _imdbId.firstMatch(q)?.group(0) ?? _animeId(q);
       if (imdb != null) out.add(_openId(imdb));
@@ -307,7 +307,7 @@ class _PaletteState extends State<_Palette> {
             group: l.link,
             title: lower.startsWith('magnet:') ? l.openMagnetElsewhere : l.openLinkElsewhere,
             subtitle: q,
-            icon: lower.startsWith('magnet:') ? AppIcons.magnet : AppIcons.externalLink,
+            icon: lower.startsWith('magnet:') ? TaigaIcons.magnet : TaigaIcons.externalLink,
             hint: l.open,
             run: () => openExternal(shell.context, q),
           ),
@@ -341,19 +341,19 @@ class _PaletteState extends State<_Palette> {
     out.addAll(_places(lower));
     if (const ['export', 'import', 'backup', 'library'].any((w) => w.startsWith(lower) || lower.startsWith(w))) {
       out
-        ..add(_Result(group: l.tabLibrary, title: l.exportLibrary, icon: AppIcons.download, run: () => exportLibrary(shell.context)))
-        ..add(_Result(group: l.tabLibrary, title: l.importLibrary, icon: AppIcons.upload, run: () => importLibrary(shell.context)));
+        ..add(_Result(group: l.tabLibrary, title: l.exportLibrary, icon: TaigaIcons.download, run: () => exportLibrary(shell.context)))
+        ..add(_Result(group: l.tabLibrary, title: l.importLibrary, icon: TaigaIcons.upload, run: () => importLibrary(shell.context)));
     }
     if (app.cast.enabled &&
         lower.length >= 2 &&
         const ['cast', 'chromecast', 'airplay', 'dlna', 'tv'].any((w) => w.startsWith(lower) || lower.startsWith(w))) {
       out.add(
         app.cast.device == null
-            ? _Result(group: l.cast, title: l.castToTv, icon: AppIcons.cast, run: () => showCastPicker(shell.context))
+            ? _Result(group: l.cast, title: l.castToTv, icon: TaigaIcons.cast, run: () => showCastPicker(shell.context))
             : _Result(
                 group: l.cast,
                 title: l.disconnectFrom(app.cast.device!.name),
-                icon: AppIcons.castOn,
+                icon: TaigaIcons.castOn,
                 run: () => app.cast.disconnect(),
               ),
       );
@@ -377,7 +377,7 @@ class _PaletteState extends State<_Palette> {
         _Result(
           group: l.browse,
           title: l.genreMovies(g),
-          icon: AppIcons.compass,
+          icon: TaigaIcons.compass,
           run: () {
             AppScope.read(shell.context).browse(kind: Kind.movie, genre: g);
             shell.goTo(AppTab.discover);
@@ -466,7 +466,7 @@ class _PaletteState extends State<_Palette> {
                         child: Row(
                           children: [
                             const SizedBox(width: 16),
-                            const Icon(AppIcons.search, size: 18, color: Palette.fgMuted),
+                            const Icon(TaigaIcons.search, size: 18, color: Palette.fgMuted),
                             const SizedBox(width: 12),
                             Expanded(
                               child: TextField(
@@ -483,7 +483,7 @@ class _PaletteState extends State<_Palette> {
                             ),
                             if (_text.text.isNotEmpty)
                               IconBtn(
-                                AppIcons.x,
+                                TaigaIcons.x,
                                 hint: context.l10n.clearSearch,
                                 size: 32,
                                 iconSize: 16,
@@ -493,7 +493,7 @@ class _PaletteState extends State<_Palette> {
                                 },
                               ),
                             const SizedBox(width: 8),
-                            if (compact) IconBtn(AppIcons.chevronDown, hint: context.l10n.closeSearch, onTap: _close) else const Kbd('Esc'),
+                            if (compact) IconBtn(TaigaIcons.chevronDown, hint: context.l10n.closeSearch, onTap: _close) else const Kbd('Esc'),
                             const SizedBox(width: 16),
                           ],
                         ),

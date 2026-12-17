@@ -99,15 +99,15 @@ extension _PlayerStatus on _PlayerPageState {
     if (_handoff case final h?) {
       final name = h.player?.name ?? l.anotherApp;
       return _Problem(
-        icon: AppIcons.externalLink,
+        icon: TaigaIcons.externalLink,
         title: l.playingIn(name),
         message: h.player?.reportsProgress == false ? l.progressHiddenIn(name) : l.progressSavedOnClose(name),
         release: h.source.release.isEmpty ? null : h.source.release,
         actions: [
-          Btn(l.playInApp, icon: AppIcons.play, kind: BtnKind.primary, onTap: _playHere),
+          Btn(l.playInApp, icon: TaigaIcons.play, kind: BtnKind.primary, onTap: _playHere),
           Btn(
             l.openAgain,
-            icon: AppIcons.externalLink,
+            icon: TaigaIcons.externalLink,
             kind: BtnKind.media,
             onTap: () => unawaited(_handOff(_request, h.source, h.link, h.player, h.start)),
           ),
@@ -115,7 +115,7 @@ extension _PlayerStatus on _PlayerPageState {
             _sourceMenu(
               above: false,
               alignRight: false,
-              anchor: (toggle, open) => Btn(l.sources, icon: AppIcons.layers, kind: BtnKind.media, onTap: toggle),
+              anchor: (toggle, open) => Btn(l.sources, icon: TaigaIcons.layers, kind: BtnKind.media, onTap: toggle),
             ),
         ],
       );
@@ -133,7 +133,7 @@ extension _PlayerStatus on _PlayerPageState {
     final uncachedOnly = result?.streams.any((s) => s.debrid != null && !s.cached) == true && result?.streams.any((s) => s.cached) != true;
     final (icon, title, message) = switch (error) {
       _ when job != null => (
-        AppIcons.hourglass,
+        TaigaIcons.hourglass,
         job.status,
         job.ready
             ? l.sourceReady
@@ -142,23 +142,23 @@ extension _PlayerStatus on _PlayerPageState {
             : l.downloadLeavePlayer,
       ),
       final PlaybackError e when _casting && e.kind == PlaybackErrorKind.unsupported => (
-        AppIcons.tv,
+        TaigaIcons.tv,
         l.tvCantPlay,
         l.tvCantPlayMessage(_castEngine!.device.name),
       ),
       final PlaybackError e when _casting && e.kind == PlaybackErrorKind.network => (
-        AppIcons.wifiOff,
+        TaigaIcons.wifiOff,
         l.tvLostStream,
         l.tvLostStreamMessage(_castEngine!.device.name),
       ),
       final PlaybackError e => (_errorIcon(e.kind), _errorTitle(l, e.kind, service), e.describe(l, service)),
-      final Object e => (AppIcons.triangleAlert, l.somethingWentWrong, e.toString()),
-      null when needsDebrid => (AppIcons.plug, l.connectService(service), l.connectServiceMessage(service)),
-      null when uncachedOnly => (AppIcons.hourglass, l.nothingCachedYet, l.nothingCachedYetMessage),
-      null when link != null => (AppIcons.externalLink, l.playsOutsideApp, l.playsOutsideAppMessage),
-      null when hasExternal => (AppIcons.link, l.linksOnly, l.linksOnlyMessage),
-      null when failed.isNotEmpty => (AppIcons.wifiOff, l.addonsDidntAnswer, l.addonsDidntAnswerMessage(failed.join(', '))),
-      null => (AppIcons.searchX, l.noSourcesFound, l.noSourcesFoundMessage),
+      final Object e => (TaigaIcons.triangleAlert, l.somethingWentWrong, e.toString()),
+      null when needsDebrid => (TaigaIcons.plug, l.connectService(service), l.connectServiceMessage(service)),
+      null when uncachedOnly => (TaigaIcons.hourglass, l.nothingCachedYet, l.nothingCachedYetMessage),
+      null when link != null => (TaigaIcons.externalLink, l.playsOutsideApp, l.playsOutsideAppMessage),
+      null when hasExternal => (TaigaIcons.link, l.linksOnly, l.linksOnlyMessage),
+      null when failed.isNotEmpty => (TaigaIcons.wifiOff, l.addonsDidntAnswer, l.addonsDidntAnswerMessage(failed.join(', '))),
+      null => (TaigaIcons.searchX, l.noSourcesFound, l.noSourcesFoundMessage),
     };
     final failures = [
       for (final candidate in _choices)
@@ -171,7 +171,7 @@ extension _PlayerStatus on _PlayerPageState {
         : alternate != null
         ? Btn(l.tryAnotherSource, kind: BtnKind.primary, onTap: () => _pickStream(alternate))
         : !hasExternal
-        ? Btn(l.tryAgain, icon: AppIcons.rotateCw, kind: BtnKind.primary, onTap: retry)
+        ? Btn(l.tryAgain, icon: TaigaIcons.rotateCw, kind: BtnKind.primary, onTap: retry)
         : null;
     return _Problem(
       icon: icon,
@@ -183,30 +183,30 @@ extension _PlayerStatus on _PlayerPageState {
       actions: [
         if (job?.ready == true && stream != null) Btn(l.playNow, kind: BtnKind.primary, onTap: () => _pickStream(stream)) else ?primary,
         if (!needsDebrid && alternate != null) Btn(l.tryAgain, kind: BtnKind.media, onTap: retry),
-        if (_casting) Btn(l.playHere, icon: AppIcons.play, kind: BtnKind.media, onTap: () => unawaited(_app.cast.disconnect())),
+        if (_casting) Btn(l.playHere, icon: TaigaIcons.play, kind: BtnKind.media, onTap: () => unawaited(_app.cast.disconnect())),
         if (_choices.isNotEmpty)
           _sourceMenu(
             above: false,
             alignRight: false,
-            anchor: (toggle, open) => Btn(l.sources, icon: AppIcons.layers, kind: BtnKind.media, onTap: toggle),
+            anchor: (toggle, open) => Btn(l.sources, icon: TaigaIcons.layers, kind: BtnKind.media, onTap: toggle),
           ),
         if (link case final url?) ...[
           if (stream?.isTorrent == true && stream?.url == null || !_isWebLink(url) || defaultExternalPlayer(_app).none)
             Btn(
               stream?.isTorrent == true && stream?.url == null ? l.openMagnetLink : l.openExternally,
-              icon: AppIcons.externalLink,
+              icon: TaigaIcons.externalLink,
               kind: BtnKind.media,
               onTap: () => openExternal(context, url),
             )
           else
             Btn(
               openInLabel(l, defaultExternalPlayer(_app).player),
-              icon: AppIcons.externalLink,
+              icon: TaigaIcons.externalLink,
               kind: BtnKind.media,
               onTap: () => unawaited(_openElsewhere(defaultExternalPlayer(_app).player, url)),
             ),
           IconBtn(
-            AppIcons.copy,
+            TaigaIcons.copy,
             hint: l.copyLink,
             kind: BtnKind.media,
             iconSize: 15,
@@ -230,7 +230,7 @@ extension _PlayerStatus on _PlayerPageState {
             ? Btn(
                 context.l10n.continueWatching,
                 key: const ValueKey('continue'),
-                icon: AppIcons.play,
+                icon: TaigaIcons.play,
                 kind: BtnKind.primary,
                 size: BtnSize.lg,
                 onTap: () => unawaited(_next()),
@@ -239,7 +239,7 @@ extension _PlayerStatus on _PlayerPageState {
             ? Btn(
                 state.skip!.kind.action,
                 key: ValueKey(state.skip!.kind),
-                trailingIcon: AppIcons.skipForward,
+                trailingIcon: TaigaIcons.skipForward,
                 kind: BtnKind.primary,
                 size: BtnSize.lg,
                 onTap: () => _skipSegment(state.skip!),

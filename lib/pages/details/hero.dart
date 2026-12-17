@@ -190,7 +190,7 @@ class _HeroCopy extends StatelessWidget {
 
     final more = Popover(
       anchor: (context, toggle, open) => IconBtn(
-        AppIcons.ellipsis,
+        TaigaIcons.ellipsis,
         hint: l.more,
         size: PlayButton.height,
         iconSize: HeroAction.iconSize,
@@ -301,13 +301,13 @@ class _HeroCopy extends StatelessWidget {
           children: [
             playButton,
             round(
-              saved ? AppIcons.bookmarkCheck : AppIcons.bookmark,
+              saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmark,
               saved ? l.removeFromWatchlistAction : l.addToWatchlistAction,
               () => toggleWatchlist(context, m),
               active: saved,
             ),
             round(
-              watched ? AppIcons.check : AppIcons.circleCheck,
+              watched ? TaigaIcons.check : TaigaIcons.circleCheck,
               watched ? l.markAsUnwatched : (m.isSeries ? l.markAiredAsWatched : l.markAsWatched),
               () => toggleWatched(context, m),
               active: watched,
@@ -316,7 +316,7 @@ class _HeroCopy extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               spacing: 8,
               children: [
-                if (trailer != null) round(AppIcons.clapperboard, l.watchTrailer, trailer),
+                if (trailer != null) round(TaigaIcons.clapperboard, l.watchTrailer, trailer),
                 // Series download episode by episode, from their menus.
                 if (!m.isSeries && app.debrid.configured)
                   DownloadButton(m, size: PlayButton.height, iconSize: HeroAction.iconSize, kind: BtnKind.secondary),

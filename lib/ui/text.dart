@@ -17,7 +17,7 @@ class Rating extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(AppIcons.star, size: size + 1, color: Palette.warning),
+        Icon(TaigaIcons.star, size: size + 1, color: Palette.warning),
         const SizedBox(width: 3),
         Text(
           value.toStringAsFixed(1),

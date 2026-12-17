@@ -46,7 +46,7 @@ class PlayDisc extends StatelessWidget {
               key: ValueKey(playing),
               // The play triangle's weight sits left of its box.
               padding: EdgeInsets.only(left: playing ? 0 : size * 0.04),
-              child: Icon(playing ? AppIcons.pause : AppIcons.play, size: size * 0.42, color: Palette.onPrimary),
+              child: Icon(playing ? TaigaIcons.pause : TaigaIcons.play, size: size * 0.42, color: Palette.onPrimary),
             ),
           ),
         ),
@@ -69,7 +69,7 @@ class SeekGlyph extends StatelessWidget {
     child: Stack(
       alignment: Alignment.center,
       children: [
-        Icon(back ? AppIcons.rotateCcw : AppIcons.rotateCw, size: size, color: color, shadows: shadows),
+        Icon(back ? TaigaIcons.rotateCcw : TaigaIcons.rotateCw, size: size, color: color, shadows: shadows),
         Padding(
           padding: EdgeInsets.only(top: size / 30),
           child: Text(

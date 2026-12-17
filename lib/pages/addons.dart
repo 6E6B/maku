@@ -110,7 +110,7 @@ class _AddonsPageState extends State<AddonsPage> {
                   // Icon-only on phones, where the label would cover the tabs.
                   child: layout.compact
                       ? IconBtn(
-                          _showUrl ? AppIcons.chevronUp : AppIcons.plus,
+                          _showUrl ? TaigaIcons.chevronUp : TaigaIcons.plus,
                           hint: l.installFromUrl,
                           kind: BtnKind.secondary,
                           active: _showUrl,
@@ -118,7 +118,7 @@ class _AddonsPageState extends State<AddonsPage> {
                         )
                       : Btn(
                           l.installFromUrl,
-                          icon: _showUrl ? AppIcons.chevronUp : AppIcons.plus,
+                          icon: _showUrl ? TaigaIcons.chevronUp : TaigaIcons.plus,
                           onTap: () => setState(() => _showUrl = !_showUrl),
                         ),
                 ),
@@ -193,7 +193,7 @@ class _AddonsPageState extends State<AddonsPage> {
       return list(
         app.addons,
         emptyTitle: l.noAddonsInstalled,
-        emptyIcon: AppIcons.puzzle,
+        emptyIcon: TaigaIcons.puzzle,
         emptyBody: l.noAddonsInstalledBody,
         emptyAction: Btn(l.browseOfficialAddons, onTap: () => setState(() => _tab = _AddonTab.official)),
       );
@@ -275,7 +275,7 @@ class _UrlFieldState extends State<_UrlField> {
                 child: Field(
                   controller: widget.controller,
                   focusNode: _focus,
-                  icon: AppIcons.link,
+                  icon: TaigaIcons.link,
                   hint: context.l10n.manifestUrlHint,
                   enabled: !widget.loading,
                   invalid: error != null,
@@ -334,10 +334,10 @@ class _AddonRow extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (a.configurable && !compact)
-            IconBtn(AppIcons.settings2, hint: l.configureInBrowser, onTap: () => openExternal(context, '${a.base}/configure')),
+            IconBtn(TaigaIcons.settings2, hint: l.configureInBrowser, onTap: () => openExternal(context, '${a.base}/configure')),
           Popover(
             alignRight: true,
-            anchor: (context, toggle, open) => IconBtn(AppIcons.ellipsis, hint: open ? null : l.more, active: open, onTap: toggle),
+            anchor: (context, toggle, open) => IconBtn(TaigaIcons.ellipsis, hint: open ? null : l.more, active: open, onTap: toggle),
             panel: (context, close) => MenuPanel(
               width: 220,
               children: [
@@ -382,7 +382,7 @@ class _AddonRow extends StatelessWidget {
         ],
       );
     } else if (needsConfig) {
-      actions = Btn(l.configure, icon: AppIcons.externalLink, onTap: () => openExternal(context, '${a.base}/configure'));
+      actions = Btn(l.configure, icon: TaigaIcons.externalLink, onTap: () => openExternal(context, '${a.base}/configure'));
     } else {
       actions = Btn(
         l.install,
@@ -401,20 +401,20 @@ class _AddonRow extends StatelessWidget {
           menuAction(enabled ? l.disable : l.enable, close, () {
             app.setEnabled(a, !enabled);
             toast(context, enabled ? l.addonDisabled(a.name) : l.addonEnabled(a.name));
-          }, icon: enabled ? AppIcons.circleX : AppIcons.circleCheck),
-          if (a.configurable) menuAction(l.configureInBrowserMenu, close, configure, icon: AppIcons.settings2),
+          }, icon: enabled ? TaigaIcons.circleX : TaigaIcons.circleCheck),
+          if (a.configurable) menuAction(l.configureInBrowserMenu, close, configure, icon: TaigaIcons.settings2),
         ] else if (needsConfig)
-          menuAction(l.configureInBrowserMenu, close, configure, icon: AppIcons.settings2)
+          menuAction(l.configureInBrowserMenu, close, configure, icon: TaigaIcons.settings2)
         else
           menuAction(l.install, close, () {
             app.install(a);
             toast(context, l.addonInstalled(a.name), description: installedNote);
-          }, icon: AppIcons.plus),
+          }, icon: TaigaIcons.plus),
         const MenuDivider(),
         menuAction(l.copyManifestUrlMenu, close, () {
           copyText(a.transportUrl);
           toast(context, l.manifestUrlCopied);
-        }, icon: AppIcons.link),
+        }, icon: TaigaIcons.link),
         if (installed) ...[
           const MenuDivider(),
           menuAction(
@@ -424,7 +424,7 @@ class _AddonRow extends StatelessWidget {
               app.uninstall(a);
               toast(context, l.addonUninstalled(a.name));
             },
-            icon: AppIcons.trash2,
+            icon: TaigaIcons.trash2,
             danger: true,
           ),
         ],
@@ -451,7 +451,7 @@ class _AddonRow extends StatelessWidget {
                           spacing: 6,
                           runSpacing: 4,
                           children: [
-                            if (a.official) Tag(l.official, tone: TagTone.accent, icon: AppIcons.badgeCheck),
+                            if (a.official) Tag(l.official, tone: TagTone.accent, icon: TaigaIcons.badgeCheck),
                             if (streams) Tag(l.resourceStreams, tone: TagTone.success),
                             if (subtitles) Tag(l.resourceSubtitles, tone: TagTone.success),
                           ],

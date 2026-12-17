@@ -5,10 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'tokens.dart';
 
 enum AlertTone {
-  accent(Palette.accent, Palette.accentSoft, AppIcons.info),
-  success(Palette.success, Palette.successSoft, AppIcons.circleCheck),
-  warning(Palette.warning, Palette.warningSoft, AppIcons.triangleAlert),
-  danger(Palette.danger, Palette.dangerSoft, AppIcons.circleX);
+  accent(Palette.accent, Palette.accentSoft, TaigaIcons.info),
+  success(Palette.success, Palette.successSoft, TaigaIcons.circleCheck),
+  warning(Palette.warning, Palette.warningSoft, TaigaIcons.triangleAlert),
+  danger(Palette.danger, Palette.dangerSoft, TaigaIcons.circleX);
 
   const AlertTone(this.color, this.bg, this.icon);
   final Color color;

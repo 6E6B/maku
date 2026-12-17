@@ -359,7 +359,7 @@ class _DetailsPageState extends State<DetailsPage> {
         SliverToBoxAdapter(
           child: _metaLoading || !m.detailed
               ? LoadingNote(label: context.l10n.loadingEpisodes)
-              : EmptyState(icon: AppIcons.tv, title: context.l10n.noEpisodesListed, body: context.l10n.noEpisodesListedBody),
+              : EmptyState(icon: TaigaIcons.tv, title: context.l10n.noEpisodesListed, body: context.l10n.noEpisodesListedBody),
         ),
       ];
     }
@@ -443,7 +443,7 @@ class _DetailsPageState extends State<DetailsPage> {
       if (eps.isEmpty)
         SliverToBoxAdapter(
           child: EmptyState(
-            icon: AppIcons.searchX,
+            icon: TaigaIcons.searchX,
             title: l.noMatchingEpisodes,
             body: l.noMatchingEpisodesBody(query),
             action: Btn(l.clearSearch, onTap: () => setState(_episodeSearch.clear)),
@@ -716,7 +716,7 @@ class _DetailsPageState extends State<DetailsPage> {
       if (empty && noMatches)
         wrap(
           EmptyState(
-            icon: AppIcons.searchX,
+            icon: TaigaIcons.searchX,
             title: l.noMatchingStreams,
             body: searching
                 ? (filter != null ? l.nothingInTierMatches(filter.label(l), _streamSearch.text.trim()) : l.nothingMatches(_streamSearch.text.trim()))
@@ -736,7 +736,7 @@ class _DetailsPageState extends State<DetailsPage> {
       else if (empty)
         wrap(
           EmptyState(
-            icon: AppIcons.searchX,
+            icon: TaigaIcons.searchX,
             title: match.streams.isEmpty ? l.noStreamsFound : l.lowerQualitySourcesHidden,
             body: match.streams.isEmpty
                 ? (result.failed.isEmpty ? (m.isSeries ? l.noSourceForEpisode : l.noSourceForTitle) : l.didntAnswerTryAgain(result.failed.join(', ')))
@@ -850,7 +850,7 @@ class _DetailsPageState extends State<DetailsPage> {
                 else if (_metaLoading || waiting)
                   const LoadingNote()
                 else if (_metaError == null)
-                  EmptyState(icon: AppIcons.users, title: context.l10n.noCreditsListed, body: context.l10n.noCreditsListedBody),
+                  EmptyState(icon: TaigaIcons.users, title: context.l10n.noCreditsListed, body: context.l10n.noCreditsListedBody),
                 if (watch != null)
                   Padding(
                     padding: EdgeInsets.fromLTRB(g, 44, g, 0),
@@ -1041,7 +1041,7 @@ class _DetailsPageState extends State<DetailsPage> {
           final similar = items.where((o) => o.id != m.id).take(18).toList();
           if (similar.isEmpty) {
             return SliverToBoxAdapter(
-              child: EmptyState(icon: AppIcons.film, title: context.l10n.noSimilarTitles),
+              child: EmptyState(icon: TaigaIcons.film, title: context.l10n.noSimilarTitles),
             );
           }
           return PosterGrid(items: similar);

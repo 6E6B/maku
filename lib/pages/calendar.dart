@@ -184,7 +184,7 @@ class _CalendarPageState extends State<CalendarPage> {
             padding: EdgeInsets.symmetric(horizontal: g),
             sliver: SliverToBoxAdapter(
               child: EmptyState(
-                icon: AppIcons.calendarX,
+                icon: TaigaIcons.calendarX,
                 title: _day == null ? l.nothingAiringSoon : l.nothingAiringThisDay,
                 body: _day == null
                     ? source == _Source.library
@@ -318,12 +318,12 @@ class _EpisodeRow extends StatelessWidget {
             saved ? l.removeShowFromWatchlist : l.addShowToWatchlist,
             close,
             () => toggleWatchlist(context, m),
-            icon: saved ? AppIcons.bookmarkCheck : AppIcons.bookmarkPlus,
+            icon: saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmarkPlus,
           ),
           if (kitsuPage(m) case final page?)
-            menuAction(l.openOnKitsu, close, () => openExternal(context, page), icon: AppIcons.externalLink),
+            menuAction(l.openOnKitsu, close, () => openExternal(context, page), icon: TaigaIcons.externalLink),
           if (m.imdbId case final imdb?)
-            menuAction(l.openOnImdb, close, () => openExternal(context, imdbUrl(imdb)), icon: AppIcons.externalLink),
+            menuAction(l.openOnImdb, close, () => openExternal(context, imdbUrl(imdb)), icon: TaigaIcons.externalLink),
         ];
       },
       child: Pressable(
@@ -381,7 +381,7 @@ class _EpisodeRow extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               IconBtn(
-                reminded ? AppIcons.bellRing : AppIcons.bell,
+                reminded ? TaigaIcons.bellRing : TaigaIcons.bell,
                 hint: reminded ? l.cancelReminder : l.remindMe,
                 active: reminded,
                 onTap: toggleReminder,

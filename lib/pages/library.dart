@@ -233,7 +233,7 @@ class _LibraryPageState extends State<LibraryPage> {
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               if (m.isSeries) Text(app.seriesProgress(m).label(l), style: ui(Fs.meta, color: Palette.fgMuted)),
-                              if (watched) Tag(l.watched, tone: TagTone.success, icon: AppIcons.check),
+                              if (watched) Tag(l.watched, tone: TagTone.success, icon: TaigaIcons.check),
                             ],
                           ),
                         ],
@@ -254,7 +254,7 @@ class _LibraryPageState extends State<LibraryPage> {
                     actions: [
                       if (m.rating case final rating? when !layout.compact && app.showRatings) Rating(rating),
                       IconBtn(
-                        saved ? AppIcons.bookmarkCheck : AppIcons.bookmark,
+                        saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmark,
                         active: saved,
                         hint: saved ? l.removeFromWatchlist(m.title) : l.addToWatchlist(m.title),
                         onTap: () => toggleWatchlist(context, m),

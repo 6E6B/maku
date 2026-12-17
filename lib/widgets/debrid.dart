@@ -159,11 +159,11 @@ class _DebridSettingsState extends State<DebridSettings> {
         Text(issue.describe(context.l10n, provider.label), style: ui(Fs.meta, color: Palette.fgMuted, height: 1.45)),
         const SizedBox(height: 12),
         if (issue.kind == PlaybackErrorKind.noPremium)
-          Btn(context.l10n.renewPremium, icon: AppIcons.externalLink, onTap: () => openExternal(context, provider.premiumPage))
+          Btn(context.l10n.renewPremium, icon: TaigaIcons.externalLink, onTap: () => openExternal(context, provider.premiumPage))
         else if (issue.kind == PlaybackErrorKind.auth)
           _credentials(app, connecting: false)
         else
-          Btn(context.l10n.checkAgain, icon: AppIcons.rotateCw, loading: _checking, onTap: _checking ? null : () => _check(app)),
+          Btn(context.l10n.checkAgain, icon: TaigaIcons.rotateCw, loading: _checking, onTap: _checking ? null : () => _check(app)),
       ],
       if (_error != null && issue?.kind != PlaybackErrorKind.auth) ...[const SizedBox(height: 8), FieldError(_error!)],
     ];
@@ -267,7 +267,7 @@ class _DebridSettingsState extends State<DebridSettings> {
       controller: _token,
       hint: l.pasteToken(token),
       height: Ctl.xl,
-      icon: AppIcons.key,
+      icon: TaigaIcons.key,
       semanticLabel: '${provider.label} $token',
       obscureText: true,
       enabled: !_busy,
@@ -334,10 +334,10 @@ class DebridNotice extends StatelessWidget {
     final days = debrid.account?.expiry?.difference(DateTime.now()).inDays ?? 0;
     final l = context.l10n;
     final (icon, color, text, note) = !debrid.configured
-        ? (AppIcons.plug, Palette.fgMuted, l.connectDebridService, l.toPlayInApp)
+        ? (TaigaIcons.plug, Palette.fgMuted, l.connectDebridService, l.toPlayInApp)
         : issue != null
-        ? (AppIcons.triangleAlert, Palette.danger, debridProblem(l, issue, debrid.provider), debrid.provider.label)
-        : (AppIcons.hourglass, Palette.warning, days <= 0 ? l.premiumEndsToday : l.premiumEndsIn(days), debrid.provider.label);
+        ? (TaigaIcons.triangleAlert, Palette.danger, debridProblem(l, issue, debrid.provider), debrid.provider.label)
+        : (TaigaIcons.hourglass, Palette.warning, days <= 0 ? l.premiumEndsToday : l.premiumEndsIn(days), debrid.provider.label);
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
       decoration: const Skin(

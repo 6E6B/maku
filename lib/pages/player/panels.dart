@@ -138,7 +138,7 @@ class _SyncStepper extends StatelessWidget {
         Expanded(
           child: Text(context.l10n.sync, style: ui(Fs.body, color: Palette.fgMuted)),
         ),
-        IconBtn(AppIcons.minus, hint: context.l10n.earlier, size: Ctl.md, iconSize: 13, onTap: () => onStep(-100)),
+        IconBtn(TaigaIcons.minus, hint: context.l10n.earlier, size: Ctl.md, iconSize: 13, onTap: () => onStep(-100)),
         SizedBox(
           width: 58,
           child: Text(
@@ -147,7 +147,7 @@ class _SyncStepper extends StatelessWidget {
             style: ui(Fs.meta, weight: FontWeight.w500, color: offset == 0 ? Palette.fgMuted : Palette.fg, features: tabular),
           ),
         ),
-        IconBtn(AppIcons.plus, hint: context.l10n.later, size: Ctl.md, iconSize: 13, onTap: () => onStep(100)),
+        IconBtn(TaigaIcons.plus, hint: context.l10n.later, size: Ctl.md, iconSize: 13, onTap: () => onStep(100)),
       ],
     ),
   );
@@ -269,11 +269,11 @@ class _SourceRow extends StatelessWidget {
             SizedBox(
               width: 16,
               child: current
-                  ? const Icon(AppIcons.check, size: 14, color: Palette.accent)
+                  ? const Icon(TaigaIcons.check, size: 14, color: Palette.accent)
                   : cached && failure == null
                   ? HoverHint(
                       message: context.l10n.cachedOnShort(s.debridProvider?.label ?? 'debrid'),
-                      child: Icon(AppIcons.bolt, size: 13, color: Palette.success),
+                      child: Icon(TaigaIcons.bolt, size: 13, color: Palette.success),
                     )
                   : null,
             ),

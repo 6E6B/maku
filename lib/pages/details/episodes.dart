@@ -142,7 +142,7 @@ class _EpisodeTile extends StatelessWidget {
                       if (showRatings && e.rating != null) '★ ${e.rating!.toStringAsFixed(1)}',
                       if (!watched && p != null) l.percentWatchedShort((p * 100).round()),
                     ]),
-                    if (watched) ...[const SizedBox(height: 6), Tag(l.watched, tone: TagTone.success, icon: AppIcons.check)],
+                    if (watched) ...[const SizedBox(height: 6), Tag(l.watched, tone: TagTone.success, icon: TaigaIcons.check)],
                     if (e.synopsis.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       if (blurSynopsis) _EpisodeSynopsis(key: ValueKey(e.id), child: synopsis) else synopsis,
@@ -154,12 +154,12 @@ class _EpisodeTile extends StatelessWidget {
                 children: [
                   if (!upcoming)
                     IconBtn(
-                      watched ? AppIcons.circleCheck : AppIcons.circle,
+                      watched ? TaigaIcons.circleCheck : TaigaIcons.circle,
                       active: watched,
                       hint: watched ? l.markEpisodeUnwatched(e.code(l)) : l.markEpisodeWatched(e.code(l)),
                       onTap: () => AppScope.read(context).setEpisodeWatched(e, !watched, media: media),
                     ),
-                  IconBtn(AppIcons.info, hint: l.episodeDetails, onTap: () => _showDetails(context)),
+                  IconBtn(TaigaIcons.info, hint: l.episodeDetails, onTap: () => _showDetails(context)),
                 ],
               ),
             ],

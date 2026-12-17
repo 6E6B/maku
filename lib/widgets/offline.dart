@@ -76,12 +76,12 @@ List<Widget> offlineMenuItems(BuildContext context, OfflineItem i, VoidCallback 
   }
 
   return [
-    if (i.active) MenuItem(l.pauseDownload, icon: AppIcons.pause, onTap: () => run(() => offline.pause(i))),
-    if (i.state == OfflineState.paused) MenuItem(l.resumeDownload, icon: AppIcons.play, onTap: () => run(() => offline.resume(i))),
-    if (i.state == OfflineState.failed) MenuItem(l.tryAgain, icon: AppIcons.rotateCw, onTap: () => run(() => offline.resume(i))),
+    if (i.active) MenuItem(l.pauseDownload, icon: TaigaIcons.pause, onTap: () => run(() => offline.pause(i))),
+    if (i.state == OfflineState.paused) MenuItem(l.resumeDownload, icon: TaigaIcons.play, onTap: () => run(() => offline.resume(i))),
+    if (i.state == OfflineState.failed) MenuItem(l.tryAgain, icon: TaigaIcons.rotateCw, onTap: () => run(() => offline.resume(i))),
     MenuItem(
       i.done ? l.removeDownloadItem : l.cancelDownload,
-      icon: AppIcons.trash2,
+      icon: TaigaIcons.trash2,
       danger: true,
       onTap: () => run(() async {
         await offline.delete(i);
@@ -101,7 +101,7 @@ List<Widget> downloadMenuItems(BuildContext context, Media m, VoidCallback close
   return [
     MenuItem(
       episode == null ? context.l10n.download : context.l10n.downloadEpisode,
-      icon: AppIcons.download,
+      icon: TaigaIcons.download,
       onTap: () {
         close();
         startDownload(context, m, episode: episode);
@@ -129,7 +129,7 @@ class DownloadButton extends StatelessWidget {
         final item = app.offline.item(media.id, season: episode?.season, episode: episode?.number);
         if (item == null) {
           return IconBtn(
-            AppIcons.download,
+            TaigaIcons.download,
             hint: context.l10n.downloadForOffline,
             size: size,
             iconSize: iconSize,
@@ -145,10 +145,10 @@ class DownloadButton extends StatelessWidget {
             children: [
               IconBtn(
                 item.done
-                    ? AppIcons.circleCheck
+                    ? TaigaIcons.circleCheck
                     : item.state == OfflineState.failed
-                    ? AppIcons.triangleAlert
-                    : AppIcons.download,
+                    ? TaigaIcons.triangleAlert
+                    : TaigaIcons.download,
                 hint: hint,
                 size: size,
                 iconSize: iconSize,

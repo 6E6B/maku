@@ -80,7 +80,7 @@ class _SyncSettingsState extends State<SyncSettings> {
       controller: _code,
       hint: l.syncCodeHint,
       height: Ctl.xl,
-      icon: AppIcons.key,
+      icon: TaigaIcons.key,
       semanticLabel: l.syncCodeLabel,
       enabled: !_busy,
       error: _error,
@@ -101,7 +101,7 @@ class _SyncSettingsState extends State<SyncSettings> {
             controller: _server,
             hint: l.syncServerHint,
             height: Ctl.xl,
-            icon: AppIcons.link,
+            icon: TaigaIcons.link,
             semanticLabel: l.settingSyncServer,
             keyboardType: TextInputType.url,
             enabled: !_busy,
@@ -113,7 +113,7 @@ class _SyncSettingsState extends State<SyncSettings> {
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Btn(l.syncStart, kind: BtnKind.primary, icon: AppIcons.cloud, loading: _busy, onTap: _busy ? null : () => unawaited(_run((s) => s.start()))),
+            Btn(l.syncStart, kind: BtnKind.primary, icon: TaigaIcons.cloud, loading: _busy, onTap: _busy ? null : () => unawaited(_run((s) => s.start()))),
             if (!askServer) TextLink(l.settingSyncServer, style: ui(Fs.meta), onTap: () => setState(() => _ownServer = true)),
           ],
         ),
@@ -156,11 +156,11 @@ class _SyncSettingsState extends State<SyncSettings> {
       children: [
         Row(
           children: [
-            Icon(problem ? AppIcons.triangleAlert : AppIcons.cloud, size: 18, color: problem ? Palette.danger : Palette.fgMuted),
+            Icon(problem ? TaigaIcons.triangleAlert : TaigaIcons.cloud, size: 18, color: problem ? Palette.danger : Palette.fgMuted),
             const SizedBox(width: 10),
             Expanded(child: Text(_state(l, sync), style: ui(Fs.body, height: 1.4))),
             const SizedBox(width: 12),
-            Btn(l.syncNow, size: BtnSize.sm, icon: AppIcons.rotateCw, loading: sync.syncing, onTap: sync.syncing ? null : () => unawaited(sync.syncNow())),
+            Btn(l.syncNow, size: BtnSize.sm, icon: TaigaIcons.rotateCw, loading: sync.syncing, onTap: sync.syncing ? null : () => unawaited(sync.syncNow())),
           ],
         ),
         const SizedBox(height: 16),
@@ -180,7 +180,7 @@ class _SyncSettingsState extends State<SyncSettings> {
             Btn(
               l.copy,
               size: BtnSize.sm,
-              icon: AppIcons.copy,
+              icon: TaigaIcons.copy,
               onTap: () {
                 copyText(code);
                 toast(context, l.copiedThing(l.syncCodeLabel));

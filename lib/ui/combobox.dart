@@ -266,7 +266,7 @@ class _ComboPanelState extends State<_ComboPanel> {
                     child: Field(
                       controller: _text,
                       autofocus: true,
-                      icon: AppIcons.search,
+                      icon: TaigaIcons.search,
                       hint: w.searchPlaceholder,
                       semanticLabel: w.searchPlaceholder,
                       height: Ctl.sm,

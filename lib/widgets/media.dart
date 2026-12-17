@@ -186,9 +186,9 @@ class PosterCard extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                if (watched) _PosterStatus(AppIcons.check, Palette.success, l.watched, showLabel: showLabels),
+                                if (watched) _PosterStatus(TaigaIcons.check, Palette.success, l.watched, showLabel: showLabels),
                                 if (watched && saved) const SizedBox(height: 5),
-                                if (saved) _PosterStatus(AppIcons.bookmarkCheck, Palette.accentHover, l.inWatchlist, showLabel: showLabels),
+                                if (saved) _PosterStatus(TaigaIcons.bookmarkCheck, Palette.accentHover, l.inWatchlist, showLabel: showLabels),
                               ],
                             ),
                           ),
@@ -278,7 +278,7 @@ class ContinueCard extends StatelessWidget {
                             width: 44,
                             height: 44,
                             decoration: Skin(color: Palette.mediaChip, sheen: Sheens.soft, shadows: Shadows.media, circle: true),
-                            child: const Icon(AppIcons.play, size: 20, color: Palette.fg),
+                            child: const Icon(TaigaIcons.play, size: 20, color: Palette.fg),
                           ),
                         ),
                       ),
@@ -376,7 +376,7 @@ class _ShelfState extends State<Shelf> with ScrollEdges {
                     child: Row(
                       children: [
                         IconBtn(
-                          AppIcons.chevronLeft,
+                          TaigaIcons.chevronLeft,
                           size: Ctl.md,
                           kind: BtnKind.secondary,
                           hint: context.l10n.scrollBack,
@@ -384,7 +384,7 @@ class _ShelfState extends State<Shelf> with ScrollEdges {
                         ),
                         const SizedBox(width: 6),
                         IconBtn(
-                          AppIcons.chevronRight,
+                          TaigaIcons.chevronRight,
                           size: Ctl.md,
                           kind: BtnKind.secondary,
                           hint: context.l10n.scrollForward,
@@ -577,7 +577,7 @@ class PlayButton extends StatelessWidget {
           mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(AppIcons.play, size: 16, color: Palette.onPrimary),
+            const Icon(TaigaIcons.play, size: 16, color: Palette.onPrimary),
             const SizedBox(width: 8),
             Text(
               label,

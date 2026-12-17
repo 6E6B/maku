@@ -106,7 +106,7 @@ extension _PlayerChrome on _PlayerPageState {
           alignRight: true,
           gap: 10,
           anchor: (context, toggle, open) =>
-              _Ctl(AppIcons.captions, hint: context.l10n.audioAndSubtitles, onTap: toggle, active: open, iconSize: 21),
+              _Ctl(TaigaIcons.captions, hint: context.l10n.audioAndSubtitles, onTap: toggle, active: open, iconSize: 21),
           panel: (context, close) => _holdControls(
             ValueListenableBuilder(
               valueListenable: engine.tracks,
@@ -138,7 +138,7 @@ extension _PlayerChrome on _PlayerPageState {
 
   Widget _sleepMenu(VoidCallback close) => SubMenuItem(
     context.l10n.sleepTimer,
-    icon: AppIcons.hourglass,
+    icon: TaigaIcons.hourglass,
     children: [
       for (final minutes in [15, 30, 45, 60])
         menuAction(context.l10n.minutesCount(minutes), close, () => _setSleep(minutes), selected: minutes == _sleepMinutes),
@@ -188,25 +188,25 @@ extension _PlayerChrome on _PlayerPageState {
     }
 
     return [
-      if (_ready) menuAction(_playing ? l.pause : l.play, close, _toggle, icon: _playing ? AppIcons.pause : AppIcons.play, detail: 'Space'),
-      if (_hasNext) menuAction(l.nextEpisodeMenu, close, () => unawaited(_next()), icon: AppIcons.skipNext, detail: 'N'),
+      if (_ready) menuAction(_playing ? l.pause : l.play, close, _toggle, icon: _playing ? TaigaIcons.pause : TaigaIcons.play, detail: 'Space'),
+      if (_hasNext) menuAction(l.nextEpisodeMenu, close, () => unawaited(_next()), icon: TaigaIcons.skipNext, detail: 'N'),
       if (_ready)
         menuAction(l.startOverMenu, close, () {
           _update(() => _resuming = false);
           _seek(Duration.zero);
-        }, icon: AppIcons.rotateCcw),
+        }, icon: TaigaIcons.rotateCcw),
       if (audio.where((t) => t.id != 'auto').length > 1 || subtitles.isNotEmpty) const MenuDivider(),
       if (audio.where((t) => t.id != 'auto').length > 1)
         SubMenuItem(
           l.factAudio,
-          icon: AppIcons.volume2,
+          icon: TaigaIcons.volume2,
           width: 260,
           children: [for (final t in audio) track(t, subtitle: false, selected: t.id == tracks!.audioId)],
         ),
       if (subtitles.isNotEmpty)
         SubMenuItem(
           l.subtitles,
-          icon: AppIcons.captions,
+          icon: TaigaIcons.captions,
           width: 260,
           children: [for (final t in subtitles) track(t, subtitle: true, selected: t.id == tracks!.subtitleId)],
         ),
@@ -214,7 +214,7 @@ extension _PlayerChrome on _PlayerPageState {
       if (!_casting)
         SubMenuItem(
           l.speed,
-          icon: AppIcons.gauge,
+          icon: TaigaIcons.gauge,
           width: 160,
           children: [
             for (final v in _speeds) menuAction(v == 1 ? l.normalSpeed : _speedLabel(v), close, () => _setSpeed(v), selected: v == _speed),
@@ -226,7 +226,7 @@ extension _PlayerChrome on _PlayerPageState {
           _fullscreen ? l.exitFullScreenMenu : l.fullScreenMenu,
           close,
           () => _setFullscreen(!_fullscreen),
-          icon: _fullscreen ? AppIcons.minimize : AppIcons.maximize,
+          icon: _fullscreen ? TaigaIcons.minimize : TaigaIcons.maximize,
           detail: 'F',
         ),
       if (_routed != null && _app.cast.enabled)
@@ -234,28 +234,28 @@ extension _PlayerChrome on _PlayerPageState {
           _casting ? l.stopCastingMenu : l.castToTvMenu,
           close,
           () => _casting ? unawaited(_app.cast.disconnect()) : unawaited(showCastPicker(context)),
-          icon: AppIcons.cast,
+          icon: TaigaIcons.cast,
         ),
       if (_ready && !_casting) ...[
         menuAction(
           _showStats ? l.hideStatsMenu : l.showStatsMenu,
           close,
           () => _update(() => _showStats = !_showStats),
-          icon: AppIcons.info,
+          icon: TaigaIcons.info,
           detail: 'I',
         ),
-        menuAction(l.takeScreenshotMenu, close, () => unawaited(_screenshot()), icon: AppIcons.image, detail: 'S'),
+        menuAction(l.takeScreenshotMenu, close, () => unawaited(_screenshot()), icon: TaigaIcons.image, detail: 'S'),
       ],
       if (_stream != null || link != null) ...[
         const MenuDivider(),
         if (link != null && _isWebLink(link) && _stream?.url != null)
           ...externalPlayerMenuItems(l, _app, close, (player) => unawaited(_openElsewhere(player, link))),
-        if (link != null) menuAction(l.copyStreamLinkMenu, close, () => copy(link, l.streamLink), icon: AppIcons.link),
+        if (link != null) menuAction(l.copyStreamLinkMenu, close, () => copy(link, l.streamLink), icon: TaigaIcons.link),
         if (_stream case final s? when s.release.isNotEmpty)
-          menuAction(l.copyReleaseNameMenu, close, () => copy(s.release, l.releaseName), icon: AppIcons.copy),
+          menuAction(l.copyReleaseNameMenu, close, () => copy(s.release, l.releaseName), icon: TaigaIcons.copy),
       ],
       const MenuDivider(),
-      menuAction(l.keyboardShortcutsMenu, close, () => unawaited(_help()), icon: AppIcons.keyboard, detail: '?'),
+      menuAction(l.keyboardShortcutsMenu, close, () => unawaited(_help()), icon: TaigaIcons.keyboard, detail: '?'),
     ];
   }
 
@@ -264,7 +264,7 @@ extension _PlayerChrome on _PlayerPageState {
     alignRight: true,
     gap: 10,
     anchor: (context, toggle, open) => _Ctl(
-      AppIcons.gauge,
+      TaigaIcons.gauge,
       hint: context.l10n.playbackSettings,
       onTap: toggle,
       active: open,
@@ -320,7 +320,7 @@ extension _PlayerChrome on _PlayerPageState {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (cached) ...[const Icon(AppIcons.bolt, size: 12, color: Palette.success), const SizedBox(width: 5)],
+                if (cached) ...[const Icon(TaigaIcons.bolt, size: 12, color: Palette.success), const SizedBox(width: 5)],
                 Text(
                   s.isExternal ? context.l10n.link : s.quality,
                   style: ui(Fs.meta, weight: FontWeight.w600, features: tabular),
@@ -342,7 +342,7 @@ extension _PlayerChrome on _PlayerPageState {
                   ),
                 ],
                 const SizedBox(width: 4),
-                const Icon(AppIcons.chevronsUpDown, size: 12, color: Palette.fgMuted),
+                const Icon(TaigaIcons.chevronsUpDown, size: 12, color: Palette.fgMuted),
               ],
             ),
           ),
@@ -351,7 +351,7 @@ extension _PlayerChrome on _PlayerPageState {
     );
   }
 
-  IconData get _volumeIcon => _muted || _volume == 0 ? AppIcons.volumeX : (_volume < 0.5 ? AppIcons.volume1 : AppIcons.volume2);
+  IconData get _volumeIcon => _muted || _volume == 0 ? TaigaIcons.volumeX : (_volume < 0.5 ? TaigaIcons.volume1 : TaigaIcons.volume2);
 
   Widget _volumeControl({required bool slider}) => Row(
     mainAxisSize: MainAxisSize.min,
@@ -372,15 +372,15 @@ extension _PlayerChrome on _PlayerPageState {
   );
 
   Widget _fullscreenButton() => _Ctl(
-    _fullscreen ? AppIcons.minimize : AppIcons.maximize,
+    _fullscreen ? TaigaIcons.minimize : TaigaIcons.maximize,
     hint: _fullscreen ? context.l10n.exitFullScreen : context.l10n.shortcutFullScreen,
     keys: const ['F'],
     onTap: () => _setFullscreen(!_fullscreen),
   );
 
-  Widget _nextButton() => _Ctl(AppIcons.skipNext, hint: context.l10n.shortcutNextEpisode, keys: const ['N'], onTap: _next);
+  Widget _nextButton() => _Ctl(TaigaIcons.skipNext, hint: context.l10n.shortcutNextEpisode, keys: const ['N'], onTap: _next);
 
-  Widget _pipButton() => _Ctl(AppIcons.pictureInPicture, hint: context.l10n.shortcutPip, keys: const ['P'], onTap: _enterPip);
+  Widget _pipButton() => _Ctl(TaigaIcons.pictureInPicture, hint: context.l10n.shortcutPip, keys: const ['P'], onTap: _enterPip);
 
   /// Title, scrubber, times and the control row, over a scrim that rises from
   /// the bottom edge.
@@ -476,7 +476,7 @@ extension _PlayerChrome on _PlayerPageState {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            _Ctl(AppIcons.arrowLeft, hint: context.l10n.back, keys: const ['Esc'], filled: true, onTap: _back),
+            _Ctl(TaigaIcons.arrowLeft, hint: context.l10n.back, keys: const ['Esc'], filled: true, onTap: _back),
             const Spacer(),
             if (_routed != null)
               Padding(
@@ -487,7 +487,7 @@ extension _PlayerChrome on _PlayerPageState {
               ),
             if (!compact && !_touch && _ready)
               _Ctl(
-                AppIcons.keyboard,
+                TaigaIcons.keyboard,
                 hint: context.l10n.settingShortcuts,
                 keys: const ['?'],
                 filled: true,

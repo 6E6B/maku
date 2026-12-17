@@ -87,7 +87,7 @@ class NavItem extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: compact ? MainAxisAlignment.center : MainAxisAlignment.start,
                       children: [
-                        Icon(active ? AppIcons.filled(icon) : icon, size: iconSize, color: active ? activeIconColor ?? fg : fg),
+                        Icon(active ? TaigaIcons.filled(icon) : icon, size: iconSize, color: active ? activeIconColor ?? fg : fg),
                         if (!compact) ...[
                           const SizedBox(width: 8),
                           Expanded(

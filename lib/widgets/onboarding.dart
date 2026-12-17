@@ -278,7 +278,7 @@ class _OnboardingState extends State<Onboarding> {
           l.getStarted,
           kind: BtnKind.primary,
           size: BtnSize.lg,
-          trailingIcon: AppIcons.arrowRight,
+          trailingIcon: TaigaIcons.arrowRight,
           autofocus: true,
           onTap: () => _go(_Step.service),
         ),
@@ -286,13 +286,13 @@ class _OnboardingState extends State<Onboarding> {
       _Step.service => [
         Btn(l.back, kind: BtnKind.ghost, size: BtnSize.lg, onTap: () => _go(_Step.welcome)),
         const SizedBox(width: 8),
-        Btn(l.continueAction, kind: BtnKind.primary, size: BtnSize.lg, trailingIcon: AppIcons.arrowRight, onTap: () => _go(_Step.connect)),
+        Btn(l.continueAction, kind: BtnKind.primary, size: BtnSize.lg, trailingIcon: TaigaIcons.arrowRight, onTap: () => _go(_Step.connect)),
       ],
       _Step.connect => [
         Btn(l.back, kind: BtnKind.ghost, size: BtnSize.lg, onTap: _busy ? null : () => _go(_Step.service)),
         const SizedBox(width: 8),
         if (connected)
-          Btn(l.continueAction, kind: BtnKind.primary, size: BtnSize.lg, trailingIcon: AppIcons.arrowRight, onTap: () => _go(_Step.done))
+          Btn(l.continueAction, kind: BtnKind.primary, size: BtnSize.lg, trailingIcon: TaigaIcons.arrowRight, onTap: () => _go(_Step.done))
         else
           Btn(
             l.connect,
@@ -312,7 +312,7 @@ class _OnboardingState extends State<Onboarding> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _Mark(icon: AppIcons.bolt, color: Palette.success),
+        const _Mark(icon: TaigaIcons.bolt, color: Palette.success),
         const SizedBox(height: 18),
         Text(l.chooseYourService, style: displayType(26)),
         const SizedBox(height: 10),
@@ -325,7 +325,7 @@ class _OnboardingState extends State<Onboarding> {
           onChanged: (p) => _choose(app, p),
         ),
         const SizedBox(height: 14),
-        _Footnote(icon: AppIcons.info, color: Palette.fgFaint, text: l.switchServicesLater),
+        _Footnote(icon: TaigaIcons.info, color: Palette.fgFaint, text: l.switchServicesLater),
       ],
     );
   }
@@ -339,7 +339,7 @@ class _OnboardingState extends State<Onboarding> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _Mark(icon: AppIcons.key, color: Palette.success),
+        const _Mark(icon: TaigaIcons.key, color: Palette.success),
         const SizedBox(height: 18),
         Text(l.connectService(provider.label), style: displayType(26)),
         const SizedBox(height: 10),
@@ -363,7 +363,7 @@ class _OnboardingState extends State<Onboarding> {
             controller: _token,
             focusNode: _tokenFocus,
             hint: l.pasteToken(token),
-            icon: AppIcons.key,
+            icon: TaigaIcons.key,
             semanticLabel: '${provider.label} $token',
             height: Ctl.xl,
             obscureText: true,
@@ -379,14 +379,14 @@ class _OnboardingState extends State<Onboarding> {
           children: [
             Opacity(
               opacity: _error == null ? 1 : 0,
-              child: _Footnote(icon: AppIcons.lock, color: Palette.fgFaint, text: l.keptInKeyring(provider.label)),
+              child: _Footnote(icon: TaigaIcons.lock, color: Palette.fgFaint, text: l.keptInKeyring(provider.label)),
             ),
             Opacity(
               opacity: _error == null ? 0 : 1,
               child: Semantics(
                 liveRegion: true,
                 child: _Footnote(
-                  icon: AppIcons.triangleAlert,
+                  icon: TaigaIcons.triangleAlert,
                   color: Palette.danger,
                   // The longest message holds the slot open while there's no error.
                   text: _error ?? _connectError(l, const PlaybackError(PlaybackErrorKind.auth), provider),
@@ -418,13 +418,13 @@ class _Welcome extends StatelessWidget {
         const SizedBox(height: 10),
         Text(l.welcomeBody, style: ui(Fs.lg, color: Palette.fgMuted, height: 1.5)),
         const SizedBox(height: 26),
-        _Feature(icon: AppIcons.compass, title: l.tabDiscover, text: l.featureDiscover),
+        _Feature(icon: TaigaIcons.compass, title: l.tabDiscover, text: l.featureDiscover),
         const SizedBox(height: 18),
-        _Feature(icon: AppIcons.libraryBig, title: l.featureTrackTitle, text: l.featureTrack),
+        _Feature(icon: TaigaIcons.libraryBig, title: l.featureTrackTitle, text: l.featureTrack),
         const SizedBox(height: 18),
-        _Feature(icon: AppIcons.play, title: l.featurePlayTitle, text: l.featurePlay),
+        _Feature(icon: TaigaIcons.play, title: l.featurePlayTitle, text: l.featurePlay),
         const SizedBox(height: 18),
-        _Feature(icon: AppIcons.puzzle, title: l.tabAddons, text: l.featureAddons),
+        _Feature(icon: TaigaIcons.puzzle, title: l.tabAddons, text: l.featureAddons),
       ],
     );
   }
@@ -447,7 +447,7 @@ class _Done extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _Mark(icon: AppIcons.check, color: Palette.success),
+        const _Mark(icon: TaigaIcons.check, color: Palette.success),
         const SizedBox(height: 18),
         Text(l.allSet, style: displayType(30)),
         const SizedBox(height: 10),
@@ -470,7 +470,7 @@ class _Done extends StatelessWidget {
         if (issue != null)
           _Note(
             color: Palette.warning,
-            icon: AppIcons.triangleAlert,
+            icon: TaigaIcons.triangleAlert,
             text: l.streamsWontPlay(debridProblem(l, issue, app.debrid.provider)),
             link: issue.kind == PlaybackErrorKind.noPremium ? l.renewPremium : null,
             onLink: () => openExternal(context, app.debrid.provider.premiumPage),
@@ -478,7 +478,7 @@ class _Done extends StatelessWidget {
         else
           _Note(
             color: Palette.success,
-            icon: AppIcons.bolt,
+            icon: TaigaIcons.bolt,
             text: expiry == null ? l.premiumActive : l.premiumUntil(formatDate(l, expiry)),
           ),
         if (!compact) ...[
@@ -599,7 +599,7 @@ class _Connected extends StatelessWidget {
       decoration: const Skin(color: Palette.field, shadows: Shadows.field, radius: Radii.md),
       child: Row(
         children: [
-          const Icon(AppIcons.circleCheck, size: 16, color: Palette.success),
+          const Icon(TaigaIcons.circleCheck, size: 16, color: Palette.success),
           const SizedBox(width: 8),
           Expanded(
             child: Text(context.l10n.connectedAs(name), maxLines: 1, overflow: TextOverflow.ellipsis, style: ui(Fs.body)),

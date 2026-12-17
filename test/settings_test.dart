@@ -12,7 +12,7 @@ import 'package:maku/pages/addons.dart';
 import 'package:maku/pages/settings/settings.dart' show searchSettings, settingsIndex;
 import 'package:maku/shell/shell.dart';
 import 'package:maku/core/state.dart';
-import 'package:maku/ui/ui.dart' show AppIcons, Btn, DialogClose, Field, IconBtn, NavItem, Pressable, SearchField;
+import 'package:maku/ui/ui.dart' show TaigaIcons, Btn, DialogClose, Field, IconBtn, NavItem, Pressable, SearchField;
 import 'package:maku/widgets/debrid.dart';
 import 'package:maku/widgets/settings_form.dart';
 
@@ -107,7 +107,7 @@ void main() {
     // The empty Installed tab points at the Official list.
     expect(find.text('Browse official add-ons'), findsOneWidget);
 
-    await tester.tap(find.byWidgetPredicate((w) => w is IconBtn && w.icon == AppIcons.arrowLeft));
+    await tester.tap(find.byWidgetPredicate((w) => w is IconBtn && w.icon == TaigaIcons.arrowLeft));
     await settle(tester);
     expect(shell.tab, AppTab.library, reason: 'back to where Add-ons was opened from');
     expect(shell.settingsOpen, isTrue);
@@ -151,7 +151,7 @@ void main() {
   testWidgets('Narrow, sections push over the list, and back returns to it', (tester) async {
     final shell = await boot(tester, testState(), size: const Size(390, 844));
     // The title bar's Settings button.
-    await tester.tap(find.byWidgetPredicate((w) => w is IconBtn && w.icon == AppIcons.settings));
+    await tester.tap(find.byWidgetPredicate((w) => w is IconBtn && w.icon == TaigaIcons.settings));
     await settle(tester);
     expect(shell.settingsOpen, isTrue);
     await tester.tap(find.text('About').last);
@@ -388,14 +388,14 @@ void main() {
     final shell = await boot(tester, state);
     shell.openSetting('audioDelay');
     await settle(tester);
-    await tester.tap(find.descendant(of: find.byType(FormStepper), matching: find.byIcon(AppIcons.plus)));
+    await tester.tap(find.descendant(of: find.byType(FormStepper), matching: find.byIcon(TaigaIcons.plus)));
     await settle(tester);
-    await tester.tap(find.descendant(of: find.byType(FormStepper), matching: find.byIcon(AppIcons.plus)));
+    await tester.tap(find.descendant(of: find.byType(FormStepper), matching: find.byIcon(TaigaIcons.plus)));
     await settle(tester);
     expect(state.audioDelayMs, 100);
     expect(find.text('+100 ms'), findsOneWidget);
     for (var i = 0; i < 3; i++) {
-      await tester.tap(find.descendant(of: find.byType(FormStepper), matching: find.byIcon(AppIcons.minus)));
+      await tester.tap(find.descendant(of: find.byType(FormStepper), matching: find.byIcon(TaigaIcons.minus)));
       await settle(tester);
     }
     expect(find.text('−50 ms'), findsOneWidget);

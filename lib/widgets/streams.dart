@@ -124,7 +124,7 @@ class QualityMark extends StatelessWidget {
         radius: Radii.md,
       ),
       child: s.isExternal || quality == null
-          ? Icon(s.isExternal ? AppIcons.externalLink : AppIcons.film, size: 16, color: Palette.fgFaint)
+          ? Icon(s.isExternal ? TaigaIcons.externalLink : TaigaIcons.film, size: 16, color: Palette.fgFaint)
           : Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -252,7 +252,7 @@ class _PlayPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(AppIcons.play, size: 12, color: Palette.onPrimary),
+          const Icon(TaigaIcons.play, size: 12, color: Palette.onPrimary),
           const SizedBox(width: 6),
           Text(
             label,
@@ -414,7 +414,7 @@ class LowerQualityCell extends StatelessWidget {
             children: [
               SizedBox(
                 width: QualityMark.width,
-                child: Center(child: Icon(AppIcons.layers, size: 18, color: Palette.fgFaint)),
+                child: Center(child: Icon(TaigaIcons.layers, size: 18, color: Palette.fgFaint)),
               ),
               const SizedBox(width: _kGap),
               Expanded(
@@ -431,7 +431,7 @@ class LowerQualityCell extends StatelessWidget {
                 turns: open ? .25 : 0,
                 duration: context.motionSlow,
                 curve: Motion.ease,
-                child: Icon(AppIcons.chevronRight, size: 14, color: hovered ? Palette.fg : Palette.fgMuted),
+                child: Icon(TaigaIcons.chevronRight, size: 14, color: hovered ? Palette.fg : Palette.fgMuted),
               ),
               const SizedBox(width: 8),
             ],
@@ -510,7 +510,7 @@ class StreamRow extends StatelessWidget {
               alignment: PlaceholderAlignment.middle,
               child: Padding(
                 padding: EdgeInsets.only(right: 4),
-                child: Icon(AppIcons.bolt, size: 11, color: Palette.success),
+                child: Icon(TaigaIcons.bolt, size: 11, color: Palette.success),
               ),
             ),
           ] else if (seeds != null)
@@ -643,7 +643,7 @@ class _Availability extends StatelessWidget {
     final seeds = s.seeders;
     final l = context.l10n;
     final (Widget? mark, String text) = switch (s) {
-      _ when s.cached => (const Icon(AppIcons.bolt, size: 12, color: Palette.success), l.instant),
+      _ when s.cached => (const Icon(TaigaIcons.bolt, size: 12, color: Palette.success), l.instant),
       _ when s.debrid != null => (null, l.notCached),
       _ when seeds != null => (
         Container(
@@ -738,7 +738,7 @@ class StreamDetails extends StatelessWidget {
             children: [
               const Padding(
                 padding: EdgeInsets.only(top: 1),
-                child: Icon(AppIcons.triangleAlert, size: 14, color: Palette.warning),
+                child: Icon(TaigaIcons.triangleAlert, size: 14, color: Palette.warning),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -801,29 +801,29 @@ class StreamDetails extends StatelessWidget {
               if (onPlay != null)
                 Btn(
                   s.isExternal ? l.openLink : l.play,
-                  icon: s.isExternal ? AppIcons.externalLink : AppIcons.play,
+                  icon: s.isExternal ? TaigaIcons.externalLink : TaigaIcons.play,
                   size: BtnSize.sm,
                   onTap: onPlay,
                 ),
               if (external case final choice?)
                 Btn(
                   openInLabel(l, choice.player),
-                  icon: AppIcons.externalLink,
+                  icon: TaigaIcons.externalLink,
                   size: BtnSize.sm,
                   kind: BtnKind.ghost,
                   onTap: () => onExternal!(choice.player),
                 ),
-              if (onDownload != null) Btn(l.download, icon: AppIcons.download, size: BtnSize.sm, kind: BtnKind.ghost, onTap: onDownload),
+              if (onDownload != null) Btn(l.download, icon: TaigaIcons.download, size: BtnSize.sm, kind: BtnKind.ghost, onTap: onDownload),
               if (s.magnet != null)
                 Btn(
                   l.copyMagnetLink,
-                  icon: AppIcons.magnet,
+                  icon: TaigaIcons.magnet,
                   size: BtnSize.sm,
                   kind: BtnKind.ghost,
                   onTap: () => copy(s.magnet!, l.magnetLink),
                 ),
               if (s.debrid == null && s.url != null)
-                Btn(l.copyStreamUrl, icon: AppIcons.link, size: BtnSize.sm, kind: BtnKind.ghost, onTap: () => copy(s.url!, l.streamUrl)),
+                Btn(l.copyStreamUrl, icon: TaigaIcons.link, size: BtnSize.sm, kind: BtnKind.ghost, onTap: () => copy(s.url!, l.streamUrl)),
             ],
           ),
         ],
@@ -851,7 +851,7 @@ class _ReleaseName extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        IconBtn(AppIcons.copy, hint: context.l10n.copyReleaseName, size: Ctl.sm, iconSize: 14, onTap: onCopy),
+        IconBtn(TaigaIcons.copy, hint: context.l10n.copyReleaseName, size: Ctl.sm, iconSize: 14, onTap: onCopy),
       ],
     ),
   );
@@ -885,7 +885,7 @@ class _InfoButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconBtn(
-    AppIcons.info,
+    TaigaIcons.info,
     hint: expanded ? context.l10n.hideDetails : context.l10n.details,
     size: Ctl.md,
     iconSize: 17,
@@ -912,7 +912,7 @@ class _PlayDot extends StatelessWidget {
     decoration: BoxDecoration(color: lit ? Palette.primary : Palette.control, shape: BoxShape.circle),
     // Phosphor's play glyph already sits right of its box centre, which centres
     // the triangle's mass; extra nudging pushes it off.
-    child: Icon(external ? AppIcons.externalLink : AppIcons.play, size: 12, color: lit ? Palette.onPrimary : Palette.fgMuted),
+    child: Icon(external ? TaigaIcons.externalLink : TaigaIcons.play, size: 12, color: lit ? Palette.onPrimary : Palette.fgMuted),
   );
 }
 
@@ -923,7 +923,7 @@ class _DvWarning extends StatelessWidget {
   @override
   Widget build(BuildContext context) => HoverHint(
     message: context.l10n.dvWarning,
-    child: Icon(AppIcons.triangleAlert, size: size, color: Palette.warning),
+    child: Icon(TaigaIcons.triangleAlert, size: size, color: Palette.warning),
   );
 }
 
@@ -958,15 +958,15 @@ class _StreamMenu extends StatelessWidget {
     return ContextMenu(
       width: 240,
       items: (close) => [
-        menuAction(s.isExternal ? l.openLink : l.play, close, onPlay, icon: s.isExternal ? AppIcons.externalLink : AppIcons.play),
-        menuAction(expanded ? l.hideDetailsMenu : l.showDetailsMenu, close, onDetails, icon: AppIcons.info),
+        menuAction(s.isExternal ? l.openLink : l.play, close, onPlay, icon: s.isExternal ? TaigaIcons.externalLink : TaigaIcons.play),
+        menuAction(expanded ? l.hideDetailsMenu : l.showDetailsMenu, close, onDetails, icon: TaigaIcons.info),
         if (onExternal != null && s.url != null) ...externalPlayerMenuItems(l, AppScope.read(context), close, onExternal!),
-        if (onDownload != null) menuAction(l.download, close, onDownload!, icon: AppIcons.download),
+        if (onDownload != null) menuAction(l.download, close, onDownload!, icon: TaigaIcons.download),
         const MenuDivider(),
-        if (s.magnet != null) menuAction(l.copyMagnetLink, close, () => copy(s.magnet!, l.magnetLink), icon: AppIcons.magnet),
-        if (direct != null) menuAction(l.copyStreamUrl, close, () => copy(direct, l.streamUrl), icon: AppIcons.link),
-        if (s.externalUrl != null) menuAction(l.copyLinkMenu, close, () => copy(s.externalUrl!, l.link), icon: AppIcons.link),
-        menuAction(l.copyReleaseNameMenu, close, () => copy(s.release, l.releaseName), icon: AppIcons.copy),
+        if (s.magnet != null) menuAction(l.copyMagnetLink, close, () => copy(s.magnet!, l.magnetLink), icon: TaigaIcons.magnet),
+        if (direct != null) menuAction(l.copyStreamUrl, close, () => copy(direct, l.streamUrl), icon: TaigaIcons.link),
+        if (s.externalUrl != null) menuAction(l.copyLinkMenu, close, () => copy(s.externalUrl!, l.link), icon: TaigaIcons.link),
+        menuAction(l.copyReleaseNameMenu, close, () => copy(s.release, l.releaseName), icon: TaigaIcons.copy),
       ],
       child: child,
     );

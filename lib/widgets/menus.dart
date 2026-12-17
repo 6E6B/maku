@@ -52,60 +52,60 @@ List<Widget> mediaMenuItems(BuildContext context, Media m, VoidCallback close, {
         progress.progress > 0 ? (m.isSeries ? l.resumeEpisode(progress.label(l)) : l.resume) : l.playEpisode(progress.label(l)),
         close,
         () => shell.play(m, season: progress.season, episode: progress.episode, start: progress.progress),
-        icon: AppIcons.play,
+        icon: TaigaIcons.play,
       ),
       if (progress.progress > 0)
         menuAction(
           m.isSeries ? l.restartEpisode : l.playFromBeginning,
           close,
           () => shell.play(m, season: progress.season, episode: progress.episode),
-          icon: AppIcons.rotateCcw,
+          icon: TaigaIcons.rotateCcw,
         ),
     ] else
-      menuAction(l.play, close, () => shell.play(m), icon: AppIcons.play),
-    if (open) menuAction(m.isSeries ? l.goToSeries : l.goToMovie, close, () => shell.openMedia(m), icon: AppIcons.info),
+      menuAction(l.play, close, () => shell.play(m), icon: TaigaIcons.play),
+    if (open) menuAction(m.isSeries ? l.goToSeries : l.goToMovie, close, () => shell.openMedia(m), icon: TaigaIcons.info),
     if (!m.isSeries) ...downloadMenuItems(context, m, close),
     const MenuDivider(),
     menuAction(
       saved ? l.removeFromWatchlistMenu : l.addToWatchlistMenu,
       close,
       () => toggleWatchlist(context, m),
-      icon: saved ? AppIcons.bookmarkCheck : AppIcons.bookmarkPlus,
+      icon: saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmarkPlus,
     ),
     menuAction(
       watched ? l.markAsUnwatchedMenu : l.markAsWatchedMenu,
       close,
       () => toggleWatched(context, m),
-      icon: watched ? AppIcons.circle : AppIcons.circleCheck,
+      icon: watched ? TaigaIcons.circle : TaigaIcons.circleCheck,
     ),
     menuAction(app.notInterested.contains(m.id) ? l.showInRecommendations : l.notInterested, close, () {
       app.update(() {
         if (!app.notInterested.remove(m.id)) app.notInterested.add(m.id);
       });
-    }, icon: AppIcons.x),
+    }, icon: TaigaIcons.x),
     if (app.progressFor(m.id) != null)
       menuAction(l.removeFromContinueWatchingMenu, close, () {
         app.update(() => app.continueWatching.removeWhere((e) => e.mediaId == m.id));
         toast(context, l.removedFromContinueWatching, description: m.title);
-      }, icon: AppIcons.x),
+      }, icon: TaigaIcons.x),
     if (m.trailers.isNotEmpty || genre.isNotEmpty) ...[
       const MenuDivider(),
       if (m.trailers.isNotEmpty)
-        menuAction(l.watchTrailerMenu, close, () => openExternal(context, youtubeUrl(m.trailers.first)), icon: AppIcons.clapperboard),
+        menuAction(l.watchTrailerMenu, close, () => openExternal(context, youtubeUrl(m.trailers.first)), icon: TaigaIcons.clapperboard),
       if (genre.isNotEmpty)
         menuAction(l.moreLike(genre, m.isAnime ? 'anime' : (m.isSeries ? 'series' : 'movies')), close, () {
           app.browseLike(m, genre);
           shell.goTo(AppTab.discover);
-        }, icon: AppIcons.compass),
+        }, icon: TaigaIcons.compass),
     ],
     const MenuDivider(),
-    if (kitsuPage(m) case final page?) menuAction(l.openOnKitsu, close, () => openExternal(context, page), icon: AppIcons.externalLink),
-    if (m.imdbId case final imdb?) menuAction(l.openOnImdb, close, () => openExternal(context, imdbUrl(imdb)), icon: AppIcons.externalLink),
+    if (kitsuPage(m) case final page?) menuAction(l.openOnKitsu, close, () => openExternal(context, page), icon: TaigaIcons.externalLink),
+    if (m.imdbId case final imdb?) menuAction(l.openOnImdb, close, () => openExternal(context, imdbUrl(imdb)), icon: TaigaIcons.externalLink),
     if (kitsuPage(m) ?? (m.imdbId == null ? null : imdbUrl(m.imdbId!)) case final link?)
       menuAction(l.copyLinkMenu, close, () {
         copyText(link);
         toast(context, l.linkCopied, description: m.title);
-      }, icon: AppIcons.link),
+      }, icon: TaigaIcons.link),
   ];
 }
 
@@ -152,30 +152,30 @@ List<Widget> episodeMenuItems(
         p > 0 ? l.resumeEpisode(code) : l.playEpisode(code),
         close,
         () => shell.play(m, season: e.season, episode: e.number, start: p),
-        icon: AppIcons.play,
+        icon: TaigaIcons.play,
       ),
       if (p > 0)
         menuAction(
           l.restartEpisode,
           close,
           () => shell.play(m, season: e.season, episode: e.number),
-          icon: AppIcons.rotateCcw,
+          icon: TaigaIcons.rotateCcw,
         ),
-      if (onStreams != null) menuAction(l.chooseStreamMenu, close, onStreams, icon: AppIcons.listVideo),
+      if (onStreams != null) menuAction(l.chooseStreamMenu, close, onStreams, icon: TaigaIcons.listVideo),
       ...downloadMenuItems(context, m, close, episode: e),
     ],
     if (!aired)
       menuAction(app.reminders.contains(e.id) ? l.cancelReminder : l.remindMe, close, () {
         app.toggleReminder(m, e);
-      }, icon: AppIcons.bell),
-    if (open) menuAction(l.goToTitle(m.title), close, () => shell.openMedia(m), icon: AppIcons.info),
+      }, icon: TaigaIcons.bell),
+    if (open) menuAction(l.goToTitle(m.title), close, () => shell.openMedia(m), icon: TaigaIcons.info),
     if (aired) ...[
       const MenuDivider(),
       menuAction(
         watched ? l.markAsUnwatchedMenu : l.markAsWatchedMenu,
         close,
         () => app.setEpisodeWatched(e, !watched, media: m),
-        icon: watched ? AppIcons.circle : AppIcons.circleCheck,
+        icon: watched ? TaigaIcons.circle : TaigaIcons.circleCheck,
       ),
       if (earlier.isNotEmpty)
         menuAction(l.markWatchedUpToHere, close, () {
@@ -183,7 +183,7 @@ List<Widget> episodeMenuItems(
             app.setEpisodeWatched(x, true, media: m);
           }
           toast(context, l.markedUpTo(code), description: m.title);
-        }, icon: AppIcons.checkCheck),
+        }, icon: TaigaIcons.checkCheck),
     ],
   ];
 }

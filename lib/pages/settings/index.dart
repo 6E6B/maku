@@ -3,12 +3,12 @@ part of 'settings.dart';
 
 /// The sections of Settings, in sidebar order.
 enum SettingsTab {
-  general(AppIcons.settings),
-  playback(AppIcons.playCircle),
-  subtitles(AppIcons.captions),
-  sources(AppIcons.plugsConnected),
-  library(AppIcons.libraryBig),
-  about(AppIcons.info);
+  general(TaigaIcons.settings),
+  playback(TaigaIcons.playCircle),
+  subtitles(TaigaIcons.captions),
+  sources(TaigaIcons.plugsConnected),
+  library(TaigaIcons.libraryBig),
+  about(TaigaIcons.info);
 
   const SettingsTab(this.icon);
   final IconData icon;

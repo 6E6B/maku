@@ -171,7 +171,7 @@ class DialogClose extends StatelessWidget {
       width: Ctl.sm,
       height: Ctl.sm,
       decoration: BoxDecoration(color: hovered ? Palette.hover : const Color(0x00FFFFFF), borderRadius: BorderRadius.circular(Radii.sm)),
-      child: Icon(AppIcons.x, size: 14, color: hovered ? Palette.fg : Palette.fgMuted),
+      child: Icon(TaigaIcons.x, size: 14, color: hovered ? Palette.fg : Palette.fgMuted),
     ),
   );
 }

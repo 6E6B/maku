@@ -72,7 +72,7 @@ class Sidebar extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  NavItem(icon: AppIcons.search, label: context.l10n.search, shortcut: 'Ctrl K', onTap: onSearch),
+                  NavItem(icon: TaigaIcons.search, label: context.l10n.search, shortcut: 'Ctrl K', onTap: onSearch),
                   for (final (title, tabs) in [(context.l10n.browse, AppTab.primary)]) ...[
                     const SizedBox(height: 12),
                     _GroupLabel(title),
@@ -88,7 +88,7 @@ class Sidebar extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
               child: NavItem(
-                icon: AppIcons.settings,
+                icon: TaigaIcons.settings,
                 label: context.l10n.settings,
                 active: settingsActive,
                 shortcut: 'Ctrl ,',

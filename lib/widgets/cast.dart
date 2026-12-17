@@ -11,9 +11,9 @@ import '../ui/ui.dart';
 import '../l10n/l10n.dart';
 
 IconData castProtocolIcon(CastProtocol protocol) => switch (protocol) {
-  CastProtocol.chromecast => AppIcons.cast,
-  CastProtocol.dlna => AppIcons.tv,
-  CastProtocol.airplay => AppIcons.airplay,
+  CastProtocol.chromecast => TaigaIcons.cast,
+  CastProtocol.dlna => TaigaIcons.tv,
+  CastProtocol.airplay => TaigaIcons.airplay,
 };
 
 /// Lists the TVs on the network; picking one connects to it. With a
@@ -88,9 +88,9 @@ class _CastPicker extends StatelessWidget {
                 leading: Icon(castProtocolIcon(d.protocol), size: 20, color: d.key == current?.key ? Palette.accent : Palette.fgMuted),
                 selected: d.key == current?.key,
                 meta: d.key == current?.key
-                    ? (cast.connecting ? const Spinner(size: 14) : const Icon(AppIcons.check, size: 16, color: Palette.accent))
+                    ? (cast.connecting ? const Spinner(size: 14) : const Icon(TaigaIcons.check, size: 16, color: Palette.accent))
                     : d.requiresPassword
-                    ? const Icon(AppIcons.lock, size: 14, color: Palette.fgMuted)
+                    ? const Icon(TaigaIcons.lock, size: 14, color: Palette.fgMuted)
                     : null,
                 onTap: () async {
                   if (d.key == current?.key && cast.connected) return;
@@ -105,7 +105,7 @@ class _CastPicker extends StatelessWidget {
               children: [
                 Btn(
                   cast.scanning ? context.l10n.searchingEllipsis : context.l10n.searchAgain,
-                  icon: AppIcons.rotateCw,
+                  icon: TaigaIcons.rotateCw,
                   kind: BtnKind.ghost,
                   onTap: cast.scanning ? null : () => unawaited(cast.scan()),
                 ),
@@ -156,7 +156,7 @@ class CastButton extends StatelessWidget {
         final hint = device == null
             ? context.l10n.cast
             : (cast.connecting ? context.l10n.connectingTo(device.name) : context.l10n.castingTo(device.name));
-        return builder(context, device == null ? AppIcons.cast : AppIcons.castOn, hint, () => unawaited(showCastPicker(context)));
+        return builder(context, device == null ? TaigaIcons.cast : TaigaIcons.castOn, hint, () => unawaited(showCastPicker(context)));
       },
     );
   }

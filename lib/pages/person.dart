@@ -38,15 +38,15 @@ List<Widget> personMenu(BuildContext context, String name, VoidCallback close, {
     context.l10n.viewPerson(name.split(' ').first),
     close,
     () => Shell.of(context).openPerson(name, role: role, photo: photo),
-    icon: AppIcons.users,
+    icon: TaigaIcons.users,
   ),
-  menuAction(context.l10n.searchInMaku, close, () => Shell.of(context).openPalette(initial: name), icon: AppIcons.search),
-  menuAction(context.l10n.searchOnImdb, close, () => openExternal(context, imdbPersonSearch(name)), icon: AppIcons.externalLink),
+  menuAction(context.l10n.searchInMaku, close, () => Shell.of(context).openPalette(initial: name), icon: TaigaIcons.search),
+  menuAction(context.l10n.searchOnImdb, close, () => openExternal(context, imdbPersonSearch(name)), icon: TaigaIcons.externalLink),
   const MenuDivider(),
   menuAction(context.l10n.copyName, close, () {
     copyText(name);
     toast(context, context.l10n.nameCopied, description: name);
-  }, icon: AppIcons.copy),
+  }, icon: TaigaIcons.copy),
 ];
 
 /// A round headshot. Initials (or a spinner, while [loading]) until the
@@ -192,7 +192,7 @@ class _PersonPageState extends State<PersonPage> {
             if (all == null) return const SliverToBoxAdapter(child: LoadingNote());
             if (all.isEmpty) {
               return SliverToBoxAdapter(
-                child: EmptyState(icon: AppIcons.film, title: context.l10n.nothingFound, body: context.l10n.noTitlesForPerson),
+                child: EmptyState(icon: TaigaIcons.film, title: context.l10n.nothingFound, body: context.l10n.noTitlesForPerson),
               );
             }
             final movies = all.where((m) => !m.isSeries).toList();

@@ -252,7 +252,7 @@ class _Header extends StatelessWidget {
       final kinds = Segmented<_Tab>(
         values: _Tab.values,
         labels: [l.movies, l.series, l.anime],
-        icons: const [AppIcons.film, AppIcons.tv, AppIcons.sparkles],
+        icons: const [TaigaIcons.film, TaigaIcons.tv, TaigaIcons.sparkles],
         selected: tab,
         semanticLabel: l.type,
         onChanged: onTab,
@@ -401,7 +401,7 @@ class _FilterBarState extends State<_FilterBar> with ScrollEdges {
                   right: start ? null : arrowInset,
                   child: Center(
                     child: IconBtn(
-                      start ? AppIcons.chevronLeft : AppIcons.chevronRight,
+                      start ? TaigaIcons.chevronLeft : TaigaIcons.chevronRight,
                       size: Ctl.md,
                       iconSize: 14,
                       kind: BtnKind.secondary,

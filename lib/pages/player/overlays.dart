@@ -107,7 +107,7 @@ class _NextUp extends StatelessWidget {
                             shadows: [Sh(y: 1, blur: 4, color: Color(0x66000000))],
                             circle: true,
                           ),
-                          child: const Icon(AppIcons.play, size: 14, color: Palette.onPrimary),
+                          child: const Icon(TaigaIcons.play, size: 14, color: Palette.onPrimary),
                         ),
                       ),
                     ),

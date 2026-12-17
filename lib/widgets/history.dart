@@ -180,7 +180,7 @@ class _WatchHistoryState extends State<WatchHistory> {
         padding: EdgeInsets.symmetric(horizontal: layout.gutter),
         sliver: SliverToBoxAdapter(
           child: EmptyState(
-            icon: AppIcons.history,
+            icon: TaigaIcons.history,
             title: filtered ? context.l10n.noMatchingWatches : context.l10n.noWatchesYet,
             body: filtered ? context.l10n.noMatchingWatchesBody : context.l10n.noWatchesYetBody,
             action: filtered && widget.onClear != null ? Btn(context.l10n.clearFilter, onTap: widget.onClear) : null,
@@ -305,7 +305,7 @@ MenuItem _removeAction(BuildContext context, List<HistoryEvent> events, String t
     });
     toast(context, context.l10n.removedFromHistory, description: title);
   },
-  icon: AppIcons.x,
+  icon: TaigaIcons.x,
   danger: true,
 );
 
@@ -362,7 +362,7 @@ class _RunRow extends StatelessWidget {
       child: m == null
           ? DecoratedBox(
               decoration: BoxDecoration(color: Palette.control, borderRadius: BorderRadius.circular(Radii.md)),
-              child: const Icon(AppIcons.film, size: 18, color: Palette.fgFaint),
+              child: const Icon(TaigaIcons.film, size: 18, color: Palette.fgFaint),
             )
           : MediaArt(
               m,
@@ -448,11 +448,11 @@ class _RunRow extends StatelessWidget {
               AnimatedRotation(
                 turns: open ? .5 : 0,
                 duration: Motion.fast,
-                child: const Icon(AppIcons.chevronDown, size: 16, color: Palette.fgFaint),
+                child: const Icon(TaigaIcons.chevronDown, size: 16, color: Palette.fgFaint),
               ),
             ] else if (m != null) ...[
               const SizedBox(width: 10),
-              const Icon(AppIcons.chevronRight, size: 16, color: Palette.fgFaint),
+              const Icon(TaigaIcons.chevronRight, size: 16, color: Palette.fgFaint),
             ],
           ],
         ),

@@ -131,15 +131,15 @@ List<Widget> externalPlayerMenuItems(AppLocalizations l, AppState app, VoidCallb
   final players = app.externalPlayers;
   final found = players.players;
   if (found.isEmpty && !players.canAsk) return const [];
-  if (found.isEmpty) return [menuAction(openInLabel(l, null), close, () => open(null), icon: AppIcons.externalLink)];
+  if (found.isEmpty) return [menuAction(openInLabel(l, null), close, () => open(null), icon: TaigaIcons.externalLink)];
   if (found.length == 1 && !players.canAsk) {
-    return [menuAction(openInLabel(l, found.single), close, () => open(found.single), icon: AppIcons.externalLink)];
+    return [menuAction(openInLabel(l, found.single), close, () => open(found.single), icon: TaigaIcons.externalLink)];
   }
   final preferred = app.preferredExternalPlayer;
   return [
     SubMenuItem(
       l.openIn,
-      icon: AppIcons.externalLink,
+      icon: TaigaIcons.externalLink,
       width: 220,
       children: [
         for (final p in found) menuAction(p.name, close, () => open(p), selected: p == preferred),

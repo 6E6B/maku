@@ -39,7 +39,7 @@ class DownloadsPage extends StatelessWidget {
             slivers: [
               pad(
                 EmptyState(
-                  icon: AppIcons.download,
+                  icon: TaigaIcons.download,
                   title: context.l10n.noDownloadsYet,
                   body: app.debrid.configured ? context.l10n.noDownloadsYetBody : context.l10n.connectToDownload(app.debrid.provider.label),
                   action: app.debrid.configured ? null : Btn(context.l10n.openSettings, onTap: () => Shell.of(context).openSettings()),
@@ -145,7 +145,7 @@ class _SpeedCard extends StatelessWidget {
                 ),
               ),
               if (waitingForWifi)
-                Tag(l.waitingForWifi, icon: AppIcons.wifiOff, tone: TagTone.warning)
+                Tag(l.waitingForWifi, icon: TaigaIcons.wifiOff, tone: TagTone.warning)
               else
                 Text(
                   status,
@@ -269,7 +269,7 @@ class _StorageCardState extends State<_StorageCard> {
             const SizedBox(height: 10),
             Align(
               alignment: Alignment.centerLeft,
-              child: Tag(l.notEnoughSpace, icon: AppIcons.triangleAlert, tone: TagTone.warning),
+              child: Tag(l.notEnoughSpace, icon: TaigaIcons.triangleAlert, tone: TagTone.warning),
             ),
           ],
           if (done.isNotEmpty) ...[
@@ -472,7 +472,7 @@ class _DownloadRow extends StatelessWidget {
                   if (i.done)
                     Row(
                       children: [
-                        const Icon(AppIcons.circleCheck, size: 14, color: Palette.success),
+                        const Icon(TaigaIcons.circleCheck, size: 14, color: Palette.success),
                         const SizedBox(width: 6),
                         Text(
                           i.total > 0 ? formatBytes(i.total) : context.l10n.downloaded,
@@ -509,20 +509,20 @@ class _DownloadRow extends StatelessWidget {
     final goTo = i.media.isSeries ? l.goToSeries : l.goToMovie;
     final actions = <Widget>[
       if (i.done)
-        Btn(l.play, icon: AppIcons.play, size: BtnSize.sm, kind: BtnKind.secondary, onTap: play)
+        Btn(l.play, icon: TaigaIcons.play, size: BtnSize.sm, kind: BtnKind.secondary, onTap: play)
       else if (i.active)
-        IconBtn(AppIcons.pause, hint: l.pause, onTap: () => app.offline.pause(i))
+        IconBtn(TaigaIcons.pause, hint: l.pause, onTap: () => app.offline.pause(i))
       else if (failed)
-        Btn(l.tryAgainMenu, icon: AppIcons.rotateCw, size: BtnSize.sm, kind: BtnKind.secondary, onTap: () => app.offline.resume(i))
+        Btn(l.tryAgainMenu, icon: TaigaIcons.rotateCw, size: BtnSize.sm, kind: BtnKind.secondary, onTap: () => app.offline.resume(i))
       else
-        IconBtn(AppIcons.play, hint: l.resume, onTap: () => app.offline.resume(i)),
+        IconBtn(TaigaIcons.play, hint: l.resume, onTap: () => app.offline.resume(i)),
       if (i.done)
         MoreMenu(
           hint: l.more,
           items: (close) => [
             MenuItem(
               goTo,
-              icon: AppIcons.info,
+              icon: TaigaIcons.info,
               onTap: () {
                 close();
                 shell.openMedia(i.media);
@@ -531,7 +531,7 @@ class _DownloadRow extends StatelessWidget {
             const MenuDivider(),
             MenuItem(
               l.removeDownload,
-              icon: AppIcons.trash2,
+              icon: TaigaIcons.trash2,
               danger: true,
               onTap: () {
                 close();
@@ -541,7 +541,7 @@ class _DownloadRow extends StatelessWidget {
           ],
         )
       else
-        IconBtn(AppIcons.x, hint: l.cancelDownload, onTap: remove),
+        IconBtn(TaigaIcons.x, hint: l.cancelDownload, onTap: remove),
     ];
 
     return ContextMenu(
@@ -550,7 +550,7 @@ class _DownloadRow extends StatelessWidget {
         if (i.done)
           MenuItem(
             l.play,
-            icon: AppIcons.play,
+            icon: TaigaIcons.play,
             onTap: () {
               close();
               play();
@@ -558,7 +558,7 @@ class _DownloadRow extends StatelessWidget {
           ),
         MenuItem(
           goTo,
-          icon: AppIcons.info,
+          icon: TaigaIcons.info,
           onTap: () {
             close();
             shell.openMedia(i.media);

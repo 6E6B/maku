@@ -80,13 +80,13 @@ class ErrorNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final retry = onRetry == null ? null : Btn(context.l10n.tryAgain, icon: AppIcons.rotateCw, kind: BtnKind.secondary, onTap: onRetry);
+    final retry = onRetry == null ? null : Btn(context.l10n.tryAgain, icon: TaigaIcons.rotateCw, kind: BtnKind.secondary, onTap: onRetry);
     if (!compact) {
-      return EmptyState(icon: AppIcons.wifiOff, title: context.l10n.couldntLoadThis, body: '$error.', action: retry);
+      return EmptyState(icon: TaigaIcons.wifiOff, title: context.l10n.couldntLoadThis, body: '$error.', action: retry);
     }
     return Row(
       children: [
-        const Icon(AppIcons.wifiOff, size: 16, color: Palette.fgMuted),
+        const Icon(TaigaIcons.wifiOff, size: 16, color: Palette.fgMuted),
         const SizedBox(width: 10),
         Flexible(
           child: Text('$error.', style: ui(Fs.body, color: Palette.fgMuted)),

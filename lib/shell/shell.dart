@@ -28,12 +28,12 @@ import 'window.dart';
 import '../l10n/l10n.dart';
 
 enum AppTab {
-  home(AppIcons.house),
-  discover(AppIcons.compass),
-  library(AppIcons.libraryBig),
-  downloads(AppIcons.download),
-  calendar(AppIcons.calendarDays),
-  addons(AppIcons.puzzle);
+  home(TaigaIcons.house),
+  discover(TaigaIcons.compass),
+  library(TaigaIcons.libraryBig),
+  downloads(TaigaIcons.download),
+  calendar(TaigaIcons.calendarDays),
+  addons(TaigaIcons.puzzle);
 
   const AppTab(this.icon);
   final IconData icon;
@@ -468,14 +468,14 @@ class TitleBar extends StatelessWidget {
       padding: EdgeInsets.only(left: math.max(12, AppWindow.leading(AppWindow.state.value)), right: 8),
       child: Row(
         children: [
-          if (canPop) ...[IconBtn(AppIcons.arrowLeft, hint: '${context.l10n.back}  (Esc)', onTap: shell.back), const SizedBox(width: 4)],
+          if (canPop) ...[IconBtn(TaigaIcons.arrowLeft, hint: '${context.l10n.back}  (Esc)', onTap: shell.back), const SizedBox(width: 4)],
           Expanded(child: _title(active)),
           const _SearchButton(),
           const _CastSlot(),
           const _Notifications(),
           // Settings lives up here, beside the bottom bar's four tabs.
           IconBtn(
-            settingsActive ? AppIcons.filled(AppIcons.settings) : AppIcons.settings,
+            settingsActive ? TaigaIcons.filled(TaigaIcons.settings) : TaigaIcons.settings,
             hint: '${context.l10n.settings}  (${shortcutLabel('Ctrl ,')})',
             active: settingsActive,
             onTap: shell.openSettings,
@@ -507,7 +507,7 @@ class _BackSlot extends StatelessWidget {
         curve: Motion.ease,
         child: ExcludeFocus(
           excluding: !visible,
-          child: IconBtn(AppIcons.arrowLeft, hint: '${context.l10n.back}  (Esc)', onTap: visible ? onTap : null),
+          child: IconBtn(TaigaIcons.arrowLeft, hint: '${context.l10n.back}  (Esc)', onTap: visible ? onTap : null),
         ),
       ),
     ),
@@ -529,7 +529,7 @@ class _SearchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      IconBtn(AppIcons.search, hint: '${context.l10n.search}  (${shortcutLabel('Ctrl K')})', onTap: Shell.of(context).openPalette);
+      IconBtn(TaigaIcons.search, hint: '${context.l10n.search}  (${shortcutLabel('Ctrl K')})', onTap: Shell.of(context).openPalette);
 }
 
 /// New episodes of series in the library from the past week, plus episodes
@@ -629,7 +629,7 @@ class _NotificationsState extends State<_Notifications> {
           return Popover(
             alignRight: true,
             anchor: (context, toggle, open) => IconBtn(
-              AppIcons.bell,
+              TaigaIcons.bell,
               hint: unread ? l.notificationsUnread : l.notifications,
               badge: unread,
               expanded: open,
@@ -723,7 +723,7 @@ class _NotificationsState extends State<_Notifications> {
                         return [
                           MenuItem(
                             l.playEpisode(c.episode.code(l)),
-                            icon: AppIcons.play,
+                            icon: TaigaIcons.play,
                             onTap: () => done(() {
                               app.update(() => app.seenNotifications.add(c.key));
                               close();
@@ -732,7 +732,7 @@ class _NotificationsState extends State<_Notifications> {
                           ),
                           MenuItem(
                             l.goToTitle(c.media.title),
-                            icon: AppIcons.info,
+                            icon: TaigaIcons.info,
                             onTap: () => done(() {
                               app.update(() => app.seenNotifications.add(c.key));
                               close();
@@ -742,13 +742,13 @@ class _NotificationsState extends State<_Notifications> {
                           const MenuDivider(),
                           MenuItem(
                             seen ? l.markAsUnread : l.markAsRead,
-                            icon: seen ? AppIcons.circle : AppIcons.check,
+                            icon: seen ? TaigaIcons.circle : TaigaIcons.check,
                             onTap: () =>
                                 done(() => app.update(() => seen ? app.seenNotifications.remove(c.key) : app.seenNotifications.add(c.key))),
                           ),
                           MenuItem(
                             l.markEpisodeAsWatched,
-                            icon: AppIcons.circleCheck,
+                            icon: TaigaIcons.circleCheck,
                             onTap: () => done(() => app.setEpisodeWatched(c.episode, true, media: c.media)),
                           ),
                         ];
@@ -758,7 +758,7 @@ class _NotificationsState extends State<_Notifications> {
                   const MenuDivider(),
                   MenuItem(
                     l.markAllAsRead,
-                    icon: AppIcons.checkCheck,
+                    icon: TaigaIcons.checkCheck,
                     onTap: unread
                         ? () {
                             app.update(() => app.seenNotifications.addAll(notes.map((c) => c.key)));
@@ -883,7 +883,7 @@ class BottomNav extends StatelessWidget {
                           height: 26,
                           decoration: Skin(color: active ? Palette.accentSoft : const Color(0x00FFFFFF), radius: 13),
                           child: Icon(
-                            active ? AppIcons.filled(t.icon) : t.icon,
+                            active ? TaigaIcons.filled(t.icon) : t.icon,
                             size: 18,
                             color: active ? Palette.accentHover : Palette.fgMuted,
                           ),

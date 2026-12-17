@@ -321,7 +321,7 @@ class _SettingsState extends State<_Settings> {
                 rule: _scrolled,
                 centered: true,
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                leading: open ? IconBtn(AppIcons.arrowLeft, hint: context.l10n.settings, onTap: _back) : null,
+                leading: open ? IconBtn(TaigaIcons.arrowLeft, hint: context.l10n.settings, onTap: _back) : null,
                 trailing: DialogClose(onTap: _close),
               ),
               Expanded(
@@ -615,7 +615,7 @@ class _SearchResults extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 56),
         child: Column(
           children: [
-            const Icon(AppIcons.search, size: 28, color: Palette.fgFaint),
+            const Icon(TaigaIcons.search, size: 28, color: Palette.fgFaint),
             const SizedBox(height: 12),
             Text(
               l.noResultsFor(query),
@@ -728,7 +728,7 @@ class _CastingGroup extends StatelessWidget {
           FormRow(
             id: 'castDevice',
             label: _label(l, 'castDevice'),
-            leading: FormIcon(cast.connected ? AppIcons.castOn : AppIcons.cast),
+            leading: FormIcon(cast.connected ? TaigaIcons.castOn : TaigaIcons.cast),
             value: value,
             chevron: true,
             onTap: () => showCastPicker(context),

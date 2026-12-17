@@ -243,7 +243,7 @@ class _SearchFieldState extends State<SearchField> {
         controller: widget.controller,
         focusNode: _focus,
         hint: widget.hint ?? context.l10n.search,
-        icon: AppIcons.search,
+        icon: TaigaIcons.search,
         textInputAction: TextInputAction.search,
         semanticLabel: widget.semanticLabel ?? widget.hint ?? context.l10n.search,
         onChanged: widget.onChanged,
@@ -251,7 +251,7 @@ class _SearchFieldState extends State<SearchField> {
         trailing: value.text.isEmpty
             ? null
             : IconBtn(
-                AppIcons.x,
+                TaigaIcons.x,
                 hint: context.l10n.clearSearch,
                 size: 20,
                 iconSize: 12,

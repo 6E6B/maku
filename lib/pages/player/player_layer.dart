@@ -474,11 +474,11 @@ void _pip(PlayerSession session) {
 bool get _canPip => !kIsWeb && (Platform.isAndroid || AppWindow.supportsPip);
 
 List<Widget> _menu(AppLocalizations l, PlayerSession session, PlayerStatus? status, VoidCallback close) => [
-  menuAction(l.expand, close, session.expand, icon: AppIcons.expand),
-  if (_canPip) menuAction(l.pictureInPictureMenu, close, () => _pip(session), icon: AppIcons.pictureInPicture),
-  if (status?.hasNext ?? false) menuAction(l.nextEpisodeMenu, close, () => session.controls?.next(), icon: AppIcons.skipNext),
+  menuAction(l.expand, close, session.expand, icon: TaigaIcons.expand),
+  if (_canPip) menuAction(l.pictureInPictureMenu, close, () => _pip(session), icon: TaigaIcons.pictureInPicture),
+  if (status?.hasNext ?? false) menuAction(l.nextEpisodeMenu, close, () => session.controls?.next(), icon: TaigaIcons.skipNext),
   const MenuDivider(),
-  menuAction(l.stop, close, session.close, icon: AppIcons.stop),
+  menuAction(l.stop, close, session.close, icon: TaigaIcons.stop),
 ];
 
 /// How far along the video is: a hairline, or a rounded bar.
@@ -579,7 +579,7 @@ class _Transport extends StatelessWidget {
     final m = metrics;
     if (s == null || !s.ready) {
       return s?.failed ?? false
-          ? Icon(AppIcons.triangleAlert, size: m.seekGlyph, color: Palette.onMedia, shadows: Shadows.textOnFill)
+          ? Icon(TaigaIcons.triangleAlert, size: m.seekGlyph, color: Palette.onMedia, shadows: Shadows.textOnFill)
           : Spinner(size: m.seekGlyph, color: Palette.onMedia);
     }
     Widget seek(int seconds) => GlyphButton(
@@ -665,7 +665,7 @@ class _VideoControls extends StatelessWidget {
                 top: m.cornerOffset,
                 left: m.cornerOffset,
                 child: GlyphButton(
-                  icon: AppIcons.expand,
+                  icon: TaigaIcons.expand,
                   hint: leading,
                   size: m.corner,
                   iconSize: m.cornerIcon,
@@ -677,7 +677,7 @@ class _VideoControls extends StatelessWidget {
                 top: m.cornerOffset,
                 right: m.cornerOffset,
                 child: GlyphButton(
-                  icon: AppIcons.x,
+                  icon: TaigaIcons.x,
                   hint: context.l10n.stop,
                   size: m.corner,
                   iconSize: m.cornerIcon,
@@ -960,7 +960,7 @@ class _BarChrome extends StatelessWidget {
                   const SizedBox(width: 4),
                   if (status != null && status.ready)
                     IconBtn(
-                      status.playing ? AppIcons.pause : AppIcons.play,
+                      status.playing ? TaigaIcons.pause : TaigaIcons.play,
                       hint: status.playing ? context.l10n.pause : context.l10n.play,
                       size: _button,
                       iconSize: 18,
@@ -974,7 +974,7 @@ class _BarChrome extends StatelessWidget {
                       child: Center(child: Spinner(size: 16)),
                     ),
                   IconBtn(
-                    AppIcons.x,
+                    TaigaIcons.x,
                     hint: context.l10n.stop,
                     size: _button,
                     iconSize: _stopIcon,
@@ -1026,11 +1026,11 @@ class _PipChromeState extends State<_PipChrome> with _Reveal {
         child: ContextMenu(
           width: 220,
           items: (close) => [
-            menuAction(context.l10n.backToApp, close, session.expand, icon: AppIcons.expand),
+            menuAction(context.l10n.backToApp, close, session.expand, icon: TaigaIcons.expand),
             if (status?.hasNext ?? false)
-              menuAction(context.l10n.nextEpisodeMenu, close, () => session.controls?.next(), icon: AppIcons.skipNext),
+              menuAction(context.l10n.nextEpisodeMenu, close, () => session.controls?.next(), icon: TaigaIcons.skipNext),
             const MenuDivider(),
-            menuAction(context.l10n.stop, close, session.close, icon: AppIcons.stop),
+            menuAction(context.l10n.stop, close, session.close, icon: TaigaIcons.stop),
           ],
           child: Listener(
             behavior: HitTestBehavior.opaque,

@@ -187,7 +187,7 @@ class _GenreTile extends StatelessWidget {
               kind == Kind.series ? context.l10n.browseGenreSeries(genre) : context.l10n.browseGenreMovies(genre),
               close,
               () => browse(kind),
-              icon: kind == Kind.series ? AppIcons.tv : AppIcons.film,
+              icon: kind == Kind.series ? TaigaIcons.tv : TaigaIcons.film,
             ),
       ],
       child: Pressable(
@@ -527,12 +527,12 @@ class _SpotlightCopy extends StatelessWidget {
               onTap: () => shell.play(m, season: progress?.season, episode: progress?.episode, start: progress?.progress ?? 0),
             ),
             HeroAction(
-              saved ? AppIcons.bookmarkCheck : AppIcons.bookmark,
+              saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmark,
               hint: saved ? l.removeFromWatchlistAction : l.addToWatchlistAction,
               active: saved,
               onTap: () => toggleWatchlist(context, m),
             ),
-            HeroAction(AppIcons.info, hint: l.details, onTap: () => shell.openMedia(m)),
+            HeroAction(TaigaIcons.info, hint: l.details, onTap: () => shell.openMedia(m)),
           ],
         ),
       ],

@@ -143,7 +143,7 @@ class _ShelfScrollerState extends State<ShelfScroller> with ScrollEdges {
             width: 28,
             height: 28,
             decoration: Skin(color: Palette.mediaChip, overlay: state.lit ? Palette.hoverOnFill : null, circle: true),
-            child: Icon(by < 0 ? AppIcons.chevronLeft : AppIcons.chevronRight, size: 16, color: Palette.onMedia),
+            child: Icon(by < 0 ? TaigaIcons.chevronLeft : TaigaIcons.chevronRight, size: 16, color: Palette.onMedia),
           ),
         ),
       ),
