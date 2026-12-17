@@ -12,6 +12,7 @@ export 'package:taiga/taiga.dart' hide showCommandPalette;
 export 'brand.dart';
 export 'icons.dart';
 export 'list_item.dart';
+export 'scroll_shadows.dart';
 export 'text.dart';
 export 'text_link.dart';
 export 'util.dart';

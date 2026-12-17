@@ -728,33 +728,41 @@ class _Dots extends StatelessWidget {
   );
 }
 
-/// A drag strip with the window controls (Linux), laid over the blur where the title bar is.
+/// A drag strip with the window controls (Linux), laid over the blur where the
+/// title bar is. The buttons take the desktop's look and sit on its side.
 class _WindowStrip extends StatelessWidget {
   const _WindowStrip();
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<WindowState>(
-    valueListenable: AppWindow.state,
-    builder: (context, win, _) => Stack(
-      children: [
-        Positioned.fill(child: WindowDragArea(window: AppWindow.adapter)),
-        // macOS draws its own traffic lights over the strip.
-        if (AppWindow.custom && !win.fullscreen)
-          Positioned(
-            top: 0,
-            bottom: 0,
-            right: 6,
-            child: Center(
-              child: WindowControls(
-                onMinimize: AppWindow.minimize,
-                onMaximize: AppWindow.toggleMaximize,
-                onClose: AppWindow.close,
-                maximized: win.maximized,
-                active: win.active,
-              ),
-            ),
+  Widget build(BuildContext context) {
+    final window = AppWindow.adapter;
+    // macOS draws its own traffic lights over the strip.
+    if (window == null || !AppWindow.custom) return WindowDragArea(window: window);
+    return ValueListenableBuilder<WindowStatus>(
+      valueListenable: window.status,
+      builder: (context, status, _) {
+        final chrome = status.chrome;
+        Widget controls(List<WindowButton> buttons) => Center(
+          child: WindowControls(
+            onMinimize: window.minimize,
+            onMaximize: window.toggleMaximize,
+            onClose: window.close,
+            maximized: status.maximized,
+            active: status.active,
+            chrome: chrome,
+            buttons: buttons,
           ),
-      ],
-    ),
-  );
+        );
+        return Stack(
+          children: [
+            Positioned.fill(child: WindowDragArea(window: window)),
+            if (chrome.layout.leading.isNotEmpty)
+              Positioned(top: 0, bottom: 0, left: chrome.edgeInset, child: controls(chrome.layout.leading)),
+            if (chrome.layout.trailing.isNotEmpty)
+              Positioned(top: 0, bottom: 0, right: chrome.edgeInset, child: controls(chrome.layout.trailing)),
+          ],
+        );
+      },
+    );
+  }
 }

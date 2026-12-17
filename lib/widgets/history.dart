@@ -119,12 +119,12 @@ String _seasons(AppLocalizations l, List<int> s) {
   return contiguous ? l.seasonRange(named.first, named.last) : l.seasonList(named.join(', '));
 }
 
-/// The watch log as a timeline: a heading per day over an inset group of
-/// rows. Binges fold into one row that opens to list their episodes.
+/// The watch log as a timeline: a [SectionHeader] per day over [ListItem]
+/// rows, like the other Library shelves. Binges fold into one row that opens
+/// to list their episodes.
 ///
-/// It's one flat lazy list (each row draws its own slice of the group's box),
-/// so a series marked watched all at once opens without building hundreds of
-/// rows up front.
+/// It's one flat lazy list, so a series marked watched all at once opens
+/// without building hundreds of rows up front.
 class WatchHistory extends StatefulWidget {
   const WatchHistory({required this.query, this.kind, this.onClear, super.key});
   final String query;
@@ -146,9 +146,9 @@ class _DayItem extends _Item {
 }
 
 class _RunItem extends _Item {
-  _RunItem(this.run, {required this.top, required this.bottom, required this.open});
+  _RunItem(this.run, {required this.first, required this.open});
   final HistoryRun run;
-  final bool top, bottom, open;
+  final bool first, open;
 }
 
 class _SeasonItem extends _Item {
@@ -157,10 +157,9 @@ class _SeasonItem extends _Item {
 }
 
 class _EpisodeItem extends _Item {
-  _EpisodeItem(this.run, this.event, {required this.bottom, required this.divider});
+  _EpisodeItem(this.run, this.event);
   final HistoryRun run;
   final HistoryEvent event;
-  final bool bottom, divider;
 }
 
 class _WatchHistoryState extends State<WatchHistory> {
@@ -193,101 +192,47 @@ class _WatchHistoryState extends State<WatchHistory> {
     for (final (d, day) in days.indexed) {
       items.add(_DayItem(day, first: d == 0));
       for (final (r, run) in day.runs.indexed) {
-        final last = r == day.runs.length - 1;
         final open = run.expandable && _open.contains(run.id);
-        items.add(_RunItem(run, top: r == 0, bottom: last && !open, open: open));
+        items.add(_RunItem(run, first: r == 0, open: open));
         if (!open) continue;
         final labelled = run.seasons.length > 1;
         for (final (i, e) in run.episodes.indexed) {
-          final newSeason = labelled && (i == 0 || run.episodes[i - 1].season != e.season);
-          if (newSeason) items.add(_SeasonItem(e.season!));
-          items.add(_EpisodeItem(run, e, bottom: last && i == run.episodes.length - 1, divider: !newSeason));
+          if (labelled && (i == 0 || run.episodes[i - 1].season != e.season)) items.add(_SeasonItem(e.season!));
+          items.add(_EpisodeItem(run, e));
         }
       }
     }
 
     final thumb = layout.compact ? 64.0 : 96.0;
+    // Episodes sit under their binge's title: the row's inset, art and gap.
+    final indent = thumb + 10;
+    // Rows inset by ListItem's hover padding so their text lines up with the gutter.
     return SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: layout.gutter),
+      padding: EdgeInsets.symmetric(horizontal: layout.gutter - 8),
       sliver: SliverList.builder(
         itemCount: items.length,
         itemBuilder: (context, i) => switch (items[i]) {
-          _DayItem(:final day, :final first) => _DayHeader(day, first: first),
-          final _RunItem item => _Slice(
-            top: item.top,
-            bottom: item.bottom,
-            divider: item.top ? null : 12,
+          _DayItem(:final day, :final first) => Padding(
+            padding: EdgeInsets.fromLTRB(8, first ? 0 : 22, 8, 8),
+            child: SectionHeader(historyDayLabel(context.l10n, day.day, DateTime.now()), count: day.runs.length),
+          ),
+          final _RunItem item => Padding(
+            padding: EdgeInsets.only(top: item.first ? 0 : 4),
             child: _RunRow(item.run, thumb: thumb, open: item.open, onToggle: () => _toggle(item.run)),
           ),
-          _SeasonItem(:final season) => _Slice(
-            divider: 12 + thumb + 14,
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(12 + thumb + 14, 14, 12, 4),
-              child: Text(
-                seasonLabel(context.l10n, season),
-                style: ui(Fs.meta, weight: FontWeight.w600, color: Palette.fgMuted),
-              ),
+          _SeasonItem(:final season) => Padding(
+            padding: EdgeInsets.fromLTRB(indent + 8, 10, 8, 4),
+            child: Text(
+              seasonLabel(context.l10n, season),
+              style: ui(Fs.meta, weight: FontWeight.w600, color: Palette.fgMuted),
             ),
           ),
-          final _EpisodeItem item => _Slice(
-            bottom: item.bottom,
-            divider: item.divider ? 12 + thumb + 14 : null,
-            child: _EpisodeRow(item.run, item.event, indent: 12 + thumb + 14),
+          final _EpisodeItem item => Padding(
+            padding: EdgeInsets.only(left: indent),
+            child: _EpisodeRow(item.run, item.event),
           ),
         },
       ),
-    );
-  }
-}
-
-/// "Today", "Yesterday", "Wednesday", then dates, over the day's group.
-class _DayHeader extends StatelessWidget {
-  const _DayHeader(this.day, {required this.first});
-  final HistoryDay day;
-  final bool first;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(top: first ? 0 : 28, bottom: 8),
-    child: Semantics(
-      header: true,
-      child: Text(historyDayLabel(context.l10n, day.day, DateTime.now()), style: ui(Fs.section, weight: FontWeight.w600)),
-    ),
-  );
-}
-
-/// One slice of a day's inset group. Each list item paints its own part of the
-/// box (rounded at the group's top and bottom, with a hairline ring) so the
-/// list stays lazy. [divider] is the hairline's left inset above the row.
-class _Slice extends StatelessWidget {
-  const _Slice({required this.child, this.top = false, this.bottom = false, this.divider});
-  final Widget child;
-  final bool top, bottom;
-  final double? divider;
-
-  @override
-  Widget build(BuildContext context) {
-    const r = Radii.lg;
-    final outer = BorderRadius.vertical(top: Radius.circular(top ? r : 0), bottom: Radius.circular(bottom ? r : 0));
-    final inner = BorderRadius.vertical(top: Radius.circular(top ? r - 1 : 0), bottom: Radius.circular(bottom ? r - 1 : 0));
-    Widget body = ColoredBox(
-      color: Palette.surface,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (divider != null)
-            Padding(
-              padding: EdgeInsets.only(left: divider!),
-              child: const SizedBox(height: 1, child: ColoredBox(color: Palette.line)),
-            ),
-          child,
-        ],
-      ),
-    );
-    if (top || bottom) body = ClipRRect(borderRadius: inner, child: body);
-    return DecoratedBox(
-      decoration: BoxDecoration(color: Palette.lineStrong, borderRadius: outer),
-      child: Padding(padding: EdgeInsets.fromLTRB(1, top ? 1 : 0, 1, bottom ? 1 : 0), child: body),
     );
   }
 }
@@ -318,13 +263,13 @@ class _RunRow extends StatelessWidget {
   final bool open;
   final VoidCallback onToggle;
 
-  String _subtitle(AppLocalizations l) {
+  List<String> _meta(AppLocalizations l) {
     final m = run.media;
     final eps = run.episodes;
     if (eps.length == 1) {
       final e = eps.single;
       final code = e.episode?.code(l) ?? (e.season == 0 ? l.specialN(e.number!) : l.seasonEpisodeCode(e.season!, e.number!));
-      return [code, ?e.episode?.title].join(' · ');
+      return [code, ?e.episode?.title];
     }
     if (eps.length > 1) {
       final s = run.seasons;
@@ -332,15 +277,14 @@ class _RunRow extends StatelessWidget {
       final span = s.length == 1 && s.single > 0 && last - first == eps.length - 1
           ? l.seasonEpisodeRange(s.single, first, last)
           : _seasons(l, s);
-      return '${l.episodeCount(eps.length)} · $span';
+      return [l.episodeCount(eps.length), span];
     }
-    final again = run.events.length > 1 ? [l.watchedTimes(run.events.length)] : const <String>[];
     return [
-      ...again,
+      if (run.events.length > 1) l.watchedTimes(run.events.length),
       if (m != null) m.kindLabel(l),
       if (m != null) m.yearLabel,
       if (m != null && !m.isSeries) m.runtimeLabel(l),
-    ].where((s) => s.isNotEmpty).join(' · ');
+    ];
   }
 
   @override
@@ -387,76 +331,26 @@ class _RunRow extends StatelessWidget {
             ),
     );
 
-    final row = Pressable(
-      semanticLabel: '${run.title}, ${_subtitle(l)}',
-      radius: 0,
-      focusRing: FocusRing.inside,
-      onTap: run.expandable ? onToggle : (m == null ? null : () => shell.openMedia(m)),
-      builder: (context, hovered) => AnimatedContainer(
-        duration: Motion.fast,
-        color: hovered ? Palette.hover : Palette.hover.withAlpha(0),
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-        child: Row(
-          children: [
-            art,
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // On phones the time shares the title's line, as in Mail, so the subtitle gets the full width.
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          run.title,
-                          maxLines: compact ? 2 : 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: compact ? itemTitle() : ui(Fs.lg, weight: FontWeight.w600),
-                        ),
-                      ),
-                      if (compact) ...[
-                        const SizedBox(width: 8),
-                        Text(
-                          when,
-                          style: ui(Fs.meta, color: Palette.fgMuted, features: tabular),
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    _subtitle(l),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ui(Fs.body, color: Palette.fgMuted),
-                  ),
-                ],
-              ),
+    final row = ListItem(
+      title: run.title,
+      titleStyle: compact ? itemTitle() : ui(Fs.lg, weight: FontWeight.w600, height: 1.3),
+      leading: art,
+      details: MetaLine(_meta(l)),
+      meta: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(when, style: const TextStyle(fontFeatures: tabular)),
+          if (run.expandable) ...[
+            const SizedBox(width: 8),
+            AnimatedRotation(
+              turns: open ? .5 : 0,
+              duration: context.motion,
+              child: const Icon(TaigaIcons.chevronDown, size: 16, color: Palette.fgFaint),
             ),
-            if (!compact) ...[
-              const SizedBox(width: 16),
-              Text(
-                when,
-                style: ui(Fs.body, color: Palette.fgMuted, features: tabular),
-              ),
-            ],
-            if (run.expandable) ...[
-              const SizedBox(width: 10),
-              AnimatedRotation(
-                turns: open ? .5 : 0,
-                duration: Motion.fast,
-                child: const Icon(TaigaIcons.chevronDown, size: 16, color: Palette.fgFaint),
-              ),
-            ] else if (m != null) ...[
-              const SizedBox(width: 10),
-              const Icon(TaigaIcons.chevronRight, size: 16, color: Palette.fgFaint),
-            ],
           ],
-        ),
+        ],
       ),
+      onTap: run.expandable ? onToggle : (m == null ? null : () => shell.openMedia(m)),
     );
 
     if (m == null) return row;
@@ -477,10 +371,9 @@ class _RunRow extends StatelessWidget {
 
 /// One episode inside an opened binge, set under the title's text.
 class _EpisodeRow extends StatelessWidget {
-  const _EpisodeRow(this.run, this.event, {required this.indent});
+  const _EpisodeRow(this.run, this.event);
   final HistoryRun run;
   final HistoryEvent event;
-  final double indent;
 
   @override
   Widget build(BuildContext context) {
@@ -489,39 +382,14 @@ class _EpisodeRow extends StatelessWidget {
     final e = event.episode;
     final l = context.l10n;
     final code = event.season == 0 ? l.specialShort(event.number!) : l.episodeShort(event.number!);
-    final row = Pressable(
-      semanticLabel: '${event.title}, ${e?.code(l) ?? code}${e == null ? '' : ', ${e.title}'}',
-      radius: 0,
-      focusRing: FocusRing.inside,
-      onTap: m == null ? null : () => Shell.of(context).openMedia(m),
-      builder: (context, hovered) => AnimatedContainer(
-        duration: Motion.fast,
-        color: hovered ? Palette.hover : Palette.hover.withAlpha(0),
-        padding: EdgeInsets.fromLTRB(indent, 9, 12, 9),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 44,
-              child: Text(
-                code,
-                style: ui(Fs.body, color: Palette.fgFaint, features: tabular),
-              ),
-            ),
-            Expanded(
-              child: Text(e?.title ?? l.episodeN(event.number!), maxLines: 1, overflow: TextOverflow.ellipsis, style: ui(Fs.body)),
-            ),
-            if (!run.instant) ...[
-              const SizedBox(width: 16),
-              Text(
-                _time(context, event.at),
-                style: ui(Fs.body, color: Palette.fgMuted, features: tabular),
-              ),
-            ],
-            // Lines the times up with the chevron column of the row above.
-            const SizedBox(width: 26),
-          ],
-        ),
+    final row = ListItem(
+      title: e?.title ?? l.episodeN(event.number!),
+      leading: SizedBox(
+        width: 40,
+        child: Text(code, style: ui(Fs.meta, color: Palette.fgFaint, features: tabular)),
       ),
+      meta: run.instant ? null : Text(_time(context, event.at), style: const TextStyle(fontFeatures: tabular)),
+      onTap: m == null ? null : () => Shell.of(context).openMedia(m),
     );
     if (m == null) return row;
     return ContextMenu(

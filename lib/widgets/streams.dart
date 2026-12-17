@@ -96,8 +96,11 @@ String streamMeta(AppLocalizations l, StreamSource s, {bool size = false, int la
 // -----------------------------------------------------------------------------
 // Quality mark
 
-/// The resolution on a small plate, with its HDR flavour under it. The plate is
-/// lit for HD and up, so the eye finds the good sources down a long list.
+const _dvGold = Color(0xFFE8C46A);
+
+/// The resolution in an outlined mark, like the format marks in the hero, with
+/// its HDR flavour under it. HD and up are drawn brighter, so the eye finds the
+/// good sources down a long list.
 class QualityMark extends StatelessWidget {
   const QualityMark(this.s, {super.key});
   final StreamSource s;
@@ -117,11 +120,9 @@ class QualityMark extends StatelessWidget {
       width: width,
       height: 40,
       alignment: Alignment.center,
-      decoration: Skin(
-        color: high ? Palette.control : Palette.field,
-        sheen: high ? Sheens.soft : null,
-        shadows: const [Sh(spread: 1, color: Color(0x14FFFFFF))],
-        radius: Radii.md,
+      decoration: BoxDecoration(
+        border: Border.all(color: high ? Palette.lineStrong : Palette.line),
+        borderRadius: BorderRadius.circular(Radii.md),
       ),
       child: s.isExternal || quality == null
           ? Icon(s.isExternal ? TaigaIcons.externalLink : TaigaIcons.film, size: 16, color: Palette.fgFaint)
@@ -136,17 +137,12 @@ class QualityMark extends StatelessWidget {
                     color: high ? Palette.fg : Palette.fgMuted,
                     height: 1.1,
                     features: tabular,
-                  ).copyWith(letterSpacing: -.2),
+                  ),
                 ),
                 if (hdr != null)
                   Text(
                     hdr,
-                    style: ui(
-                      9,
-                      weight: FontWeight.w600,
-                      color: hdr == 'DV' ? const Color(0xFFE8C46A) : Palette.fgMuted,
-                      height: 1.3,
-                    ).copyWith(letterSpacing: .4),
+                    style: ui(9, weight: FontWeight.w600, color: hdr == 'DV' ? _dvGold : Palette.fgMuted, height: 1.3),
                   ),
               ],
             ),
@@ -155,11 +151,62 @@ class QualityMark extends StatelessWidget {
 }
 
 // -----------------------------------------------------------------------------
+// Headings
+
+/// A heading over the list, in the same shape as the episode list's season
+/// headings: the name, and a muted note beside it.
+class _Heading extends StatelessWidget {
+  const _Heading(this.title, this.note);
+  final String title;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(title, style: ui(Fs.md, weight: FontWeight.w600)),
+        ),
+        if (note case final note? when note.isNotEmpty) ...[
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              note,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: ui(Fs.meta, color: Palette.fgMuted, features: tabular),
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
+}
+
+/// A heading over a group: "4K  Ultra HD · 3 sources".
+class StreamGroupHeader extends StatelessWidget {
+  const StreamGroupHeader(this.tier, {required this.count, super.key});
+  final StreamTier tier;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final subtitle = tier.subtitle(l);
+    return _Heading(tier.label(l), [if (subtitle.isNotEmpty) subtitle, l.sourceCount(count)].join('  ·  '));
+  }
+}
+
+// -----------------------------------------------------------------------------
 // Best match
 
-/// The source Play starts, in a group of its own above the list with the reason
-/// it won, so what the big white button does is never a guess. It is an
-/// ordinary row, so it reads as one of the sources, with a lit Play pill.
+/// The source Play starts, under a heading of its own with the reason it won, so
+/// what the big white button does is never a guess. It is an ordinary row: the
+/// whole row plays it.
 class BestMatchCard extends StatelessWidget {
   const BestMatchCard(
     this.s, {
@@ -168,7 +215,6 @@ class BestMatchCard extends StatelessWidget {
     required this.onPlay,
     required this.expanded,
     required this.onDetails,
-    this.progress,
     this.minutes,
     this.dvWarning = false,
     this.onExternal,
@@ -179,7 +225,6 @@ class BestMatchCard extends StatelessWidget {
   final StreamSource s;
   final String? reason;
   final String playLabel;
-  final double? progress;
   final VoidCallback onPlay;
   final bool expanded;
   final VoidCallback onDetails;
@@ -199,29 +244,11 @@ class BestMatchCard extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Text(context.l10n.bestMatch, style: ui(Fs.section, weight: FontWeight.w600)),
-            if (reason != null) ...[
-              const SizedBox(width: 10),
-              Flexible(
-                child: Text(
-                  reason!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: ui(Fs.body, color: Palette.fgFaint),
-                ),
-              ),
-            ],
-          ],
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: streamRowInset),
+        child: _Heading(context.l10n.bestMatch, reason),
       ),
       StreamRow(
         s,
-        position: CellPosition.only,
         onPlay: onPlay,
         expanded: expanded,
         onDetails: onDetails,
@@ -229,158 +256,28 @@ class BestMatchCard extends StatelessWidget {
         dvWarning: dvWarning,
         onExternal: onExternal,
         onDownload: onDownload,
-        featured: (label: playLabel, progress: progress),
+        featured: playLabel,
       ),
     ],
   );
 }
 
-/// The best match's Play: a small white pill where the other rows have a dot.
-/// The row itself is the button; this only says what it does.
-class _PlayPill extends StatelessWidget {
-  const _PlayPill({required this.label, this.progress});
-  final String label;
-  final double? progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = progress?.clamp(0.0, 1.0);
-    return Container(
-      height: 30,
-      padding: const EdgeInsets.only(left: 11, right: 14),
-      decoration: BoxDecoration(color: Palette.primary, borderRadius: BorderRadius.circular(15)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(TaigaIcons.play, size: 12, color: Palette.onPrimary),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: ui(Fs.meta, weight: FontWeight.w600, color: Palette.onPrimary),
-          ),
-          if (p != null) ...[
-            const SizedBox(width: 8),
-            Container(
-              width: 24,
-              height: 3,
-              alignment: Alignment.centerLeft,
-              decoration: BoxDecoration(color: const Color(0x24000000), borderRadius: BorderRadius.circular(1.5)),
-              child: FractionallySizedBox(
-                widthFactor: p,
-                heightFactor: 1,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: Palette.onPrimary, borderRadius: BorderRadius.circular(1.5)),
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
 // -----------------------------------------------------------------------------
-// Grouped list
+// List
 
-/// Where a row sits in its group, for its corners and the hairline above it.
-enum CellPosition { only, first, middle, last }
+/// How far a row's hover fill reaches past its contents, as in the episode
+/// list: lay rows out this much wider than the headings so the two line up.
+const streamRowInset = 8.0;
 
-extension on CellPosition {
-  BorderRadius get radius => switch (this) {
-    CellPosition.only => BorderRadius.circular(Radii.xl),
-    CellPosition.first => const BorderRadius.vertical(top: Radius.circular(Radii.xl)),
-    CellPosition.middle => BorderRadius.zero,
-    CellPosition.last => const BorderRadius.vertical(bottom: Radius.circular(Radii.xl)),
-  };
-  bool get divided => this == CellPosition.middle || this == CellPosition.last;
-}
-
-CellPosition cellPosition(int index, int count) =>
-    count == 1 ? CellPosition.only : (index == 0 ? CellPosition.first : (index == count - 1 ? CellPosition.last : CellPosition.middle));
-
-const _kPadH = 14.0;
+const _kPadV = 10.0;
 const _kGap = 14.0;
 const _kSizeCol = 96.0;
 const _kAvailCol = 104.0;
 
-/// Hairlines between rows start where the text does, as in a grouped list on a Mac.
-const _kDividerIndent = _kPadH + QualityMark.width + _kGap;
+/// Where a row's text starts, for what folds open under it.
+const _kTextIndent = streamRowInset + QualityMark.width + _kGap;
 
-const _cellHover = Color(0xFF242427); // Palette.hover over Palette.surface.
-
-/// One cell's background: rounded at the ends of its group, with a hairline above.
-class _Cell extends StatelessWidget {
-  const _Cell({required this.position, required this.child, this.hovered = false, this.indent = _kDividerIndent});
-  final CellPosition position;
-  final bool hovered;
-  final double indent;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => AnimatedContainer(
-    duration: context.motion,
-    curve: Motion.ease,
-    decoration: BoxDecoration(color: hovered ? _cellHover : Palette.surface, borderRadius: position.radius),
-    foregroundDecoration: position.divided ? _Hairline(indent) : null,
-    child: child,
-  );
-}
-
-/// A 1px line across the top of a cell, from [indent].
-class _Hairline extends Decoration {
-  const _Hairline(this.indent);
-  final double indent;
-
-  @override
-  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _HairlinePainter(indent);
-
-  @override
-  bool operator ==(Object other) => other is _Hairline && other.indent == indent;
-
-  @override
-  int get hashCode => indent.hashCode;
-}
-
-class _HairlinePainter extends BoxPainter {
-  _HairlinePainter(this.indent);
-  final double indent;
-
-  @override
-  void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
-    final size = configuration.size!;
-    canvas.drawRect(Rect.fromLTWH(offset.dx + indent, offset.dy, size.width - indent, 1), Paint()..color = Palette.line);
-  }
-}
-
-/// A heading over a group: "4K  Ultra HD", with the count at the right.
-class StreamGroupHeader extends StatelessWidget {
-  const StreamGroupHeader(this.tier, {required this.count, super.key});
-  final StreamTier tier;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final subtitle = tier.subtitle(l);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          Text(tier.label(l), style: ui(Fs.section, weight: FontWeight.w600)),
-          if (subtitle.isNotEmpty) ...[const SizedBox(width: 8), Text(subtitle, style: ui(Fs.body, color: Palette.fgFaint))],
-          const Spacer(),
-          Text(
-            l.sourceCount(count),
-            style: ui(Fs.meta, color: Palette.fgFaint, features: tabular),
-          ),
-        ],
-      ),
-    );
-  }
-}
+const _clear = Color(0x00FFFFFF);
 
 /// The folded group at the foot of the list: camera recordings and SD, out of
 /// the way but one click from view.
@@ -404,50 +301,53 @@ class LowerQualityCell extends StatelessWidget {
       onTap: onTap,
       semanticLabel: open ? l.hideLowerQualitySources : l.showLowerQualitySources(what),
       focusRing: FocusRing.inside,
-      radius: Radii.xl,
-      builder: (context, hovered) => _Cell(
-        position: open ? CellPosition.first : CellPosition.only,
-        hovered: hovered,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: _kPadH, vertical: 12),
-          child: Row(
-            children: [
-              SizedBox(
-                width: QualityMark.width,
-                child: Center(child: Icon(TaigaIcons.layers, size: 18, color: Palette.fgFaint)),
+      radius: Radii.lg,
+      builder: (context, hovered) => AnimatedContainer(
+        duration: context.motion,
+        curve: Motion.ease,
+        padding: const EdgeInsets.symmetric(horizontal: streamRowInset, vertical: _kPadV),
+        decoration: Skin(overlay: hovered ? Palette.hover : _clear, radius: Radii.lg),
+        child: Row(
+          children: [
+            Container(
+              width: QualityMark.width,
+              height: 40,
+              decoration: BoxDecoration(
+                border: Border.all(color: Palette.line),
+                borderRadius: BorderRadius.circular(Radii.md),
               ),
-              const SizedBox(width: _kGap),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.lowerQuality, style: ui(Fs.body, weight: FontWeight.w500)),
-                    const SizedBox(height: 2),
-                    Text(what, style: ui(Fs.meta, color: Palette.fgFaint)),
-                  ],
-                ),
+              child: const Icon(TaigaIcons.layers, size: 16, color: Palette.fgFaint),
+            ),
+            const SizedBox(width: _kGap),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.lowerQuality, style: itemTitle()),
+                  const SizedBox(height: 3),
+                  MetaLine([what]),
+                ],
               ),
-              AnimatedRotation(
-                turns: open ? .25 : 0,
-                duration: context.motionSlow,
-                curve: Motion.ease,
-                child: Icon(TaigaIcons.chevronRight, size: 14, color: hovered ? Palette.fg : Palette.fgMuted),
-              ),
-              const SizedBox(width: 8),
-            ],
-          ),
+            ),
+            AnimatedRotation(
+              turns: open ? .25 : 0,
+              duration: context.motionSlow,
+              curve: Motion.ease,
+              child: Icon(TaigaIcons.chevronRight, size: 14, color: hovered ? Palette.fg : Palette.fgMuted),
+            ),
+            const SizedBox(width: 8),
+          ],
         ),
       ),
     );
   }
 }
 
-/// One source in a group. A click plays it; the info button opens what the
-/// release name says, spelled out, without leaving the list.
+/// One source. A click plays it; the info button opens what the release name
+/// says, spelled out, without leaving the list.
 class StreamRow extends StatelessWidget {
   const StreamRow(
     this.s, {
-    required this.position,
     required this.onPlay,
     required this.expanded,
     required this.onDetails,
@@ -461,10 +361,9 @@ class StreamRow extends StatelessWidget {
   });
 
   final StreamSource s;
-  final CellPosition position;
 
-  /// Set on the best match: a lit Play pill in place of the dot, on phones too.
-  final ({String label, double? progress})? featured;
+  /// Set on the best match, which names what it does for screen readers.
+  final String? featured;
   final VoidCallback onPlay;
   final bool expanded;
   final VoidCallback onDetails;
@@ -481,8 +380,9 @@ class StreamRow extends StatelessWidget {
   final VoidCallback? onDownload;
 
   @override
-  Widget build(BuildContext context) {
-    final compact = MediaQuery.sizeOf(context).width < 600;
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) => _build(context, compact: c.maxWidth < 520));
+
+  Widget _build(BuildContext context, {required bool compact}) {
     final l = context.l10n;
     final size = streamSize(s);
     final mbps = streamMbps(s, minutes);
@@ -491,7 +391,7 @@ class StreamRow extends StatelessWidget {
 
     final label = [
       if (featured != null)
-        l.featuredStream(featured!.label, streamTitle(l, s))
+        l.featuredStream(featured!, streamTitle(l, s))
       else
         s.isExternal ? l.openNamed(s.release) : l.playNamed(streamTitle(l, s)),
       if (!s.isExternal) s.resolution > 0 ? s.quality : (s.isCapture ? l.cameraRecording : l.qualityUnknown),
@@ -515,7 +415,7 @@ class StreamRow extends StatelessWidget {
             ),
           ] else if (seeds != null)
             TextSpan(
-              text: '$seeds seeds  ·  ',
+              text: '${l.seeds(seeds)}  ·  ',
               style: ui(Fs.meta, weight: FontWeight.w500, color: seedHealth(seeds), features: tabular),
             ),
         TextSpan(text: meta),
@@ -532,67 +432,56 @@ class StreamRow extends StatelessWidget {
       onTap: onPlay,
       semanticLabel: label,
       focusRing: FocusRing.inside,
-      radius: Radii.xl,
-      builder: (context, hovered) => _Cell(
-        position: expanded
-            ? (position == CellPosition.only || position == CellPosition.first ? CellPosition.first : CellPosition.middle)
-            : position,
-        hovered: hovered,
-        child: Padding(
-          padding: const EdgeInsets.all(_kPadH),
-          child: Row(
-            children: [
-              QualityMark(s),
-              const SizedBox(width: _kGap),
-              Expanded(
+      radius: Radii.lg,
+      builder: (context, hovered) => AnimatedContainer(
+        duration: context.motion,
+        curve: Motion.ease,
+        padding: const EdgeInsets.symmetric(horizontal: streamRowInset, vertical: _kPadV),
+        decoration: Skin(overlay: hovered ? Palette.hover : _clear, radius: Radii.lg),
+        child: Row(
+          children: [
+            QualityMark(s),
+            const SizedBox(width: _kGap),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(streamTitle(l, s), maxLines: 1, overflow: TextOverflow.ellipsis, style: itemTitle()),
+                      ),
+                      if (dvWarning) ...[const SizedBox(width: 6), const _DvWarning(size: 13)],
+                    ],
+                  ),
+                  if (meta.isNotEmpty || (compact && availability)) ...[const SizedBox(height: 3), subline()],
+                ],
+              ),
+            ),
+            if (!compact) ...[
+              const SizedBox(width: 12),
+              SizedBox(
+                width: _kSizeCol,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(streamTitle(l, s), maxLines: 1, overflow: TextOverflow.ellipsis, style: itemTitle()),
-                        ),
-                        if (dvWarning) ...[const SizedBox(width: 6), const _DvWarning(size: 13)],
-                      ],
+                    Text(
+                      size ?? '—',
+                      style: ui(Fs.body, color: hovered ? Palette.fg : Palette.fgMuted, features: tabular),
                     ),
-                    if (meta.isNotEmpty || (compact && availability)) ...[const SizedBox(height: 3), subline()],
+                    if (mbps != null)
+                      Text(
+                        '${_mbps(mbps)} Mbps',
+                        style: ui(Fs.small, color: Palette.fgFaint, features: tabular),
+                      ),
                   ],
                 ),
               ),
-              if (!compact) ...[
-                const SizedBox(width: 12),
-                SizedBox(
-                  width: _kSizeCol,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        size ?? '—',
-                        style: ui(Fs.body, color: hovered ? Palette.fg : Palette.fgMuted, features: tabular),
-                      ),
-                      if (mbps != null)
-                        Text(
-                          '${_mbps(mbps)} Mbps',
-                          style: ui(Fs.small, color: Palette.fgFaint, features: tabular),
-                        ),
-                    ],
-                  ),
-                ),
-                if (availability) SizedBox(width: _kAvailCol, child: _Availability(s)),
-              ],
-              const SizedBox(width: 10),
-              _InfoButton(expanded: expanded, onTap: onDetails, key: featured != null ? const ValueKey('stream-details') : null),
-              // On a phone the whole row is the play button, as in an iOS list.
-              if (featured case final f?) ...[
-                const SizedBox(width: 8),
-                _PlayPill(label: f.label, progress: f.progress),
-              ] else if (!compact) ...[
-                const SizedBox(width: 6),
-                _PlayDot(lit: hovered, external: s.isExternal),
-              ],
+              if (availability) SizedBox(width: _kAvailCol, child: _Availability(s)),
             ],
-          ),
+            const SizedBox(width: 10),
+            _InfoButton(expanded: expanded, onTap: onDetails, key: featured != null ? const ValueKey('stream-details') : null),
+          ],
         ),
       ),
     );
@@ -611,20 +500,9 @@ class StreamRow extends StatelessWidget {
           main,
           _Reveal(
             open: expanded,
-            child: _Cell(
-              position: position == CellPosition.only || position == CellPosition.last ? CellPosition.last : CellPosition.middle,
-              indent: 1e9,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(compact ? _kPadH : _kDividerIndent, 4, _kPadH + 8, 18),
-                child: StreamDetails(
-                  s,
-                  minutes: minutes,
-                  dvWarning: dvWarning,
-                  onPlay: featured == null ? onPlay : null,
-                  onExternal: onExternal,
-                  onDownload: onDownload,
-                ),
-              ),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(compact ? streamRowInset : _kTextIndent, 6, streamRowInset, 16),
+              child: StreamDetails(s, minutes: minutes, dvWarning: dvWarning, onPlay: onPlay, onExternal: onExternal, onDownload: onDownload),
             ),
           ),
         ],
@@ -661,9 +539,14 @@ class _Availability extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         if (mark != null) ...[mark, const SizedBox(width: 6)],
-        Text(
-          text,
-          style: ui(Fs.body, color: Palette.fgMuted, features: tabular),
+        Flexible(
+          child: Text(
+            text,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.end,
+            style: ui(Fs.body, color: Palette.fgMuted, features: tabular),
+          ),
         ),
       ],
     );
@@ -673,8 +556,8 @@ class _Availability extends StatelessWidget {
 // -----------------------------------------------------------------------------
 // Details
 
-/// What the release name says, spelled out: picture, sound, size and where it
-/// comes from, with the name itself to copy.
+/// What the release name says, spelled out, laid out as the About tab's facts:
+/// picture, sound, size, whether it starts right away and where it comes from.
 class StreamDetails extends StatelessWidget {
   const StreamDetails(this.s, {required this.onPlay, this.minutes, this.dvWarning = false, this.onExternal, this.onDownload, super.key});
   final StreamSource s;
@@ -692,169 +575,83 @@ class StreamDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final compact = MediaQuery.sizeOf(context).width < 600;
+    final l = context.l10n;
     final mbps = streamMbps(s, minutes);
     final seeds = s.seeders;
-    final languages = s.languageNamesIn(context.l10n);
+    final languages = s.languageNamesIn(l);
     // Beside Play, unless Play already opens another player.
     final app = AppScope.read(context);
     final choice = onExternal != null && s.url != null && !app.playsElsewhere ? defaultExternalPlayer(app) : null;
     final external = choice == null || choice.none ? null : choice;
-    final l = context.l10n;
-    final facts = <(String, String)>[
+    final service = s.debridProvider?.label;
+
+    final facts = <(String, String, Color?)>[
       if (!s.isExternal)
-        (
-          l.factVideo,
-          [if (s.resolution > 0) '${s.resolution}p' else if (s.isCapture) l.cameraRecording, ?s.hdr, ?s.codecLabel].join(' · '),
-        ),
-      if (s.audioLabel != null || languages.isNotEmpty) (l.factAudio, [?s.audioLabel, ...languages].join(' · ')),
-      if (streamSize(s) case final size?) (l.factSize, [size, if (mbps != null) l.aboutMbps(_mbps(mbps))].join(' · ')),
-      if (s.sourceName(l) != null || s.releaseGroup != null) (l.factSource, [?s.sourceName(l), ?s.releaseGroup].join(' · ')),
-      (l.factFrom, s.provider == null ? l.viaAddon(s.addon) : l.providerViaAddon(s.provider!, s.addon)),
-      (
-        l.factStatus,
-        [
-          if (s.debridProvider case final p?) s.cached ? l.cachedOn(p.label) : l.notCachedOn(p.label),
-          if (s.debrid == null && s.url != null && !s.isExternal) l.directLink,
-          if (seeds != null) l.seeders(seeds),
-        ].join(' · '),
-      ),
+        (l.factVideo, [if (s.resolution > 0) '${s.resolution}p' else if (s.isCapture) l.cameraRecording, ?s.hdr, ?s.codecLabel].join(' · '), null),
+      (l.factAudio, [?s.audioLabel, ...languages].join(' · '), null),
+      (l.factSize, [?streamSize(s), if (mbps != null) l.aboutMbps(_mbps(mbps))].join(' · '), null),
+      switch (s) {
+        _ when s.cached => (l.factStatus, [l.instant, ?service].join(' · '), Brand.success),
+        _ when service != null => (l.factStatus, l.notCachedOn(service), null),
+        _ when s.isExternal => (l.factStatus, l.link, null),
+        _ when s.debrid == null && s.url != null => (l.factStatus, l.directLink, null),
+        _ => (l.factStatus, '', null),
+      },
+      (l.factSource, [?s.sourceName(l), ?s.releaseGroup].join(' · '), null),
+      (l.factFrom, [s.provider ?? s.addon, if (seeds != null) l.seeders(seeds)].join(' · '), null),
     ].where((f) => f.$2.isNotEmpty).toList();
 
-    void copy(String text, String what) {
-      copyText(text);
-      toast(context, l.copiedThing(what), description: s.release);
-    }
-
-    final columns = compact ? 1 : 2;
-    final rows = (facts.length / columns).ceil();
+    final actions = [
+      if (onPlay != null)
+        Btn(
+          s.isExternal ? l.openLink : l.play,
+          icon: s.isExternal ? TaigaIcons.externalLink : TaigaIcons.play,
+          size: BtnSize.sm,
+          kind: BtnKind.primary,
+          onTap: onPlay,
+        ),
+      if (external case final choice?)
+        Btn(openInLabel(l, choice.player), icon: TaigaIcons.externalLink, size: BtnSize.sm, onTap: () => onExternal!(choice.player)),
+      if (onDownload != null) Btn(l.download, icon: TaigaIcons.download, size: BtnSize.sm, onTap: onDownload),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (dvWarning) ...[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.only(top: 1),
-                child: Icon(TaigaIcons.triangleAlert, size: 14, color: Brand.warning),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(l.dvWarning, style: ui(Fs.meta, color: Brand.warning, height: 1.4)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-        ],
+        if (dvWarning) ...[Alert(title: l.dvWarning, tone: AlertTone.warning), const SizedBox(height: 18)],
         LayoutBuilder(
-          builder: (context, constraints) {
-            final colWidth = (constraints.maxWidth - (columns - 1) * 32) / columns;
-            Widget fact((String, String) f) => SizedBox(
-              width: colWidth,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          builder: (context, c) {
+            // The About tab's grid: as many columns as fit, up to three; two on a phone.
+            final gap = c.maxWidth < 400 ? 20.0 : 32.0;
+            final cols = (c.maxWidth / 160).floor().clamp(1, 3);
+            final w = ((c.maxWidth - gap * (cols - 1)) / cols).floorToDouble();
+            return Wrap(
+              spacing: gap,
+              runSpacing: 14,
+              children: [
+                for (final (label, value, color) in facts)
                   SizedBox(
-                    width: 64,
-                    child: Text(f.$1, style: ui(Fs.meta, color: Palette.fgFaint, height: 1.45)),
-                  ),
-                  Expanded(
-                    child: Text(
-                      f.$2,
-                      style: ui(Fs.meta, color: Palette.fg, height: 1.45, features: tabular),
+                    width: w,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(label, style: ui(Fs.meta, color: Palette.fgMuted)),
+                        const SizedBox(height: 4),
+                        Text(
+                          value,
+                          style: ui(Fs.body, color: color ?? Palette.fg, height: 1.5, features: tabular),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-            );
-            // Column-major, so related facts read down, as in a spec sheet.
-            return Wrap(
-              spacing: 32,
-              runSpacing: 6,
-              children: [
-                for (var r = 0; r < rows; r++)
-                  for (var c = 0; c < columns; c++)
-                    if (c * rows + r < facts.length) fact(facts[c * rows + r]) else SizedBox(width: colWidth),
               ],
             );
           },
         ),
-        const SizedBox(height: 14),
-        _ReleaseName(s, onCopy: () => copy(s.release, l.releaseName)),
-        if (s.file case final file?) ...[
-          const SizedBox(height: 6),
-          Text(
-            file,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: ui(Fs.small, color: Palette.fgFaint, height: 1.4),
-          ),
-        ],
-        if (onPlay != null || s.magnet != null || (s.debrid == null && s.url != null) || external != null || onDownload != null) ...[
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (onPlay != null)
-                Btn(
-                  s.isExternal ? l.openLink : l.play,
-                  icon: s.isExternal ? TaigaIcons.externalLink : TaigaIcons.play,
-                  size: BtnSize.sm,
-                  onTap: onPlay,
-                ),
-              if (external case final choice?)
-                Btn(
-                  openInLabel(l, choice.player),
-                  icon: TaigaIcons.externalLink,
-                  size: BtnSize.sm,
-                  kind: BtnKind.ghost,
-                  onTap: () => onExternal!(choice.player),
-                ),
-              if (onDownload != null) Btn(l.download, icon: TaigaIcons.download, size: BtnSize.sm, kind: BtnKind.ghost, onTap: onDownload),
-              if (s.magnet != null)
-                Btn(
-                  l.copyMagnetLink,
-                  icon: TaigaIcons.magnet,
-                  size: BtnSize.sm,
-                  kind: BtnKind.ghost,
-                  onTap: () => copy(s.magnet!, l.magnetLink),
-                ),
-              if (s.debrid == null && s.url != null)
-                Btn(l.copyStreamUrl, icon: TaigaIcons.link, size: BtnSize.sm, kind: BtnKind.ghost, onTap: () => copy(s.url!, l.streamUrl)),
-            ],
-          ),
-        ],
+        if (actions.isNotEmpty) ...[const SizedBox(height: 16), Wrap(spacing: 8, runSpacing: 8, children: actions)],
       ],
     );
   }
-}
-
-/// The raw release name in a quiet well, selectable, with a copy button.
-class _ReleaseName extends StatelessWidget {
-  const _ReleaseName(this.s, {required this.onCopy});
-  final StreamSource s;
-  final VoidCallback onCopy;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
-    decoration: const Skin(color: Palette.field, shadows: Shadows.well, radius: Radii.md),
-    child: Row(
-      children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: SelectableText(s.release, style: ui(Fs.meta, color: Palette.fgMuted, height: 1.4)),
-          ),
-        ),
-        const SizedBox(width: 8),
-        IconBtn(TaigaIcons.copy, hint: context.l10n.copyReleaseName, size: Ctl.sm, iconSize: 14, onTap: onCopy),
-      ],
-    ),
-  );
 }
 
 // -----------------------------------------------------------------------------
@@ -877,43 +674,15 @@ class _Reveal extends StatelessWidget {
   );
 }
 
-/// The ⓘ beside each source: opens its details in place.
+/// The ⓘ beside each source, as on an episode: opens its details in place.
 class _InfoButton extends StatelessWidget {
   const _InfoButton({required this.expanded, required this.onTap, super.key});
   final bool expanded;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => IconBtn(
-    TaigaIcons.info,
-    hint: expanded ? context.l10n.hideDetails : context.l10n.details,
-    size: Ctl.md,
-    iconSize: 17,
-    circle: true,
-    kind: BtnKind.ghost,
-    expanded: expanded,
-    onTap: onTap,
-  );
-}
-
-/// A round play button at the end of a row: quiet until the row is hovered.
-class _PlayDot extends StatelessWidget {
-  const _PlayDot({required this.lit, required this.external});
-  final bool lit;
-  final bool external;
-
-  @override
-  Widget build(BuildContext context) => AnimatedContainer(
-    duration: context.motion,
-    curve: Motion.ease,
-    width: 30,
-    height: 30,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(color: lit ? Palette.primary : Palette.control, shape: BoxShape.circle),
-    // Phosphor's play glyph already sits right of its box centre, which centres
-    // the triangle's mass; extra nudging pushes it off.
-    child: Icon(external ? TaigaIcons.externalLink : TaigaIcons.play, size: 12, color: lit ? Palette.onPrimary : Palette.fgMuted),
-  );
+  Widget build(BuildContext context) =>
+      IconBtn(TaigaIcons.info, hint: expanded ? context.l10n.hideDetails : context.l10n.details, expanded: expanded, onTap: onTap);
 }
 
 class _DvWarning extends StatelessWidget {
@@ -983,25 +752,23 @@ class StreamsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget row(CellPosition p) => _Cell(
-      position: p,
-      child: const Padding(
-        padding: EdgeInsets.all(_kPadH),
-        child: Row(
-          children: [
-            Skeleton(width: QualityMark.width, height: 40, radius: Radii.md),
-            SizedBox(width: _kGap),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [Skeleton(width: 120, height: 12), SizedBox(height: 8), Skeleton(width: 220, height: 10)],
-              ),
+    // Laid out at the headings' width, so without the rows' outer inset.
+    const row = Padding(
+      padding: EdgeInsets.symmetric(vertical: _kPadV),
+      child: Row(
+        children: [
+          Skeleton(width: QualityMark.width, height: 40, radius: Radii.md),
+          SizedBox(width: _kGap),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [Skeleton(width: 120, height: 12), SizedBox(height: 8), Skeleton(width: 220, height: 10)],
             ),
-            Skeleton(width: 56, height: 12),
-            SizedBox(width: 50),
-            Skeleton(height: 30, circle: true),
-          ],
-        ),
+          ),
+          Skeleton(width: 56, height: 12),
+          SizedBox(width: 50),
+          Skeleton(height: Ctl.md, circle: true),
+        ],
       ),
     );
     return Column(
@@ -1017,10 +784,9 @@ class StreamsSkeleton extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 14),
-        KeyedSubtree(key: const ValueKey('best'), child: row(CellPosition.only)),
+        const KeyedSubtree(key: ValueKey('best'), child: row),
         const SizedBox(height: 28),
-        for (final (i, p) in const [CellPosition.first, CellPosition.middle, CellPosition.middle, CellPosition.last].indexed)
-          KeyedSubtree(key: ValueKey(i), child: row(p)),
+        for (var i = 0; i < 4; i++) KeyedSubtree(key: ValueKey(i), child: row),
       ],
     );
   }

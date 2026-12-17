@@ -2,7 +2,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:taiga/taiga.dart' show WindowAdapter, WindowButtonLayout, WindowChrome, WindowControlsStyle, WindowStatus;
+import 'package:taiga/taiga.dart' show DesktopChrome, WindowAdapter, WindowButtonLayout, WindowChrome, WindowControlsStyle, WindowStatus;
 
 // The window frame and drag area now come from Taiga (taiga-flutter,
 // docs/maku.md shell). To revert, restore them here from git history.
@@ -75,12 +75,18 @@ abstract final class AppWindow {
   /// system frame stays (Windows), so they draw no buttons and move nothing.
   static final WindowAdapter? adapter = drawsTitleBar ? _MakuWindow() : null;
 
+  /// The desktop's window buttons (Linux): GNOME's or KDE's look, on the side
+  /// the desktop puts them, followed as the user changes them.
+  static final DesktopChrome? desktop = custom ? DesktopChrome() : null;
+
   /// The menu bar's Settings item (macOS), which the shell opens Settings for.
   static VoidCallback? onSettings;
 
   /// Called before the first frame, so the first frame already has the right corners.
   static Future<void> init() async {
     if (!drawsTitleBar) return;
+    // Read before the first frame, so the buttons never change look as the app opens.
+    final ready = desktop?.ready;
     _channel.setMethodCallHandler((call) async {
       switch (call.method) {
         case 'state':
@@ -96,6 +102,7 @@ abstract final class AppWindow {
     } on PlatformException {
       // Same.
     }
+    await ready;
   }
 
   static void minimize() => _call('minimize');
@@ -151,11 +158,13 @@ abstract final class AppWindow {
   }
 }
 
-/// [AppWindow] as Taiga's window: Linux in Taiga's own button style, macOS
-/// with room for the system's traffic lights. Full screen has no buttons.
+/// [AppWindow] as Taiga's window: Linux with the desktop's buttons
+/// ([AppWindow.desktop]), macOS with room for the system's traffic lights.
+/// Full screen has no buttons.
 class _MakuWindow implements WindowAdapter {
   _MakuWindow() {
     AppWindow.state.addListener(_sync);
+    AppWindow.desktop?.addListener(_sync);
     _sync();
   }
 
@@ -172,9 +181,13 @@ class _MakuWindow implements WindowAdapter {
       radius: s.radius,
       chrome: AppWindow.mac
           ? WindowChrome(style: WindowControlsStyle.macos, layout: s.fullscreen ? _none : WindowButtonLayout.macos, native: true)
-          : WindowChrome(layout: s.fullscreen ? _none : WindowButtonLayout.standard),
+          : _linux(AppWindow.desktop?.value ?? const WindowChrome(), fullscreen: s.fullscreen),
     );
   }
+
+  static WindowChrome _linux(WindowChrome desktop, {required bool fullscreen}) => fullscreen
+      ? WindowChrome(style: desktop.style, layout: _none, icons: desktop.icons, closeColor: desktop.closeColor)
+      : desktop;
 
   @override
   void minimize() => AppWindow.minimize();

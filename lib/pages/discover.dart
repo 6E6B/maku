@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show GestureBinding, PointerScrollEvent, PointerSignalEvent;
@@ -28,6 +29,14 @@ class _DiscoverPageState extends State<DiscoverPage> {
   (Kind, bool, CatalogId, String?)? _query;
   bool _loading = false;
   bool _done = false;
+
+  /// The list on screen is the last query's, kept until the new one's first
+  /// page lands, so a switch doesn't flash to skeletons and back.
+  bool _stale = false;
+
+  /// Dims a stale list, but only once the load is slow enough to notice.
+  bool _dim = false;
+  Timer? _dimTimer;
   Object? _error;
   int _generation = 0;
 
@@ -44,8 +53,15 @@ class _DiscoverPageState extends State<DiscoverPage> {
     final q = (app.discoverKind, app.discoverAnime, app.discoverCatalog, app.discoverGenre);
     if (q != _query) {
       _query = q;
-      _items.clear();
-      _ids.clear();
+      _stale = _items.isNotEmpty;
+      if (!_stale) _ids.clear();
+      _dim = false;
+      _dimTimer?.cancel();
+      if (_stale) {
+        _dimTimer = Timer(const Duration(milliseconds: 180), () {
+          if (mounted && _stale) setState(() => _dim = true);
+        });
+      }
       _skip = 0;
       _done = false;
       _error = null;
@@ -59,6 +75,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
 
   @override
   void dispose() {
+    _dimTimer?.cancel();
     _scroll.dispose();
     super.dispose();
   }
@@ -82,6 +99,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
           : await api.catalog(kind, catalog, genre: genre, skip: _skip);
       if (!mounted || gen != _generation) return;
       setState(() {
+        _dropStale();
         _skip += anime ? Api.kitsuPage : Api.cinemetaPage;
         final fresh = page.where((m) => _ids.add(m.id)).toList();
         _items.addAll(fresh);
@@ -93,10 +111,19 @@ class _DiscoverPageState extends State<DiscoverPage> {
     } catch (e) {
       if (!mounted || gen != _generation) return;
       setState(() {
+        _dropStale();
         _error = e;
         _loading = false;
       });
     }
+  }
+
+  void _dropStale() {
+    if (!_stale) return;
+    _items.clear();
+    _ids.clear();
+    _stale = _dim = false;
+    _dimTimer?.cancel();
   }
 
   bool _onScroll(ScrollNotification n) {
@@ -179,25 +206,32 @@ class _DiscoverPageState extends State<DiscoverPage> {
                 ),
               ),
             )
-          else ...[
-            if (firstLoad || leadCount > 0)
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(g, 0, g, 32),
-                sliver: SliverToBoxAdapter(child: firstLoad ? const _Lead.skeleton() : _Lead(visible.take(leadCount).toList())),
+          else
+            SliverAnimatedOpacity(
+              opacity: _dim ? .45 : 1,
+              duration: context.motion,
+              sliver: SliverMainAxisGroup(
+                slivers: [
+                  if (firstLoad || leadCount > 0)
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(g, 0, g, 32),
+                      sliver: SliverToBoxAdapter(child: firstLoad ? const _Lead.skeleton() : _Lead(visible.take(leadCount).toList())),
+                    ),
+                  PosterGrid(
+                    items: visible.skip(leadCount).toList(),
+                    firstOrdinal: leadCount + 1,
+                    placeholders: _loading && !_stale && _error == null ? (firstLoad ? 12 : 1) : 0,
+                  ),
+                  if (_error != null)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(g, 16, g, 0),
+                        child: Center(child: ErrorNote(_error!, onRetry: _more, compact: true)),
+                      ),
+                    ),
+                ],
               ),
-            PosterGrid(
-              items: visible.skip(leadCount).toList(),
-              firstOrdinal: leadCount + 1,
-              placeholders: _loading && _error == null ? (firstLoad ? 12 : 1) : 0,
             ),
-            if (_error != null)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(g, 16, g, 0),
-                  child: Center(child: ErrorNote(_error!, onRetry: _more, compact: true)),
-                ),
-              ),
-          ],
         ],
       ),
     );
@@ -308,7 +342,9 @@ class _FilterBar extends StatefulWidget {
 
 class _FilterBarState extends State<_FilterBar> with ScrollEdges {
   final _controller = ScrollController();
-  final _selectedKey = GlobalKey();
+  // One key per chip, never handed from chip to chip: a moved key carries the
+  // old chip's size into the new one, which then animates and shoves its row.
+  final _keys = <String?, GlobalKey>{};
 
   @override
   void initState() {
@@ -326,7 +362,7 @@ class _FilterBarState extends State<_FilterBar> with ScrollEdges {
 
   /// Centres the selected chip when it is hidden off either end or under an edge arrow.
   void _revealSelected() => WidgetsBinding.instance.addPostFrameCallback((_) {
-    final chip = _selectedKey.currentContext?.findRenderObject() as RenderBox?;
+    final chip = _keys[widget.selected]?.currentContext?.findRenderObject() as RenderBox?;
     final strip = context.findRenderObject() as RenderBox?;
     if (!mounted || chip == null || strip == null || !_controller.hasClients) return;
     final left = chip.localToGlobal(Offset.zero, ancestor: strip).dx;
@@ -375,7 +411,7 @@ class _FilterBarState extends State<_FilterBar> with ScrollEdges {
     final values = <String?>[null, ...widget.options];
     final arrowInset = g / 2 + 4;
     final solidWidth = arrowInset + Ctl.md + 4;
-    final fadeWidth = solidWidth + 40;
+    final fadeWidth = solidWidth + 72;
     final solidAt = solidWidth / fadeWidth;
     Widget edge(bool start, bool show) => Positioned(
       top: 0,
@@ -440,7 +476,7 @@ class _FilterBarState extends State<_FilterBar> with ScrollEdges {
                     for (final (i, v) in values.indexed) ...[
                       if (i > 0) const SizedBox(width: 6),
                       ChipButton(
-                        key: v == widget.selected ? _selectedKey : null,
+                        key: _keys.putIfAbsent(v, GlobalKey.new),
                         v ?? widget.all,
                         selected: v == widget.selected,
                         onTap: () => widget.onChanged(v),

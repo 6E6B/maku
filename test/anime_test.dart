@@ -14,6 +14,7 @@ import 'package:maku/pages/calendar.dart';
 import 'package:maku/shell/shell.dart';
 import 'package:maku/core/sources.dart' as sources;
 import 'package:maku/core/state.dart';
+import 'package:maku/ui/ui.dart' show Pressable;
 import 'package:maku/widgets/history.dart';
 
 import 'support/fake_api.dart';
@@ -279,7 +280,7 @@ void main() {
       return tester.state<ShellState>(find.byType(Shell));
     }
 
-    testWidgets('long runners list their episodes 100 at a time, starting where Play resumes', (tester) async {
+    testWidgets('long runners have range shortcuts in one continuous list', (tester) async {
       final app = testState();
       final m = entry(count: 250);
       app.recordProgress(m, 0.4, minutes: 10, episode: m.episode(1, 150));
@@ -287,8 +288,16 @@ void main() {
       shell.openMedia(m);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Episodes 101–200'), findsOneWidget);
-      expect(find.text('250 episodes'), findsOneWidget);
+      final range = find.widgetWithText(Pressable, 'Season 1 · Episodes 101–200');
+      expect(range, findsOneWidget);
+      expect(find.textContaining('Episode 101'), findsNothing);
+      await tester.tap(range);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.textContaining('Episode 101').hitTestable(), findsOneWidget);
+      await tester.drag(find.textContaining('Episode 101'), const Offset(0, 300));
+      await tester.pump();
+      expect(find.textContaining('Episode 100').hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
@@ -378,22 +387,18 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
 
-      expect(find.text('Season 2'), findsOneWidget);
-      await tester.tap(find.text('Season 2'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('Season 1'), findsOneWidget);
+      Finder link(String label) => find.widgetWithText(Pressable, label);
+      expect(link('Season 1'), findsOneWidget);
+      expect(link('Season 2'), findsOneWidget);
       // The movie isn't a season; it's under More like this.
       expect(find.text('Show the Movie'), findsNothing);
-      await tester.tap(find.text('The Final Season'));
+      await tester.tap(link('The Final Season'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));
-      // The page now shows the final season: its title, its episodes, and the
-      // picker naming it.
-      expect(find.text('Show: The Final Season'), findsWidgets);
-      expect(find.text('The Final Season'), findsOneWidget);
-      expect(find.text('Season 2'), findsNothing);
+      expect(find.text('Show: The Final Season', skipOffstage: false), findsWidgets);
+      expect(tester.widget<Pressable>(link('The Final Season')).selected, isTrue);
+      expect(link('Season 2').hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();

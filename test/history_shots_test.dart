@@ -102,20 +102,20 @@ void main() {
       await _shot(tester, '$label-history');
 
       // The yesterday row folds a whole series; it opens to list each episode.
-      final binge = find.textContaining('episodes · Seasons').hitTestable();
+      final binge = find.textContaining(RegExp(r'episodes\s+·\s+Seasons')).hitTestable();
       expect(binge, findsOneWidget);
       await tester.tap(binge);
       await _settle(tester, 400);
       expect(find.text('Pilot'), findsWidgets);
       await _shot(tester, '$label-history-open');
 
-      await tester.tap(find.textContaining('episodes · S2').hitTestable(), buttons: kSecondaryButton);
+      await tester.tap(find.textContaining(RegExp(r'episodes\s+·\s+S2')).hitTestable(), buttons: kSecondaryButton);
       await _settle(tester, 300);
       expect(find.text('Remove 3 from History'), findsOneWidget);
       await _shot(tester, '$label-history-menu');
       await tester.tap(find.text('Remove 3 from History'));
       await _settle(tester);
-      expect(find.textContaining('episodes · S2'), findsNothing);
+      expect(find.textContaining(RegExp(r'episodes\s+·\s+S2')), findsNothing);
       await _shot(tester, '$label-history-removed');
 
       await tester.pumpWidget(const SizedBox());

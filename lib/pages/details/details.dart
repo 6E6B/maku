@@ -9,9 +9,9 @@ import '../../core/api.dart';
 import '../../offline/offline.dart';
 import '../../playback/external_player.dart';
 import '../../core/data.dart';
+import '../../core/episode_search.dart';
 import '../../shell/shell.dart';
 import '../../core/state.dart';
-import '../../core/stream_match.dart';
 import '../../core/title_details.dart';
 import '../../ui/ui.dart';
 import '../../widgets/async.dart';
@@ -28,6 +28,7 @@ import '../../l10n/l10n.dart';
 part 'hero.dart';
 part 'about.dart';
 part 'episodes.dart';
+part 'streams.dart';
 
 Route<void> detailsRoute(Media m) => PageRouteBuilder<void>(
   transitionDuration: Motion.fast,
@@ -40,22 +41,7 @@ Route<void> detailsRoute(Media m) => PageRouteBuilder<void>(
   },
 );
 
-enum _Tab { episodes, streams, about, similar }
-
-/// Stream list order. [best] uses the same ranking as Play.
-enum _Sort {
-  best,
-  largest,
-  smallest,
-  seeds;
-
-  String label(AppLocalizations l) => switch (this) {
-    best => l.sortRecommended,
-    largest => l.sortLargest,
-    smallest => l.sortSmallest,
-    seeds => l.sortMostSeeders,
-  };
-}
+enum _Tab { episodes, about, similar }
 
 DateTime get _today {
   final n = DateTime.now();
@@ -91,7 +77,7 @@ class _DetailsPageState extends State<DetailsPage> {
   /// (Kitsu keeps one entry per season). Null until walked.
   List<Media>? _entries;
   String? _entriesFor;
-  late _Tab _tab = m.isSeries ? _Tab.episodes : _Tab.streams;
+  late _Tab _tab = m.isSeries ? _Tab.episodes : _Tab.about;
   Object? _metaError;
   bool _metaLoading = false;
 
@@ -102,32 +88,13 @@ class _DetailsPageState extends State<DetailsPage> {
   /// Critics' scores for the hero, once Wikidata answers.
   CriticScores? _scores;
 
-  int? _season;
-
-  /// Long seasons (One Piece) list 100 episodes at a time; the index of the
-  /// range shown. Null follows the episode Play resumes.
-  int? _range;
-  static const _rangeSize = 100;
-
-  /// The episode the Streams tab lists sources for (series only).
-  Episode? _streamEp;
+  /// A film's sources, asked for up front: the hero's format badges come from
+  /// them, and the stream picker opens on them.
   Future<StreamResult>? _streams;
   StreamResult? _streamResult;
-  StreamTier? _tier;
-  bool _showHidden = false;
-  bool _showLower = false;
-  _Sort _sort = _Sort.best;
 
-  /// Filters the stream list by release name, source, codec, audio, language or group.
-  final _streamSearch = TextEditingController();
-
-  /// Filters episodes across every season by title or number.
+  /// Searches episodes across every season: see [EpisodeQuery] for what it reads.
   final _episodeSearch = TextEditingController();
-
-  /// The source whose details are open, by [_streamKey]. One at a time.
-  Object? _openStream;
-
-  static Object _streamKey(StreamSource s) => s.playbackKey ?? s.release;
 
   /// True during initState, where setState isn't allowed yet.
   bool _initializing = false;
@@ -144,14 +111,12 @@ class _DetailsPageState extends State<DetailsPage> {
       _loadCast();
       _loadEntries();
     }
-    // Movies list streams up front; the hero's format badges come from them too.
-    if (_tab == _Tab.streams) _loadStreams();
+    if (!m.isSeries) _loadStreams();
     _initializing = false;
   }
 
   @override
   void dispose() {
-    _streamSearch.dispose();
     _episodeSearch.dispose();
     super.dispose();
   }
@@ -165,7 +130,7 @@ class _DetailsPageState extends State<DetailsPage> {
     if (_debridRevision != null && _debridRevision != revision) {
       _streams = null;
       _streamResult = null;
-      if (_tab == _Tab.streams) _loadStreams();
+      if (!m.isSeries) _loadStreams();
     }
     _debridRevision = revision;
   }
@@ -187,7 +152,6 @@ class _DetailsPageState extends State<DetailsPage> {
       });
       _loadCast();
       _loadEntries();
-      if (_tab == _Tab.streams && m.isSeries && _streamEp == null) _loadStreams();
     } catch (e) {
       if (!mounted || m.id != requested.id) return;
       setState(() {
@@ -212,21 +176,16 @@ class _DetailsPageState extends State<DetailsPage> {
     setState(() {
       m = other;
       _slim = other;
-      _season = null;
-      _range = null;
-      _streamEp = null;
       _streams = null;
       _streamResult = null;
-      _openStream = null;
       _billed = const [];
       _scores = null;
       _titleDetails = _wantsDetails && other.detailed ? AppScope.read(context).api.titleDetails(other) : null;
       _metaError = null;
       _metaLoading = false;
-      _episodeSearch.clear();
     });
     if (!m.detailed) _loadMeta();
-    if (_tab == _Tab.streams) _loadStreams();
+    if (!m.isSeries) _loadStreams();
   }
 
   Future<void> _loadCast() async {
@@ -250,32 +209,25 @@ class _DetailsPageState extends State<DetailsPage> {
         m.firstEpisode;
   }
 
-  void _loadStreams({bool refresh = false}) {
-    final app = AppScope.read(context);
-    if (m.isSeries) {
-      _streamEp ??= _resumeEpisode(app);
-      if (_streamEp == null) return; // Waits for the episode list.
-    }
+  void _loadStreams() {
+    final request = AppScope.read(context).streams(m);
     _update(() {
       _streamResult = null;
-      _openStream = null;
-      final request = app.streams(m, season: _streamEp?.season, episode: _streamEp?.number, refresh: refresh);
       _streams = request;
-      request.then((r) {
-        if (mounted && identical(_streams, request)) setState(() => _streamResult = r);
-      }, onError: (_) {});
     });
+    request.then((r) {
+      if (mounted && identical(_streams, request)) setState(() => _streamResult = r);
+    }, onError: (_) {});
   }
 
-  void _showStreamsFor(Episode e) {
-    setState(() {
-      _streamEp = e;
-      _tab = _Tab.streams;
-      _tier = null;
-      _showHidden = false;
-      _showLower = false;
-    });
-    _loadStreams();
+  /// Opens the stream picker on what Play would start, or on [e] of [media].
+  void _chooseFor(Media media, [Episode? e]) {
+    final app = AppScope.read(context);
+    if (media.isSeries) {
+      e ??= _resumeEpisode(app);
+      if (e == null) return;
+    }
+    unawaited(_chooseStream(context, media, episode: e, streams: media.isSeries || media.id != m.id ? null : _streams));
   }
 
   /// About and More like this both draw on [TitleDetails].
@@ -288,7 +240,6 @@ class _DetailsPageState extends State<DetailsPage> {
         _titleDetails ??= AppScope.read(context).api.titleDetails(m);
       }
     });
-    if (t == _Tab.streams && _streams == null) _loadStreams();
   }
 
   @override
@@ -296,14 +247,21 @@ class _DetailsPageState extends State<DetailsPage> {
     final app = AppScope.of(context);
     final layout = Layout.of(context);
     final g = layout.gutter;
-    final tabs = [if (m.isSeries) _Tab.episodes, _Tab.streams, _Tab.about, _Tab.similar];
+    final tabs = [if (m.isSeries) _Tab.episodes, _Tab.about, _Tab.similar];
     final match = switch (_streamResult) {
       final result? => app.matchStreams(result, m),
       null => null,
     };
 
     final l = context.l10n;
-    final labels = {_Tab.episodes: l.episodes, _Tab.streams: l.resourceStreams, _Tab.about: l.about, _Tab.similar: l.moreLikeThis};
+    final labels = {_Tab.episodes: l.episodes, _Tab.about: l.about, _Tab.similar: l.moreLikeThis};
+
+    final tabBar = Tabs<_Tab>(values: tabs, labels: [for (final t in tabs) labels[t]!], selected: _tab, onChanged: _select);
+    final episodeSearch = _tab == _Tab.episodes && m.episodes.isNotEmpty
+        ? SearchField(controller: _episodeSearch, hint: l.searchEpisodes, onChanged: (_) => setState(() {}))
+        : null;
+    // With seasons to jump between, the search heads the season sidebar.
+    final railSearch = episodeSearch != null && !layout.compact && _sectionCount() > 1;
 
     return PageScroll(
       top: 0,
@@ -315,10 +273,10 @@ class _DetailsPageState extends State<DetailsPage> {
             scores: _scores,
             resume: m.isSeries ? _resumeEpisode(app) : null,
             formats: streamFormats(match?.streams.where((s) => s.canPlay && !s.isCapture) ?? const []),
-            onStreams: () => _select(_Tab.streams),
+            onStreams: () => _chooseFor(m),
           ),
         ),
-        if (_tab != _Tab.streams && (app.debrid.expiring || app.debrid.issue != null))
+        if (app.debrid.expiring || app.debrid.issue != null)
           SliverPadding(
             padding: EdgeInsets.fromLTRB(g, 4, g, 12),
             sliver: SliverToBoxAdapter(child: const DebridNotice()),
@@ -329,20 +287,35 @@ class _DetailsPageState extends State<DetailsPage> {
             sliver: SliverToBoxAdapter(child: ErrorNote(_metaError!, onRetry: _loadMeta, compact: true)),
           ),
         SliverPadding(
-          padding: EdgeInsets.fromLTRB(g, layout.compact ? 20 : 8, g, 20),
+          padding: EdgeInsets.fromLTRB(g, layout.compact ? 20 : 8, g, episodeSearch == null ? 20 : 8),
           sliver: SliverToBoxAdapter(
-            child: Tabs<_Tab>(
-              values: tabs,
-              labels: [for (final t in tabs) labels[t]!],
-              counts: [for (final t in tabs) t == _Tab.streams ? match?.streams.length : null],
-              selected: _tab,
-              onChanged: _select,
+            child: Column(
+              children: [
+                Stack(
+                  children: [
+                    // The tab bar's divider runs on under the search, so the field sits inside the strip.
+                    const Positioned(left: 0, right: 0, bottom: 0, height: 1, child: ColoredBox(color: Palette.line)),
+                    Row(
+                      children: [
+                        Expanded(child: ClipRect(child: tabBar)),
+                        if (episodeSearch != null && !layout.compact && !railSearch) ...[
+                          const SizedBox(width: 16),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 3),
+                            child: SizedBox(width: 208, child: episodeSearch),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
+                ),
+                if (episodeSearch != null && layout.compact) ...[const SizedBox(height: 12), episodeSearch],
+              ],
             ),
           ),
         ),
         ...switch (_tab) {
-          _Tab.episodes => _episodes(app, g),
-          _Tab.streams => _streamsTab(app, g, match),
+          _Tab.episodes => _episodes(app, search: railSearch ? episodeSearch : null),
           _Tab.about => _about(g),
           _Tab.similar => _similar(),
         },
@@ -352,7 +325,21 @@ class _DetailsPageState extends State<DetailsPage> {
 
   // ---------------------------------------------------------------------------
 
-  List<Widget> _episodes(AppState app, double g) {
+  /// The list's sections before any search, counted as [_episodes] splits them.
+  int _sectionCount() {
+    var count = 0;
+    for (final media in _entries ?? [m]) {
+      for (final season in media.seasons) {
+        final n = media.episodesIn(season).length;
+        if (n > 0) count += (n / _rangeSize).ceil();
+      }
+    }
+    return count;
+  }
+
+  static const _rangeSize = 100;
+
+  List<Widget> _episodes(AppState app, {Widget? search}) {
     if (m.episodes.isEmpty) {
       if (_metaError != null) return []; // The retry row is already visible above the tabs.
       return [
@@ -364,448 +351,76 @@ class _DetailsPageState extends State<DetailsPage> {
       ];
     }
     final l = context.l10n;
-    final seasons = m.seasons;
-    final season = _season != null && seasons.contains(_season) ? _season! : (_resumeEpisode(app)?.season ?? seasons.first);
-    final query = _episodeSearch.text.trim();
-    // A search looks across every season; the season picker steps aside.
-    final searching = query.isNotEmpty;
-    final inSeason = searching ? m.episodes.where((e) => _episodeMatches(e, query, synopsis: !app.spoilerFree)).toList() : m.episodesIn(season);
-    final ranges = searching ? 1 : (inSeason.length / _rangeSize).ceil();
-    final resume = _resumeEpisode(app);
-    final followed = resume == null || resume.season != season ? 0 : inSeason.indexWhere((e) => e.number == resume.number) ~/ _rangeSize;
-    final range = ranges <= 1 ? 0 : (_range ?? followed.clamp(0, ranges - 1)).clamp(0, ranges - 1);
-    String rangeLabel(int i) =>
-        l.episodeRange(inSeason[i * _rangeSize].number, inSeason[((i + 1) * _rangeSize).clamp(0, inSeason.length) - 1].number);
-    final eps = ranges <= 1 ? inSeason : inSeason.sublist(range * _rangeSize, ((range + 1) * _rangeSize).clamp(0, inSeason.length));
-    final progress = app.progressFor(m.id);
-    final markedAt = app.pendingSeriesWatchAt(m.id);
-    final compact = Layout.of(context).width < 600;
-    final count = searching ? l.resultCount(eps.length) : l.episodeCount(inSeason.length);
-    final search = SearchField(controller: _episodeSearch, hint: l.searchEpisodes, onChanged: (_) => setState(() {}));
-    return [
-      SliverPadding(
-        padding: EdgeInsets.fromLTRB(g, 0, g, 16),
-        sliver: SliverToBoxAdapter(
-          child: Row(
-            children: [
-              // One season (every anime entry) needs no picker.
-              if (!searching && seasons.length > 1) ...[
-                SelectButton(
-                  label: l.season,
-                  value: seasonLabel(l, season),
-                  alignRight: false,
-                  showLabel: false,
-                  options: [for (final s in seasons) seasonLabel(l, s)],
-                  onChanged: (v) => setState(() {
-                    _season = seasons.firstWhere((s) => seasonLabel(l, s) == v);
-                    _range = null;
-                  }),
-                ),
-                const SizedBox(width: 12),
-              ],
-              // Anime: the franchise's entries stand in for seasons.
-              if (!searching && (_entries?.length ?? 0) > 1) ...[
-                Flexible(
-                  child: SelectButton(
-                    label: l.season,
-                    value: entryLabel(l, _entries!, m),
-                    alignRight: false,
-                    showLabel: false,
-                    options: [for (final e in _entries!) entryLabel(l, _entries!, e)],
-                    onChanged: (v) => _openEntry(_entries!.firstWhere((e) => entryLabel(l, _entries!, e) == v, orElse: () => m)),
-                  ),
-                ),
-                const SizedBox(width: 12),
-              ],
-              if (ranges > 1) ...[
-                SelectButton(
-                  label: l.episodes,
-                  value: rangeLabel(range),
-                  alignRight: false,
-                  showLabel: false,
-                  options: [for (var i = 0; i < ranges; i++) rangeLabel(i)],
-                  onChanged: (v) => setState(() => _range = [for (var i = 0; i < ranges; i++) rangeLabel(i)].indexOf(v)),
-                ),
-                const SizedBox(width: 12),
-              ],
-              if (compact)
-                Expanded(child: search)
-              else ...[
-                Text(count, style: ui(Fs.meta, color: Palette.fgMuted)),
-                const Spacer(),
-                const SizedBox(width: 12),
-                SizedBox(width: 260, child: search),
-              ],
-            ],
-          ),
-        ),
-      ),
-      if (eps.isEmpty)
-        SliverToBoxAdapter(
-          child: EmptyState(
-            icon: TaigaIcons.searchX,
-            title: l.noMatchingEpisodes,
-            body: l.noMatchingEpisodesBody(query),
-            action: Btn(l.clearSearch, onTap: () => setState(_episodeSearch.clear)),
-          ),
-        ),
-      SliverPadding(
-        // Rows carry 8px of hover padding; pull them out so content aligns with the page edge.
-        padding: EdgeInsets.symmetric(horizontal: g - 8),
-        sliver: SliverList.separated(
-          itemCount: eps.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 4),
-          itemBuilder: (context, i) {
-            final e = eps[i];
-            final current = progress != null && e.season == progress.season && e.number == progress.episode;
-            final started = current && (progress.progress > 0 || (progress.positionMs ?? 0) > 0);
-            final watched = app.watchedEpisodes.contains(e.id) || (markedAt != null && e.season > 0 && e.aired(markedAt));
-            return _EpisodeTile(
-              media: m,
-              e,
-              showSeason: searching,
-              watched: watched,
-              progress: current && progress.progress > 0 ? progress.progress : null,
-              blurSynopsis: app.spoilerFree && !watched && !started,
-              showRatings: app.showRatings,
-              onTap: () => Shell.of(context).play(m, season: e.season, episode: e.number, start: current ? progress.progress : 0),
-              onStreams: () => _showStreamsFor(e),
-            );
-          },
-        ),
-      ),
-    ];
-  }
-
-  static final _codeRe = RegExp(r'^s?(\d{1,3})[ex](\d{1,4})$'); // s2e3, s02e03, 2x03
-  static final _seasonRe = RegExp(r'^s(?:eason)?(\d{1,3})$'); // s2, season 2
-  static final _numberRe = RegExp(r'^(?:e|ep|episode)?(\d{1,4})$'); // 5, e5, episode 5
-
-  /// An episode code finds that episode; "s2" a whole season; a number that
-  /// episode in every season, or any title with it; words the title (and the
-  /// synopsis, unless [synopsis] is off for spoilers), every word.
-  static bool _episodeMatches(Episode e, String query, {required bool synopsis}) {
-    final q = query.toLowerCase();
-    final compact = q.replaceAll(RegExp(r'[\s.·,]'), '');
-    if (_codeRe.firstMatch(compact) case final c?) return e.season == int.parse(c[1]!) && e.number == int.parse(c[2]!);
-    if (_seasonRe.firstMatch(compact) case final c?) return e.season == int.parse(c[1]!);
-    if (_numberRe.firstMatch(compact) case final c? when e.number == int.parse(c[1]!)) return true;
-    final hay = '${e.title} ${synopsis ? e.synopsis : ''}'.toLowerCase();
-    return q.split(RegExp(r'\s+')).every(hay.contains);
-  }
-
-  /// Every word must appear somewhere in what a stream row says about itself.
-  static bool _streamMatches(AppLocalizations l, StreamSource s, List<String> words) {
-    if (words.isEmpty) return true;
-    final hay = [
-      s.release,
-      ?s.file,
-      s.filename,
-      s.name,
-      s.addon,
-      streamTitle(l, s),
-      StreamTier.of(s).label(l),
-      streamMeta(l, s, languages: 99),
-    ].join(' ').toLowerCase().replaceAll(RegExp(r'[._]'), ' ');
-    return words.every(hay.contains);
-  }
-
-  List<Widget> _streamsTab(AppState app, double g, StreamMatch? match) {
-    final compact = Layout.of(context).width < 600;
-    Widget wrap(Widget child, {double bottom = 0}) => SliverPadding(
-      padding: EdgeInsets.fromLTRB(g, 0, g, bottom),
-      sliver: SliverToBoxAdapter(child: child),
+    final query = EpisodeQuery.parse(_episodeSearch.text, locale: l.localeName, today: _today);
+    final searching = !query.isEmpty;
+    final entries = _entries ?? [m];
+    final sections = <_EpisodeSection>[];
+    if (searching) {
+      sections.addAll(_searchSections(app, entries, query));
+    } else {
+      for (final media in entries) {
+        final seasons = media.seasons;
+        for (final season in seasons) {
+          final episodes = media.episodesIn(season);
+          if (episodes.isEmpty) continue;
+          final name = entries.length > 1 ? entryLabel(l, entries, media) : seasonLabel(l, season);
+          if (episodes.length <= _rangeSize) {
+            sections.add(_EpisodeSection(media, name, episodes));
+            continue;
+          }
+          // Keep range shortcuts for long seasons without paging the list.
+          for (var start = 0; start < episodes.length; start += _rangeSize) {
+            final rows = episodes.sublist(start, math.min(start + _rangeSize, episodes.length));
+            final range = l.episodeRange(rows.first.number, rows.last.number);
+            sections.add(_EpisodeSection(media, entries.length == 1 && seasons.length == 1 ? range : '$name · $range', rows));
+          }
+        }
+      }
+    }
+    final empty = EmptyState(
+      icon: TaigaIcons.searchX,
+      title: l.noMatchingEpisodes,
+      body: l.noMatchingEpisodesBody(query.text),
+      action: Btn(l.clearSearch, onTap: () => setState(_episodeSearch.clear)),
     );
+    // The sidebar keeps the search field, so it stays up even with no matches.
+    if (sections.isEmpty && search == null) return [SliverToBoxAdapter(child: empty)];
+    return [_EpisodeList(sections, searching: searching, search: search, empty: empty, onEntry: _openEntry, onStreams: _chooseFor)];
+  }
 
+  /// Search results, one section per franchise entry. Free text puts the
+  /// best matches first (and the entry holding the best match); filters alone
+  /// (a season, a code, a date) keep the episodes in order.
+  List<_EpisodeSection> _searchSections(AppState app, List<Media> entries, EpisodeQuery query) {
     final l = context.l10n;
-    if (m.isSeries && _streamEp == null) {
-      if (_metaError != null) return [];
-      return [
-        wrap(
-          _metaLoading || !m.detailed ? LoadingNote(label: l.loadingEpisodes) : EmptyState(title: l.noEpisodesYet, body: l.noEpisodesYetStreamsBody),
-        ),
-      ];
+    final groups = <(_EpisodeSection, double)>[];
+    for (final media in entries) {
+      final markedAt = app.pendingSeriesWatchAt(media.id);
+      final found = <(Episode, EpisodeHit)>[];
+      for (final season in media.seasons) {
+        for (final e in media.episodesIn(season)) {
+          final watched = app.watchedEpisodes.contains(e.id) || (markedAt != null && e.season > 0 && e.aired(markedAt));
+          if (query.match(e, synopsis: !app.spoilerFree, watched: watched) case final hit?) found.add((e, hit));
+        }
+      }
+      if (found.isEmpty) continue;
+      if (query.ranked) _rank(found, (f) => f.$2.score);
+      final label = entries.length > 1 ? entryLabel(l, entries, media) : media.title;
+      final section = _EpisodeSection(media, label, [for (final (e, _) in found) e], hits: {for (final (e, h) in found) e.id: h});
+      groups.add((section, found.first.$2.score));
     }
-
-    final debridNote = !app.debrid.configured || app.debrid.expiring || app.debrid.issue != null ? wrap(const DebridNotice(), bottom: 16) : null;
-
-    final ep = _streamEp;
-    final result = _streamResult;
-    final episodeBar = m.isSeries && ep != null ? wrap(_EpisodeBar(ep, onChange: () => setState(() => _tab = _Tab.episodes)), bottom: 20) : null;
-
-    if (result == null || match == null) {
-      return [
-        ?debridNote,
-        ?episodeBar,
-        wrap(
-          FutureBuilder<StreamResult>(
-            future: _streams,
-            builder: (context, snap) => snap.hasError
-                ? ErrorNote(snap.error!, onRetry: () => _loadStreams(refresh: true))
-                : StreamsSkeleton(
-                    label: l.askingAddons(
-                      app.streamAddons
-                          .where((a) => a.streams(m.kind.name, m.streamId(season: _streamEp?.season, episode: _streamEp?.number)))
-                          .map((a) => a.name)
-                          .join(', '),
-                    ),
-                  ),
-          ),
-        ),
-      ];
-    }
-
-    // --- What to show ---------------------------------------------------------
-
-    final p = app.progressFor(m.id);
-    final resume = p != null && (!m.isSeries || (p.season == ep?.season && p.episode == ep?.number)) ? p.progress : 0.0;
-    // A season pack's size covers every episode, so a bitrate from it would lie.
-    final minutes = m.isSeries || m.runtime <= 0 ? null : m.runtime;
-    final dvRisk = match.penalizeDolbyVision;
-
-    void play(StreamSource s) => s.isExternal
-        ? openExternal(context, s.externalUrl!)
-        : Shell.of(context).play(m, stream: s, season: ep?.season, episode: ep?.number, start: resume);
-    void external(StreamSource s, ExternalPlayer? player) => unawaited(playExternally(context, media: m, episode: ep, source: s, player: player));
-    VoidCallback? download(StreamSource s) =>
-        OfflineDownloads.canDownload(s) ? () => unawaited(startDownload(context, m, episode: ep, source: s)) : null;
-    void toggle(StreamSource s) {
-      final key = _streamKey(s);
-      setState(() => _openStream = _openStream == key ? null : key);
-    }
-
-    final playable = match.streams.where((s) => !s.isExternal).toList();
-    // With Real-Debrid on, uncached sources are hidden by default, so "Instant"
-    // on every row says nothing; the card still says it once.
-    final allInstant = app.debrid.configured && playable.isNotEmpty && playable.every((s) => s.cached);
-    final seedsMatter = playable.any((s) => !s.cached && s.seeders != null);
-    final sort = !seedsMatter && _sort == _Sort.seeds ? _Sort.best : _sort;
-
-    final words = _streamSearch.text.toLowerCase().replaceAll(RegExp(r'[._]'), ' ').split(RegExp(r'\s+'))..removeWhere((w) => w.isEmpty);
-    final searching = words.isNotEmpty;
-    final byTier = <StreamTier, List<StreamSource>>{};
-    for (final s in match.streams.where((s) => _streamMatches(l, s, words))) {
-      byTier.putIfAbsent(StreamTier.of(s), () => []).add(s);
-    }
-    // Dart's sort isn't stable: ties keep the ranking's order explicitly.
-    List<StreamSource> sorted(List<StreamSource> list) {
-      if (sort == _Sort.best) return list;
-      final positions = {for (final (i, s) in list.indexed) s: i};
-      return list..sort((a, b) {
-        final order = _sortValue(sort, b).compareTo(_sortValue(sort, a));
-        return order != 0 ? order : positions[a]!.compareTo(positions[b]!);
-      });
-    }
-
-    const main = [StreamTier.uhd8k, StreamTier.uhd, StreamTier.qhd, StreamTier.fhd, StreamTier.hd, StreamTier.other];
-    final tiers = [
-      for (final t in main)
-        if (byTier.containsKey(t)) t,
-    ];
-    // The quality menu offers what the title has, whatever the search narrows it to.
-    final present = {for (final s in match.streams) StreamTier.of(s)};
-    final qualities = [
-      for (final t in main)
-        if (present.contains(t)) t,
-    ];
-    final filter = qualities.contains(_tier) ? _tier : null;
-    final lower = sorted(byTier[StreamTier.lower] ?? []);
-    final links = byTier[StreamTier.links] ?? const <StreamSource>[];
-    final hideLower = app.hideLowQuality && !_showHidden;
-    final best = match.best;
-    final featured =
-        sort == _Sort.best &&
-            best != null &&
-            (filter == null || StreamTier.of(best) == filter) &&
-            StreamTier.of(best) != StreamTier.lower &&
-            _streamMatches(l, best, words)
-        ? best
-        : null;
-
-    // Groups in display order, each without the featured source.
-    final groups = <(StreamTier?, List<StreamSource>)>[
-      if (filter != null)
-        (null, sorted([...?byTier[filter]?.where((s) => !identical(s, featured))]))
-      else if (sort == _Sort.best) ...[
-        for (final t in tiers) (t, [...byTier[t]!.where((s) => !identical(s, featured))]),
-        if (links.isNotEmpty) (StreamTier.links, links),
-      ] else ...[
-        (null, sorted([for (final t in tiers) ...byTier[t]!])),
-        if (links.isNotEmpty) (StreamTier.links, links),
-      ],
-    ].where((group) => group.$2.isNotEmpty).toList();
-
-    final showLower = filter == null && lower.isNotEmpty && !hideLower;
-    final hidden = hideLower ? lower.length : 0;
-
-    Widget row(StreamSource s, CellPosition position) => StreamRow(
-      s,
-      key: ObjectKey(s),
-      position: position,
-      onPlay: () => play(s),
-      expanded: _openStream == _streamKey(s),
-      onDetails: () => toggle(s),
-      availability: !allInstant,
-      minutes: minutes,
-      dvWarning: dvRisk && s.dolbyVisionOnly,
-      onExternal: s.isExternal ? null : (player) => external(s, player),
-      onDownload: download(s),
-    );
-
-    Widget group(List<StreamSource> list, {bool continues = false}) => SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: g),
-      sliver: SliverList.builder(
-        itemCount: list.length,
-        itemBuilder: (context, i) {
-          var position = cellPosition(i, list.length);
-          // Under the folded "Lower quality" cell the group carries on from it.
-          if (continues) position = i == list.length - 1 ? CellPosition.last : CellPosition.middle;
-          return row(list[i], position);
-        },
-      ),
-    );
-
-    // --- Toolbar --------------------------------------------------------------
-
-    final sorts = [
-      for (final s in _Sort.values)
-        if (s != _Sort.seeds || seedsMatter) s,
-    ];
-    final search = SearchField(
-      controller: _streamSearch,
-      hint: compact ? l.search : l.searchStreamsHint,
-      semanticLabel: l.searchStreams,
-      onChanged: (_) => setState(() => _openStream = null),
-    );
-    // On a phone the labels' room goes to the search; the values say what they do.
-    final qualityButton = qualities.length > 1
-        ? SelectButton(
-            label: l.quality,
-            showLabel: !compact,
-            value: filter?.label(l) ?? l.all,
-            options: [l.all, for (final t in qualities) t.label(l)],
-            onChanged: (v) => setState(() => _tier = qualities.where((t) => t.label(l) == v).firstOrNull),
-          )
-        : null;
-    final sortButton = SelectButton(
-      label: l.sort,
-      showLabel: !compact,
-      value: sort.label(l),
-      options: [for (final s in sorts) s.label(l)],
-      onChanged: (v) => setState(() => _sort = _Sort.values.firstWhere((s) => s.label(l) == v)),
-    );
-    final toolbar = Row(
-      children: [
-        if (compact) Expanded(child: search) else ...[SizedBox(width: 300, child: search), const Spacer()],
-        const SizedBox(width: 8),
-        if (qualityButton != null) ...[qualityButton, const SizedBox(width: 8)],
-        sortButton,
-      ],
-    );
-
-    final note = [if (result.failed.isNotEmpty) l.didntAnswer(result.failed.join(', ')), if (hidden > 0) l.lowerQualityHidden(hidden)].join('  ·  ');
-
-    final empty = featured == null && groups.isEmpty && !showLower;
-    // Nothing in the chosen quality, or nothing at all for the search (hidden or not).
-    final noMatches = featured == null && groups.isEmpty && (filter != null || (searching && lower.isEmpty));
-
-    return [
-      ?debridNote,
-      ?episodeBar,
-      if (match.streams.isNotEmpty && (!empty || searching || filter != null)) wrap(toolbar, bottom: 20),
-      if (empty && noMatches)
-        wrap(
-          EmptyState(
-            icon: TaigaIcons.searchX,
-            title: l.noMatchingStreams,
-            body: searching
-                ? (filter != null ? l.nothingInTierMatches(filter.label(l), _streamSearch.text.trim()) : l.nothingMatches(_streamSearch.text.trim()))
-                : (m.isSeries ? l.noTierSourcesEpisode(filter!.label(l)) : l.noTierSourcesTitle(filter!.label(l))),
-            action: Btn(
-              searching ? l.clearSearch : l.showAll,
-              onTap: () => setState(() {
-                if (searching) {
-                  _streamSearch.clear();
-                } else {
-                  _tier = null;
-                }
-              }),
-            ),
-          ),
-        )
-      else if (empty)
-        wrap(
-          EmptyState(
-            icon: TaigaIcons.searchX,
-            title: match.streams.isEmpty ? l.noStreamsFound : l.lowerQualitySourcesHidden,
-            body: match.streams.isEmpty
-                ? (result.failed.isEmpty ? (m.isSeries ? l.noSourceForEpisode : l.noSourceForTitle) : l.didntAnswerTryAgain(result.failed.join(', ')))
-                : l.allSourcesLowerQuality,
-            action: match.streams.isEmpty
-                ? Btn(l.tryAgain, onTap: () => _loadStreams(refresh: true))
-                : Btn(l.showThem, onTap: () => setState(() => _showHidden = _showLower = true)),
-          ),
-        )
-      else ...[
-        if (featured != null)
-          wrap(
-            BestMatchCard(
-              featured,
-              reason: match.reasonIn(l),
-              playLabel: resume > 0 ? l.resume : l.play,
-              progress: resume > 0 ? resume : null,
-              onPlay: () => play(featured),
-              expanded: _openStream == _streamKey(featured),
-              onDetails: () => toggle(featured),
-              minutes: minutes,
-              dvWarning: dvRisk && featured.dolbyVisionOnly,
-              onExternal: featured.isExternal ? null : (player) => external(featured, player),
-              onDownload: download(featured),
-            ),
-            bottom: 28,
-          ),
-        for (final (tier, list) in groups) ...[
-          if (tier != null) wrap(StreamGroupHeader(tier, count: list.length)),
-          group(list),
-          const SliverToBoxAdapter(child: SizedBox(height: 28)),
-        ],
-        if (showLower) ...[
-          wrap(
-            LowerQualityCell(
-              key: const ValueKey('lower-quality'),
-              streams: lower,
-              open: _showLower,
-              onTap: () => setState(() => _showLower = !_showLower),
-            ),
-          ),
-          if (_showLower) group(lower, continues: true),
-          const SliverToBoxAdapter(child: SizedBox(height: 28)),
-        ],
-        wrap(
-          Wrap(
-            spacing: 14,
-            runSpacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              if (note.isNotEmpty) Text(note, style: ui(Fs.meta, color: Palette.fgMuted)),
-              TextLink(l.refresh, onTap: () => _loadStreams(refresh: true)),
-              if (hidden > 0)
-                TextLink(l.show, onTap: () => setState(() => _showHidden = _showLower = true))
-              else if (app.hideLowQuality && _showHidden)
-                TextLink(l.hideLowerQuality, onTap: () => setState(() => _showHidden = _showLower = false)),
-            ],
-          ),
-          bottom: 8,
-        ),
-      ],
-    ];
+    if (query.ranked) _rank(groups, (g) => g.$2);
+    return [for (final (section, _) in groups) section];
   }
 
-  static num _sortValue(_Sort sort, StreamSource s) => switch (sort) {
-    _Sort.largest => s.sizeGb ?? -1,
-    _Sort.smallest => -(s.sizeGb ?? double.infinity),
-    _ => s.seeders ?? -1,
-  };
+  /// Sorts [items] by [score], highest first, keeping ties in their order.
+  static void _rank<T>(List<T> items, double Function(T) score) {
+    final order = {for (final (i, item) in items.indexed) item: i};
+    items.sort((a, b) {
+      final by = score(b).compareTo(score(a));
+      return by != 0 ? by : order[a]!.compareTo(order[b]!);
+    });
+  }
 
   List<Widget> _about(double g) {
     return [
@@ -845,7 +460,8 @@ class _DetailsPageState extends State<DetailsPage> {
                     itemCount: people.length,
                     height: _CastCard.heightFor(context),
                     spacing: 20,
-                    itemBuilder: (context, i) => _CastCard(people[i], width: _CastCard.widthFor(context), key: ValueKey(personHeroTag(people[i]))),
+                    itemBuilder: (context, i) =>
+                        _CastCard(people[i], width: _CastCard.widthFor(context), key: ValueKey(personHeroTag(people[i]))),
                   )
                 else if (_metaLoading || waiting)
                   const LoadingNote()

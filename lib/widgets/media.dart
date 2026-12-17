@@ -409,14 +409,17 @@ class _ShelfState extends State<Shelf> with ScrollEdges {
                 });
                 return false;
               },
-              child: ListView.separated(
-                controller: _controller,
-                scrollDirection: Axis.horizontal,
-                clipBehavior: Clip.none,
-                padding: EdgeInsets.fromLTRB(g, 4, g, 4),
-                itemCount: widget.itemCount,
-                separatorBuilder: (_, _) => SizedBox(width: widget.spacing),
-                itemBuilder: widget.itemBuilder,
+              child: ScrollShadows(
+                extent: g + 80,
+                child: ListView.separated(
+                  controller: _controller,
+                  scrollDirection: Axis.horizontal,
+                  clipBehavior: Clip.none,
+                  padding: EdgeInsets.fromLTRB(g, 4, g, 4),
+                  itemCount: widget.itemCount,
+                  separatorBuilder: (_, _) => SizedBox(width: widget.spacing),
+                  itemBuilder: widget.itemBuilder,
+                ),
               ),
             ),
           ),

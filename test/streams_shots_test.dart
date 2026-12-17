@@ -1,4 +1,4 @@
-// Renders a title's Streams tab against a Real-Debrid stream list, for visual review.
+// Renders a title's stream picker against a Real-Debrid stream list, for visual review.
 //   SHOTS_DIR=/some/dir flutter test test/streams_shots_test.dart
 @Tags(['screenshots'])
 library;
@@ -16,11 +16,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:maku/core/api.dart';
 import 'package:maku/core/data.dart';
 import 'package:maku/main.dart';
-import 'package:maku/pages/details/details.dart';
 import 'package:maku/playback/debrid.dart';
 import 'package:maku/shell/shell.dart';
 import 'package:maku/core/state.dart';
-import 'package:maku/ui/ui.dart' show SearchField;
+import 'package:maku/ui/ui.dart' show DialogFrame, SearchField, TaigaIcons;
 
 import 'support/fake_api.dart';
 
@@ -90,12 +89,12 @@ void main() {
       tester.state<ShellState>(find.byType(Shell)).openMedia(shawshank);
       await _settle(tester, 1500);
 
-      final scroll = tester
-          .stateList<ScrollableState>(find.descendant(of: find.byType(DetailsPage), matching: find.byType(Scrollable)))
-          .firstWhere((s) => s.position.axis == Axis.vertical)
-          .position;
-      scroll.jumpTo(label == 'wide' ? 420 : 560);
+      await tester.tap(find.byIcon(TaigaIcons.listVideo).first);
       await _settle(tester);
+      final scroll = tester
+          .stateList<ScrollableState>(find.descendant(of: find.byType(DialogFrame), matching: find.byType(Scrollable)))
+          .lastWhere((s) => s.position.axis == Axis.vertical)
+          .position;
       await _shot(tester, '$label-streams');
       final search = find.descendant(of: find.byType(SearchField), matching: find.byType(TextField));
       await tester.enterText(search, 'remux');

@@ -85,8 +85,15 @@ class _WhereToWatch extends StatelessWidget {
     children: [
       SectionHeader(context.l10n.whereToWatch),
       const SizedBox(height: 14),
-      Wrap(spacing: 10, runSpacing: 10, children: [for (final option in watch.options.take(12)) _WatchChip(option, url: option.url ?? watch.link)]),
-      if (region != null) ...[const SizedBox(height: 14), Text(context.l10n.justWatchCredit(region!), style: ui(Fs.small, color: Palette.fgFaint))],
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [for (final option in watch.options.take(12)) _WatchChip(option, url: option.url ?? watch.link)],
+      ),
+      if (region != null) ...[
+        const SizedBox(height: 14),
+        Text(context.l10n.justWatchCredit(region!), style: ui(Fs.small, color: Palette.fgFaint)),
+      ],
     ],
   );
 }
@@ -123,7 +130,8 @@ class _WatchChip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(option.name, style: ui(Fs.body, weight: FontWeight.w500, height: 1.3)),
-              if (option.access case final access?) Text(access.label(context.l10n), style: ui(Fs.meta, color: Palette.fgMuted, height: 1.35)),
+              if (option.access case final access?)
+                Text(access.label(context.l10n), style: ui(Fs.meta, color: Palette.fgMuted, height: 1.35)),
             ],
           ),
         ],

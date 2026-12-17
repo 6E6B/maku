@@ -145,23 +145,26 @@ class _CalendarPageState extends State<CalendarPage> {
             height: math.max(80, MediaQuery.textScalerOf(context).scale(44) + 28),
             child: ScrollConfiguration(
               behavior: const DragScrollBehavior(),
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.symmetric(horizontal: g, vertical: 4),
-                itemCount: days.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 4),
-                itemBuilder: (context, i) {
-                  final d = days[i];
-                  final selected = _day != null && _sameDay(_day!, d);
-                  return _DayCell(
-                    date: d,
-                    label: _label(l, d),
-                    count: items.where((e) => _sameDay(e.date, d)).length,
-                    today: i == 0,
-                    selected: selected,
-                    onTap: () => setState(() => _day = selected ? null : d),
-                  );
-                },
+              child: ScrollShadows(
+                extent: g + 64,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(horizontal: g, vertical: 4),
+                  itemCount: days.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 4),
+                  itemBuilder: (context, i) {
+                    final d = days[i];
+                    final selected = _day != null && _sameDay(_day!, d);
+                    return _DayCell(
+                      date: d,
+                      label: _label(l, d),
+                      count: items.where((e) => _sameDay(e.date, d)).length,
+                      today: i == 0,
+                      selected: selected,
+                      onTap: () => setState(() => _day = selected ? null : d),
+                    );
+                  },
+                ),
               ),
             ),
           ),

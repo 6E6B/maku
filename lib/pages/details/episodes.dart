@@ -1,5 +1,244 @@
-// Episode rows, their synopsis popover and progress bar.
+// Continuous episode list, season navigation and episode details.
 part of 'details.dart';
+
+class _EpisodeSection {
+  const _EpisodeSection(this.media, this.label, this.episodes, {this.hits = const {}});
+
+  // Kitsu gives each season its own title and playback id.
+  final Media media;
+  final String label;
+  final List<Episode> episodes;
+
+  /// Search results only: where each episode (by id) matched.
+  final Map<String, EpisodeHit> hits;
+}
+
+class _EpisodeList extends StatelessWidget {
+  const _EpisodeList(
+    this.sections, {
+    required this.searching,
+    required this.onEntry,
+    required this.onStreams,
+    this.search,
+    this.empty,
+  });
+
+  final List<_EpisodeSection> sections;
+  final bool searching;
+
+  /// A search field for the top of the season sidebar. Given, the sidebar
+  /// stays up while searching so the field keeps its focus.
+  final Widget? search;
+
+  /// What the list shows when the search matches nothing.
+  final Widget? empty;
+  final ValueChanged<Media> onEntry;
+  final void Function(Media, Episode) onStreams;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final layout = Layout.of(context);
+    final g = layout.gutter;
+    final scaler = MediaQuery.textScalerOf(context);
+    final rail = search != null && !layout.compact;
+    final sidebar = !layout.compact;
+    final navigate = !searching && sections.length > 1;
+    // Results come one section per franchise entry: name them when there are several.
+    final headings = sections.isNotEmpty && (searching ? sections.length > 1 : navigate);
+    final titleHeight = math.max(48.0, scaler.scale(Fs.xl) * 1.4 + 20);
+    // A jump puts the heading at the top of the page: leave it some air.
+    final headerHeight = titleHeight + Space.lg;
+    // Fixed row extents let a jump skip whole seasons without building their tiles.
+    final rowHeight = math.max(128.0, 34 + scaler.scale(Fs.lg) * 2.6 + scaler.scale(Fs.meta) * 4.5).ceilToDouble();
+    final starts = <double>[];
+    final slivers = <Widget>[];
+    final inProgress = <int>{};
+    var offset = 0.0;
+    for (final (index, section) in sections.indexed) {
+      final media = section.media;
+      final progress = app.progressFor(media.id);
+      final markedAt = app.pendingSeriesWatchAt(media.id);
+      if (navigate && progress != null && section.episodes.any((e) => e.season == progress.season && e.number == progress.episode)) {
+        inProgress.add(index);
+      }
+      if (headings) {
+        starts.add(offset);
+        slivers.add(
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: headerHeight,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, Space.lg, 8, 0),
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          section.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: ui(Fs.xl, weight: FontWeight.w600),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(context.l10n.episodeCount(section.episodes.length), style: ui(Fs.meta, color: Palette.fgMuted)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        offset += headerHeight;
+      }
+      slivers.add(
+        SliverFixedExtentList.builder(
+          itemExtent: rowHeight,
+          itemCount: section.episodes.length,
+          itemBuilder: (context, i) {
+            final e = section.episodes[i];
+            final current = progress != null && e.season == progress.season && e.number == progress.episode;
+            final started = current && (progress.progress > 0 || (progress.positionMs ?? 0) > 0);
+            final watched = app.watchedEpisodes.contains(e.id) || (markedAt != null && e.season > 0 && e.aired(markedAt));
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: _EpisodeTile(
+                e,
+                media: media,
+                showSeason: searching,
+                hit: section.hits[e.id],
+                watched: watched,
+                progress: current && progress.progress > 0 ? progress.progress : null,
+                blurSynopsis: app.spoilerFree && !watched && !started,
+                showRatings: app.showRatings,
+                onTap: () => Shell.of(context).play(media, season: e.season, episode: e.number, start: current ? progress.progress : 0),
+                onStreams: () => onStreams(media, e),
+              ),
+            );
+          },
+        ),
+      );
+      offset += rowHeight * section.episodes.length;
+    }
+    // Leave enough room to bring even a short final season up to the links.
+    if (navigate) {
+      final lastHeight = offset - starts.last;
+      slivers.add(
+        SliverLayoutBuilder(
+          builder: (_, constraints) =>
+              SliverToBoxAdapter(child: SizedBox(height: math.max(0, constraints.viewportMainAxisExtent - lastHeight - headerHeight))),
+        ),
+      );
+    }
+    final body = SliverPadding(
+      padding: EdgeInsets.only(left: rail || (navigate && sidebar) ? 16 : g - 8, right: g - 8),
+      sliver: sections.isEmpty && empty != null ? SliverToBoxAdapter(child: empty) : SliverMainAxisGroup(slivers: slivers),
+    );
+    if (!navigate && !rail) return body;
+
+    // Both the sticky strip and the sidebar start at the same page offset as
+    // the list. On phones the strip itself occupies the space above the target.
+    // Layout runs for every pixel of scrolling. Reuse the buttons until the
+    // active section or the geometry needed for a jump changes.
+    (int, double, double)? previous;
+    late Widget header;
+    final links = SliverLayoutBuilder(
+      builder: (context, constraints) {
+        final active = starts.lastIndexWhere((start) => start <= constraints.scrollOffset + headerHeight);
+        final geometry = (active, constraints.precedingScrollExtent, constraints.viewportMainAxisExtent);
+        if (geometry == previous) return header;
+        previous = geometry;
+        header = PinnedHeaderSliver(
+          child: _SeasonLinks(
+            // Search results carry their season codes: the field alone heads them.
+            navigate ? sections : const [],
+            search: rail ? search : null,
+            sidebar: sidebar,
+            active: active,
+            inProgress: inProgress,
+            maxHeight: constraints.viewportMainAxisExtent,
+            // Line the first link up with the season title beside it.
+            top: Space.lg + (titleHeight - Ctl.lg) / 2,
+            onTap: (i) {
+              onEntry(sections[i].media);
+              final page = Scrollable.of(context).position;
+              final target = (constraints.precedingScrollExtent + starts[i]).clamp(0.0, page.maxScrollExtent);
+              if (context.reduceMotion || (target - page.pixels).abs() > page.viewportDimension * 3) {
+                page.jumpTo(target);
+              } else {
+                page.animateTo(target, duration: context.motionSlow, curve: Motion.ease);
+              }
+            },
+          ),
+        );
+        return header;
+      },
+    );
+    if (!sidebar) return SliverMainAxisGroup(slivers: [links, body]);
+    return SliverCrossAxisGroup(
+      slivers: [
+        SliverConstrainedCrossAxis(maxExtent: g + 192, sliver: links),
+        body,
+      ],
+    );
+  }
+}
+
+class _SeasonLinks extends StatelessWidget {
+  const _SeasonLinks(
+    this.sections, {
+    required this.sidebar,
+    required this.active,
+    required this.inProgress,
+    required this.maxHeight,
+    required this.top,
+    required this.onTap,
+    this.search,
+  });
+  final List<_EpisodeSection> sections;
+  final Widget? search;
+  final bool sidebar;
+  final int active;
+  final Set<int> inProgress;
+  final double maxHeight;
+  final double top;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = [
+      for (final (i, section) in sections.indexed)
+        NavItem(
+          label: section.label,
+          active: active == i,
+          onTap: () => onTap(i),
+          trailing: inProgress.contains(i)
+              ? Icon(TaigaIcons.play, size: 12, color: Palette.fgMuted, semanticLabel: context.l10n.continueWatching)
+              : null,
+        ),
+    ];
+    if (!sidebar) return NavBar(children: items);
+    final g = Layout.of(context).gutter;
+    final search = this.search;
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: math.max(0, maxHeight - 64)),
+      child: search == null
+          ? SideNav(padding: EdgeInsets.fromLTRB(g, top, 0, Space.lg), children: items)
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(padding: EdgeInsets.fromLTRB(g, top, 0, 0), child: search),
+                Flexible(
+                  child: SideNav(padding: EdgeInsets.fromLTRB(g, Space.md, 0, Space.lg), children: items),
+                ),
+              ],
+            ),
+    );
+  }
+}
 
 class _EpisodeTile extends StatelessWidget {
   const _EpisodeTile(
@@ -12,9 +251,13 @@ class _EpisodeTile extends StatelessWidget {
     required this.onTap,
     required this.onStreams,
     this.showSeason = false,
+    this.hit,
   });
   final Episode e;
   final Media media;
+
+  /// Where a search matched, to mark in the title and synopsis.
+  final EpisodeHit? hit;
 
   /// Search results span seasons, so they lead with the full code.
   final bool showSeason;
@@ -76,8 +319,10 @@ class _EpisodeTile extends StatelessWidget {
     final l = context.l10n;
     final p = progress;
     final upcoming = e.released != null && !e.aired(_today);
-    final synopsis = Text(
-      e.synopsis,
+    final synopsisHits = blurSynopsis ? const <TextHit>[] : hit?.synopsis ?? const <TextHit>[];
+    final (excerpt, excerptHits) = _excerpt(e.synopsis, synopsisHits);
+    final synopsis = Text.rich(
+      TextSpan(children: _marked(excerpt, excerptHits, _synopsisMark)),
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: ui(Fs.meta, color: Palette.fgMuted, height: 1.5),
@@ -110,7 +355,10 @@ class _EpisodeTile extends StatelessWidget {
                     child: p != null && !watched
                         ? Align(
                             alignment: Alignment.bottomCenter,
-                            child: Padding(padding: const EdgeInsets.all(6), child: ProgressLine(p, onMedia: true, semanticSuffix: 'watched')),
+                            child: Padding(
+                              padding: const EdgeInsets.all(6),
+                              child: ProgressLine(p, onMedia: true, semanticSuffix: 'watched'),
+                            ),
                           )
                         : null,
                   ),
@@ -128,12 +376,12 @@ class _EpisodeTile extends StatelessWidget {
                             text: showSeason ? '${e.code(l)}  ' : '${e.number}  ',
                             style: ui(Fs.lg, weight: FontWeight.w500, color: Palette.fgFaint, features: tabular),
                           ),
-                          TextSpan(text: e.title),
+                          ..._marked(e.title, hit?.title ?? const [], _titleMark),
                         ],
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: ui(Fs.lg, weight: FontWeight.w600, color: watched || upcoming ? Palette.fgMuted : Palette.fg),
+                      style: ui(Fs.lg, height: 1.3, weight: FontWeight.w600, color: watched || upcoming ? Palette.fgMuted : Palette.fg),
                     ),
                     const SizedBox(height: 4),
                     MetaLine([
@@ -145,7 +393,9 @@ class _EpisodeTile extends StatelessWidget {
                     if (watched) ...[const SizedBox(height: 6), Tag(l.watched, tone: TagTone.success, icon: TaigaIcons.check)],
                     if (e.synopsis.isNotEmpty) ...[
                       const SizedBox(height: 8),
-                      if (blurSynopsis) _EpisodeSynopsis(key: ValueKey(e.id), child: synopsis) else synopsis,
+                      Flexible(
+                        child: blurSynopsis ? _EpisodeSynopsis(key: ValueKey(e.id), child: synopsis) : synopsis,
+                      ),
                     ],
                   ],
                 ),
@@ -168,6 +418,40 @@ class _EpisodeTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Search matches: a soft accent wash behind the matched letters.
+final _titleMark = TextStyle(background: Paint()..color = Palette.accentSoft);
+final _synopsisMark = TextStyle(color: Palette.fg, background: Paint()..color = Palette.accentSoft);
+
+/// [text] as spans, with [hits] (sorted, apart) in [mark].
+List<TextSpan> _marked(String text, List<TextHit> hits, TextStyle mark) {
+  if (hits.isEmpty) return [TextSpan(text: text)];
+  final spans = <TextSpan>[];
+  var at = 0;
+  for (final (start, end) in hits) {
+    if (start < at || end > text.length) continue;
+    if (start > at) spans.add(TextSpan(text: text.substring(at, start)));
+    spans.add(TextSpan(text: text.substring(start, end), style: mark));
+    at = end;
+  }
+  if (at < text.length) spans.add(TextSpan(text: text.substring(at)));
+  return spans;
+}
+
+/// Two lines show about this much of a synopsis.
+const _excerptLead = 90;
+
+/// [synopsis] cut to open shortly before its first hit when that hit would
+/// fall past the two lines a tile shows, with the hits moved to match.
+(String, List<TextHit>) _excerpt(String synopsis, List<TextHit> hits) {
+  if (hits.isEmpty || hits.first.$1 < _excerptLead) return (synopsis, hits);
+  // Back up a few words for context, starting on a word.
+  var from = math.max(0, hits.first.$1 - 32);
+  final space = synopsis.indexOf(' ', from);
+  if (space >= 0 && space < hits.first.$1) from = space + 1;
+  final shift = from - 1; // The ellipsis takes one place.
+  return ('…${synopsis.substring(from)}', [for (final (a, b) in hits) (a - shift, b - shift)]);
 }
 
 class _EpisodeSynopsis extends StatefulWidget {
@@ -238,35 +522,4 @@ class _EpisodeSynopsisState extends State<_EpisodeSynopsis> {
       ),
     );
   }
-}
-
-// -----------------------------------------------------------------------------
-// Streams
-
-/// Which episode the stream list is for, with a way back to the episode list.
-class _EpisodeBar extends StatelessWidget {
-  const _EpisodeBar(this.e, {required this.onChange});
-  final Episode e;
-  final VoidCallback onChange;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Text(
-        e.code(context.l10n),
-        style: ui(Fs.body, weight: FontWeight.w600, color: Palette.fgMuted, features: tabular),
-      ),
-      const SizedBox(width: 10),
-      Flexible(
-        child: Text(
-          e.title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: ui(Fs.body, weight: FontWeight.w500),
-        ),
-      ),
-      const SizedBox(width: 12),
-      TextLink(context.l10n.changeEpisode, onTap: onChange),
-    ],
-  );
 }

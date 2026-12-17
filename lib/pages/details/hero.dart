@@ -200,16 +200,26 @@ class _HeroCopy extends StatelessWidget {
         onTap: toggle,
       ),
       panel: (context, close) => MenuPanel(
-        width: 230,
+        width: 260,
         children: [
           MenuItem(
-            l.showStreams,
+            watched ? l.markAsUnwatched : (m.isSeries ? l.markAiredAsWatched : l.markAsWatched),
+            icon: watched ? TaigaIcons.check : TaigaIcons.circleCheck,
             onTap: () {
               close();
-              onStreams();
+              toggleWatched(context, m);
             },
           ),
-          const MenuDivider(),
+          if (m.trailers.isNotEmpty)
+            MenuItem(
+              l.watchTrailer,
+              icon: TaigaIcons.clapperboard,
+              onTap: () {
+                close();
+                openExternal(context, youtubeUrl(m.trailers.first));
+              },
+            ),
+          if (kitsuPage(m) != null || m.imdbId != null) const MenuDivider(),
           if (kitsuPage(m) case final page?)
             MenuItem(
               l.openOnKitsu,
@@ -239,10 +249,11 @@ class _HeroCopy extends StatelessWidget {
       ),
     );
 
-    final trailer = m.trailers.isEmpty ? null : () => openExternal(context, youtubeUrl(m.trailers.first));
     Widget round(IconData icon, String hint, VoidCallback onTap, {bool? pressed}) => HeroAction(icon, hint: hint, onTap: onTap, pressed: pressed);
 
     final playButton = PlayButton(label: resuming ? l.resume : l.play, progress: resuming ? progress.progress : null, expand: compact, onTap: play);
+    // Play takes the best match; this lists every source to pick from.
+    final choose = round(TaigaIcons.listVideo, l.chooseStream, onStreams);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -299,24 +310,28 @@ class _HeroCopy extends StatelessWidget {
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            playButton,
+            if (compact)
+              Row(
+                spacing: 8,
+                children: [
+                  Expanded(child: playButton),
+                  choose,
+                ],
+              )
+            else ...[
+              playButton,
+              choose,
+            ],
             round(
               saved ? TaigaIcons.bookmarkCheck : TaigaIcons.bookmark,
               saved ? l.removeFromWatchlistAction : l.addToWatchlistAction,
               () => toggleWatchlist(context, m),
               pressed: saved,
             ),
-            round(
-              watched ? TaigaIcons.check : TaigaIcons.circleCheck,
-              watched ? l.markAsUnwatched : (m.isSeries ? l.markAiredAsWatched : l.markAsWatched),
-              () => toggleWatched(context, m),
-              pressed: watched,
-            ),
             Row(
               mainAxisSize: MainAxisSize.min,
               spacing: 8,
               children: [
-                if (trailer != null) round(TaigaIcons.clapperboard, l.watchTrailer, trailer),
                 // Series download episode by episode, from their menus.
                 if (!m.isSeries && app.debrid.configured)
                   DownloadButton(m, size: PlayButton.height, iconSize: HeroAction.iconSize, kind: BtnKind.secondary),

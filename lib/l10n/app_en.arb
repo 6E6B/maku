@@ -748,8 +748,6 @@
   "tierLinks": "Links",
   "qualityNotListed": "Quality not listed",
   "opensInAnotherApp": "Opens in another app",
-  "noEpisodesYet": "No episodes yet",
-  "noEpisodesYetStreamsBody": "Streams are listed per episode, and none are listed for this series yet.",
   "askingAddons": "Asking {addons}…",
   "@askingAddons": {
     "placeholders": {
@@ -909,7 +907,6 @@
   },
   "related": "Related",
   "noSimilarTitles": "No similar titles found",
-  "showStreams": "Show streams",
   "copyImdbLink": "Copy IMDb link",
   "linkCopied": "Link copied",
   "readMore": "Read more",
@@ -1025,7 +1022,6 @@
   "episodeDetails": "Episode details",
   "showEpisodeSynopsis": "Show episode synopsis",
   "hideEpisodeSynopsis": "Hide episode synopsis",
-  "changeEpisode": "Change episode",
   "sourceNotListed": "Source not listed",
   "bestMatch": "Best match",
   "sourceCount": "{count, plural, =1{1 source} other{{count} sources}}",
@@ -1129,25 +1125,6 @@
   "@aboutMbps": {
     "placeholders": {
       "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "viaAddon": "via {addon}",
-  "@viaAddon": {
-    "placeholders": {
-      "addon": {
-        "type": "String"
-      }
-    }
-  },
-  "providerViaAddon": "{provider} via {addon}",
-  "@providerViaAddon": {
-    "placeholders": {
-      "provider": {
-        "type": "String"
-      },
-      "addon": {
         "type": "String"
       }
     }
@@ -2031,6 +2008,8 @@
     }
   },
   "chooseStreamMenu": "Choose Stream…",
+  "chooseStream": "Choose a stream",
+  "@chooseStream": {"description": "Title of the window listing every source for a title or episode, and the hint on the button that opens it."},
   "markWatchedUpToHere": "Mark Watched Up to Here",
   "markedUpTo": "Marked {code} and earlier as watched",
   "@markedUpTo": {

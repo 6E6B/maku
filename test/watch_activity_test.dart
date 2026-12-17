@@ -99,10 +99,17 @@ void main() {
       );
       await tester.tap(heroAction('Add to watchlist'));
       await tester.pumpAndSettle();
-      await tester.tap(heroAction('Mark aired episodes as watched'));
+      final more = find.descendant(of: details, matching: find.byWidgetPredicate((widget) => widget is IconBtn && widget.hint == 'More'));
+      await tester.tap(more.first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(MenuItem, 'Mark aired episodes as watched'));
       await tester.pumpAndSettle();
       expect(heroAction('Remove from watchlist', active: true), findsOneWidget);
-      expect(heroAction('Mark as unwatched', active: true), findsOneWidget);
+      await tester.tap(more.first);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(MenuItem, 'Mark as unwatched'), findsOneWidget);
+      await tester.tapAt(Offset.zero);
+      await tester.pumpAndSettle();
       expect(app.watchedEpisodes, {first.id, aired.id});
 
       final unwatch = find.byWidgetPredicate((widget) => widget is IconBtn && widget.hint == 'Mark ${first.code(en)} unwatched');
