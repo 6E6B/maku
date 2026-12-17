@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:taiga/taiga.dart' show TaigaTheme, TaigaThemeData;
 
 import 'core/error_log.dart';
 import 'l10n/l10n.dart';
@@ -44,7 +45,10 @@ class _MakuAppState extends State<MakuApp> {
       debugShowCheckedModeBanner: false,
       color: Palette.canvas,
       scrollBehavior: const AppScrollBehavior(),
-      localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       supportedLocales: AppLocalizations.supportedLocales,
       theme: ThemeData(
         fontFamily: kInter,
@@ -60,20 +64,25 @@ class _MakuAppState extends State<MakuApp> {
         splashFactory: NoSplash.splashFactory,
         scaffoldBackgroundColor: Palette.canvas,
         canvasColor: Palette.canvas,
-        textSelectionTheme: TextSelectionThemeData(selectionColor: Palette.accent.withValues(alpha: 0.4)),
+        textSelectionTheme: TextSelectionThemeData(
+          selectionColor: Palette.accent.withValues(alpha: 0.4),
+        ),
       ),
       builder: (context, child) {
         // Text made outside widgets (notifications, download status) uses this.
         _state.strings = AppLocalizations.of(context);
-        return WindowFrame(
-          child: AppScope(
-            state: _state,
-            child: Toaster(
-              child: Material(
-                type: MaterialType.transparency,
-                child: DefaultTextStyle(
-                  style: ui(Fs.body),
-                  child: _ReduceMotion(child: _Fps(child: child!)),
+        return TaigaTheme(
+          data: _taigaTheme,
+          child: WindowFrame(
+            child: AppScope(
+              state: _state,
+              child: Toaster(
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: DefaultTextStyle(
+                    style: ui(Fs.body),
+                    child: _ReduceMotion(child: _Fps(child: child!)),
+                  ),
                 ),
               ),
             ),
@@ -85,6 +94,14 @@ class _MakuAppState extends State<MakuApp> {
   }
 }
 
+/// Maku's colors for controls adopted from Taiga.
+const _taigaTheme = TaigaThemeData(
+  accent: Palette.accent,
+  track: Palette.track,
+  knob: Palette.knob,
+  focus: Palette.focus,
+);
+
 /// Applies the in-app "Reduce motion" setting on top of the OS preference,
 /// so every widget can read it from [MediaQuery.disableAnimationsOf].
 class _ReduceMotion extends StatelessWidget {
@@ -95,7 +112,10 @@ class _ReduceMotion extends StatelessWidget {
   Widget build(BuildContext context) {
     final reduce = AppScope.of(context).reduceMotion;
     if (!reduce) return child;
-    return MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: true), child: child);
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(disableAnimations: true),
+      child: child,
+    );
   }
 }
 
@@ -107,5 +127,6 @@ class _Fps extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => FpsOverlay(show: _forceFps || AppScope.of(context).showFps, child: child);
+  Widget build(BuildContext context) =>
+      FpsOverlay(show: _forceFps || AppScope.of(context).showFps, child: child);
 }

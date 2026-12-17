@@ -30,6 +30,10 @@ dependencies:
   media_kit_video: any
   media_kit_libs_video: any
   cryptography: ^2.9.0
+  # Shared controls, adopted one group at a time. Local development only: pin a
+  # revision before a shared build. See ../taiga-flutter/docs/maku.md.
+  taiga:
+    path: ../taiga-flutter
 
 # media_kit is pinned to one upstream commit. media_kit_video is vendored: that
 # commit plus media-kit PR #1466 (GPU rendering on Linux with Flutter 3.38+).
