@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
   <title>Maku</title>
-  <rect width="128" height="128" rx="29.44" fill="#F26B1D"/>
+  <rect width="128" height="128" rx="29.44" fill="#FF927D"/>
   <g fill="#0B0A09">
     <path d="M18 97V59
       A25 25 0 0 1 59 39.79

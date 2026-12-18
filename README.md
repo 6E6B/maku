@@ -1,10 +1,12 @@
-<p align="center">
-  <img src="assets/icon.svg" width="96" height="96" alt="Maku icon">
-</p>
+<div align="center">
 
-<h1 align="center">Maku</h1>
+<h1><img src="docs/images/banner.webp" width="100%" alt="Maku"></h1>
 
-<p align="center">A minimal movie and series player for debrid services.</p>
+**A minimal movie and series player for debrid services.**
+
+[Getting started](#getting-started) · [Features](#features) · [Guide](docs/guide.md) · [Building](#building)
+
+</div>
 
 <table>
   <tr>
@@ -43,6 +45,8 @@ flutter build linux --release   # or windows, macos, apk, ios
 TMDB features need a read access token at build time: put it under `TMDB_READ_TOKEN` in a JSON file outside the repo and pass `--dart-define-from-file=<file>`. Library sync needs a server: deploy [maku-sync](https://github.com/6E6B/maku-sync) and put its URL under `SYNC_URL` in the same file, or enter it in the app.
 
 See the [guide](docs/guide.md) for details on every feature and platform-specific release notes.
+
+To rebuild the launcher icons from [the SVG](assets/icon.svg), install `rsvg-convert` and run `dart tool/icons.dart`.
 
 ## License
 
